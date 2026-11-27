@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.14.0)
+# Figma: ключи и ID (v1.15.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`

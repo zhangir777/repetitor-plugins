@@ -1,5 +1,5 @@
-// Пролог для каждого вызова use_figma (v1.14.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
-// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
+// Пролог для каждого вызова use_figma (v1.15.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
 const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
@@ -63,5 +63,17 @@ const mkRow = async (parent, o = {}) => {
   if (o.avatar) r.findOne(n => n.name === 'initials').characters = o.avatar;
   if (o.tag) { const t = r.findOne(n => n.name === 'tag'); t.swapComponent(await figma.getNodeByIdAsync(o.tagV || '3:138')); t.findOne(n => n.name === 'label').characters = o.tag; }
   return r;
+};
+// mkRows(parent, [o, ...]): панель из ListRow с Divider между строками (o как в mkRow). Высота = 56·N + (N-1) + 2.
+const mkRows = async (parent, list) => {
+  const p = await mkPanel(parent, { rows: true }), div = await figma.getNodeByIdAsync('18:38');
+  for (let i = 0; i < list.length; i++) { if (i) { const d = div.createInstance(); p.appendChild(d); d.layoutSizingHorizontal = 'FILL'; } await mkRow(p, list[i]); }
+  return p;
+};
+// mkWrap(parent): ряд с переносом для Tag или Chip, gap space/8 по обеим осям (itemSpacing и counterAxisSpacing)
+const mkWrap = async parent => {
+  const w = figma.createAutoLayout('HORIZONTAL'); w.name = 'wrap'; w.fills = []; w.layoutWrap = 'WRAP';
+  bindNum(w, 'itemSpacing', await V('1:68')); bindNum(w, 'counterAxisSpacing', await V('1:68'));
+  parent.appendChild(w); w.layoutSizingHorizontal = 'FILL'; return w;
 };
 const setProgress = (inst, share) => { inst.paddingRight = inst.width * (1 - share); };

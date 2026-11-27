@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.14.0)
+# Сниппеты для use_figma (v1.15.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -73,7 +73,7 @@ dark.setExplicitVariableModeForCollection(theme, '1:2');
 `mkSpring(parent)` (пружина), `mkRow(parent, { title, subtitle, value, avatar, lead, tag, tagV, chevron, sw })` (ListRow одной строкой) лежат в `prelude.js`. Остался один хелпер, его в прологе нет:
 
 ```js
-// ProgressBar: доля 0..1 (после этого слой fill нужно искать заново)
+// ProgressBar: доля 0..1 (после этого слой fill нужно искать заново). Заливка считается от ширины экземпляра: сначала поставь FILL, потом setProgress; после смены ширины пересчитай
 const setProgress = (inst, share) => { inst.paddingRight = inst.width * (1 - share); };
 ```
 
