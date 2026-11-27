@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.10.0)
+# Сниппеты для use_figma (v1.11.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -225,6 +225,24 @@ PlanCard: вариант Default 50:841; свойства `Title`, `Price`, `Per
 - Строка загрузки: панель-контейнер (VERTICAL, padding space/16 по бокам и space/12 сверху и снизу, gap space/8), внутри ряд (обложка 40, тексты FILL, Download или Tag) и ProgressBar. FILL у ProgressBar до `setProgress`.
 - Мини-плеер: панель 358×64 над TabBar (см. таблицу в SKILL.md); в экране он стоит между content и TabBar, content короче на 72.
 
+## mkPanel (панель-контейнер одной строкой)
+
+```js
+// rows = true: внутри лежат ListRow (padding и gap space/0). Иначе padding space/16, gap space/8.
+// Панель с обводкой добавляет к высоте 2 px (N ListRow = 56*N + 2).
+const mkPanel = async (parent, { rows = false } = {}) => {
+  const c = figma.createAutoLayout('VERTICAL'); c.name = 'panel';
+  bindFill(c, await V('1:48')); bindStroke(c, await V('1:50'));
+  for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(c, f, await V('1:78'));
+  const pad = await V(rows ? '18:2' : '1:70'), gap = await V(rows ? '18:2' : '1:68');
+  for (const f of ['paddingLeft','paddingRight','paddingTop','paddingBottom']) bindNum(c, f, pad);
+  bindNum(c, 'itemSpacing', gap);
+  parent.appendChild(c); c.layoutSizingHorizontal = 'FILL'; return c;
+};
+```
+
+Колонка шагов статуса: `const col = figma.createAutoLayout('VERTICAL'); col.fills = []; bindNum(col, 'itemSpacing', await V('18:2'));` затем `(await figma.getNodeByIdAsync('82:41')).createInstance()` для Done, `82:50` для Current, `82:57` для Todo, каждый `layoutSizingHorizontal = 'FILL'`, свойства через `propKey(i, 'Title')`, `propKey(i, 'Subtitle')`, `propKey(i, 'Show line')`; у последнего шага `Show line=false`.
+
 ## Красная подпись у Text-кнопки («Выйти», «Удалить»)
 
 Деструктивного варианта кнопки нет. Допустимое исключение: перекрась подпись переменной `text/error` (`VariableID:1:46`).
@@ -240,11 +258,11 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 
 ```js
 const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
-const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [];
+const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [], wrapped = [];
 const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'Название', 'Описание', '0 ₸', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час', 'Вариант ответа', 'Вариант 1', 'Вариант 2', 'Вариант 3', 'Выберите', 'Значение'];   // если реальный текст экрана совпал со списком (например, поле «Название»), это ложное срабатывание   // забытые дефолтные тексты компонентов системы (реальные defaultValue; список один для любого домена, доменные плейсхолдеры проверяй глазами); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
 const unboundNums = [], clipped = [], detached = []; let primaryCount = 0;
 const vis = n => { for (let p = n; p && p !== root.parent; p = p.parent) if (p.visible === false) return false; return true; };   // узел и все его предки видимы
-const COMP = ['Button','Input','Tag','Avatar','TutorCard','ListingCard','Header','ListRow','TabBar','Switch','Divider','Chip','SectionHeader','EmptyState','ProgressBar','Option','PlanCard'];
+const COMP = ['Button','Input','Tag','Avatar','TutorCard','ListingCard','Header','ListRow','TabBar','Switch','Divider','Chip','SectionHeader','EmptyState','ProgressBar','Option','PlanCard','StepRow','Stepper','SegmentedControl','Checkbox'];
 const all = root.findAll(() => true);
 const bound = p => p.boundVariables && p.boundVariables.color;
 const rb = root.absoluteBoundingBox;
@@ -254,6 +272,7 @@ for (const n of all) {
   if (n.type === 'TEXT') {
     if (!n.textStyleId) textNoStyle.push(n.id);
     if (n.textAutoResize === 'NONE') fixedText.push(n.id);
+    if (vis(n) && n.fontSize <= 20 && n.height > (n.lineHeight && n.lineHeight.unit === 'PIXELS' ? n.lineHeight.value : n.fontSize * 1.3) * 1.5 && n.getRangeFontName) wrapped.push(n.id);   // текст в 2+ строки: проверь, нужен ли перенос (в Stepper, ListRow, Tag фиксированной высоты это дефект)
     if (DEFAULTS.includes(n.characters) && vis(n)) placeholders.push(n.id);   // скрытые слои (Show … = false) не считаем
   }
   if ('fills' in n && Array.isArray(n.fills) && n.type !== 'INSTANCE' && n.fills.some(f => f.type === 'SOLID' && f.visible !== false) && !n.fills.every(bound)) unboundFills.push(n.id);
@@ -274,7 +293,7 @@ for (const n of all) {
     for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[k] % 4 !== 0) offScale.push(n.id + ':' + k);
   }
 }
-return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, clipped, unboundNums, placeholders, detached, primaryCount, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
+return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, clipped, unboundNums, placeholders, wrapped, detached, primaryCount, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
 ```
 
 Для контраста в Dark проверь скриншотом при масштабе 1 (а не 0.5): особенно инициалы в аватарах и серый текст.

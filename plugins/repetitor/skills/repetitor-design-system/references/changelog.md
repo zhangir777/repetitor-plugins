@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.0 — 2026-11-27
+- Раунд 11 (доставка «Курьер», 7/10): новый компонент StepRow (шаг статуса с линией, Done/Current/Todo, Title/Subtitle/Show line); проверен в Light и Dark.
+- SKILL.md: Select со значением только State=Filled, бюджет высоты учитывает обводку панели (+2 px), ограничение Stepper внутри панели, уточнено правило CTA и Primary для корзины, обновлён список отсутствующего (радио-маркер, TextArea, карта, StoreCard, Banner, позиция корзины).
+- snippets.md: хелпер mkPanel, рецепт колонки StepRow, аудит с проверкой переноса текста (`wrapped`), COMP дополнен. keys.md: StepRow, подсказка по sandbox.
+
 ## 1.10.0 — 2026-11-27
 - Раунд 10 (подкасты «Эфир», 7,5/10): +7 иконок (Play, Pause, Skip Forward, Skip Back, Download, Headphones, Mic), всего 65.
 - SegmentedControl: активный сегмент accent/subtle с рамкой accent/default и подписью text/link (в Dark прежний surface/card был темнее контейнера и читался как выключенный).

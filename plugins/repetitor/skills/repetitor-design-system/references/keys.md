@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.10.0)
+# Figma: ключи и ID (v1.11.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -27,7 +27,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 | Cards & Navigation | 1:103 |
 | Key screens | 1:105 |
 | Archive | 1:106 |
-| sandbox (тестовая; там кадры прошлых прогонов TEST-*, не удаляй чужие, новые ставь правее: `maxRight = max(x + width)` по всем кадрам страницы, новый `x = maxRight + 100`, `y = 100`, не от левого края последнего кадра; Dark-клон можно положить под свой Light: `y + 944`) | 1:107 |
+| sandbox (тестовая; там кадры прошлых прогонов TEST-*, не удаляй чужие, новые ставь правее: `maxRight = max(x + width)` по всем кадрам страницы, новый `x = maxRight + 100`, `y = 100`, не от левого края последнего кадра; Dark-клон можно положить под свой Light: `y + 944`; на странице уже 70+ кадров, новые окажутся при x около 30000, находи их по возвращённым ID. Свою работу можно держать в отдельной Section с префиксом TEST-) | 1:107 |
 
 ## Компоненты
 
@@ -116,6 +116,9 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 
 ### Stepper (set 60:78, key `ecbd4686c57315185b1cf944c2871a5aae193831`)
 Счётчик «− N +», 358×56: подпись слева, кнопки 44 справа. `State=Default` (60:58) / `State=Min` (60:68, минус неактивен). Свойства `Title#60:16`, `Value#60:19` (TEXT). Значение меняет экран сам, состояние Min ставит при значении на нижней границе (`inst.setProperties({ State: 'Min' })`).
+
+### StepRow (set 82:64, key `29b7b6e9bc103b4367e89027310bb531a9ad95f1`)
+Шаг статуса или процесса с соединительной линией, 358×64: слева круг 24 и вертикальная линия, справа Title и Subtitle. Варианты `State=Done` (82:41, key `70fb23ea7692845cae9c06ec854eb7155d186ea2`: круг accent/default с галочкой, линия accent/default), `State=Current` (82:50, key `287de7483a66603c3d0aa5e4060bce118df0837a`: круг accent/subtle с рамкой accent/default, подпись text/link), `State=Todo` (82:57, key `46829db7e51b5ab15d762ee732aa57eff343b9d6`: пустой круг с рамкой border/strong, текст text/disabled, линия border/default). Свойства `Title#82:0`, `Subtitle#82:4` (TEXT), `Show line#82:8` (BOOLEAN; false у последнего шага). Ставить колонкой без зазора (gap space/0), каждая FILL: линии соединяются. Подпись в Subtitle задавай всегда (пустую строку замени пробелом).
 
 ### Checkbox (set 69:79, key `c67ff1d9fb2da66c60e993870e5c12676e523f90`)
 Круглый чекбокс 24×24. `State=Off` (69:75, key `21e688ad33ed77ae426a871753e8a04ef555bfa6`: заливка surface/card, рамка border/strong), `State=On` (69:76, key `69882e7561144d24c25008d7f9fa6e4e275f5151`: заливка accent/default, белая галочка). Свойств нет, переключай `inst.setProperties({ State: 'On' })`. Зона касания 44 достигается отступами строки-контейнера.

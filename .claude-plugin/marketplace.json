@@ -8,7 +8,7 @@
       "name": "repetitor",
       "source": "./plugins/repetitor",
       "description": "Design system skill for the Репетитор рядом app (Figma tokens, components, rules).",
-      "version": "1.10.0"
+      "version": "1.11.0"
     }
   ]
 }
