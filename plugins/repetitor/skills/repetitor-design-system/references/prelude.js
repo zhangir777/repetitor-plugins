@@ -1,4 +1,4 @@
-// Пролог для каждого вызова use_figma (v1.17.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Пролог для каждого вызова use_figma (v1.18.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
 // Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, TAG, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
@@ -68,7 +68,7 @@ const mkPanel = async (parent, { rows = false, gap: gapId } = {}) => {
   bindNum(c, 'itemSpacing', gap);
   parent.appendChild(c); c.layoutSizingHorizontal = 'FILL'; return c;
 };
-// ListRow одной строкой. o: { title, subtitle, value, avatar:'АБ', lead:'50:40', tag:'Закрыт', tagV:'Primary' (имя из TAG или ID), chevron, sw:true|'on' }
+// ListRow одной строкой. o: { title, subtitle, value, avatar:'АБ', lead:'50:40', tag:'Закрыт', tagV:'Primary' (имя из TAG или ID), chevron, sw:true|'on', valueTone:'success'|'error', subTone:'success'|'error' }. Tag и value вместе с длинным заголовком не помещаются: статус уноси в subtitle
 const mkRow = async (parent, o = {}) => {
   const r = (await figma.getNodeByIdAsync('14:23')).createInstance(); parent.appendChild(r); r.layoutSizingHorizontal = 'FILL';
   const p = { 'Show avatar#14:3': !!o.avatar, 'Show lead#50:0': !!o.lead, 'Show subtitle#14:4': o.subtitle != null, 'Show value#14:5': o.value != null,
@@ -79,6 +79,7 @@ const mkRow = async (parent, o = {}) => {
   if (o.sw === 'on') p['Switch#18:3'] = '18:35';
   r.setProperties(p);
   if (o.avatar) r.findOne(n => n.name === 'initials').characters = o.avatar;
+  for (const [k, layer] of [['valueTone', 'value'], ['subTone', 'subtitle']]) if (o[k]) bindFill(r.findOne(n => n.name === layer), await V(o[k] === 'success' ? '24:599' : '1:46'));   // цвет суммы или процента: 'success' (text/success) | 'error' (text/error)
   if (o.tag) { const t = r.findOne(n => n.name === 'tag'); t.swapComponent(await figma.getNodeByIdAsync(TAG[o.tagV] || o.tagV || '3:138')); t.findOne(n => n.name === 'label').characters = o.tag; }
   return r;
 };
