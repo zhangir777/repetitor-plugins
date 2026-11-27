@@ -1,6 +1,6 @@
-# Иконки (v1.4.0)
+# Иконки (v1.5.0)
 
-35 иконок, страница Icons (1:98). Все 24×24, контур 2 px, скруглённые концы, цвет контура привязан к `text/primary`. Внутри каждой один векторный слой `glyph`.
+38 иконок, страница Icons (1:98). Все 24×24, контур 2 px, скруглённые концы, цвет контура привязан к `text/primary`. Внутри каждой один векторный слой `glyph`.
 
 Правила:
 - Иконку вставляют экземпляром компонента, размер 24 (для звезды рейтинга 16).
@@ -45,5 +45,8 @@
 | Content/Map Pin | 30:906 | 3748f53c217144b25a4185cbe375fdf6e6688372 |
 | Content/Users | 30:913 | 1b0b0dcbc7d988ce7ef2799d88b38aed32b583a7 |
 | Content/Image | 30:920 | c9e2678c8dc66b590867fa221cead4035a9408cd |
+| Actions/Phone | 38:4 | 974af465db5288fd51d845ce14cccda240f0a542 |
+| Status/Check Circle | 38:10 | 8c30c91a21069e55cd570fd8b33ec6dcce0df8c2 |
+| Content/Medical Cross | 38:16 | f0b00f4cb8eaf9dd10cc9ca3898a883aa3f5ec9b |
 
-Подбор: назад = Arrow Left; вперёд, «подробнее» = Chevron Right; раскрыть = Chevron Down; поиск = Search; показать пароль = Eye; рейтинг = Star; запись, дата = Calendar; время = Clock; чат = Message; уведомления = Bell; профиль = User; главная = Home; закрыть = Close; готово = Check; добавить = Plus; загрузка = Spinner; избранное = Bookmark или Heart; фильтры = Filter; ещё/меню = More; редактировать = Edit; удалить = Trash; безопасность, PIN = Lock; QR = Qr Code; пополнить, вверх = Arrow Up; вывести, вниз = Arrow Down; перевод, отправить = Arrow Up Right; карта = Card; кошелёк, баланс = Wallet; покупки, заказ = Bag; информация = Info; место, адрес, город, отель, поездка = Map Pin; гости, люди, группа = Users; фото, изображение = Image.
+Подбор: назад = Arrow Left; вперёд, «подробнее» = Chevron Right; раскрыть = Chevron Down; поиск = Search; показать пароль = Eye; рейтинг = Star; запись, дата = Calendar; время = Clock; чат = Message; уведомления = Bell; профиль = User; главная = Home; закрыть = Close; готово = Check; добавить = Plus; загрузка = Spinner; избранное = Bookmark или Heart; фильтры = Filter; ещё/меню = More; редактировать = Edit; удалить = Trash; безопасность, PIN = Lock; QR = Qr Code; пополнить, вверх = Arrow Up; вывести, вниз = Arrow Down; перевод, отправить = Arrow Up Right; карта = Card; кошелёк, баланс = Wallet; покупки, заказ = Bag; информация = Info; место, адрес, город, отель, поездка = Map Pin; гости, люди, группа = Users; фото, изображение = Image; звонок, телефон = Phone; успех, «записано», «оплачено» = Check Circle; клиника, врач, здоровье = Medical Cross.

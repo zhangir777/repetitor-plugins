@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.4.0)
+# Сниппеты для use_figma (v1.5.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -21,9 +21,9 @@ await figma.loadFontAsync({family:'Inter', style:'Bold'});
 ## Текст со стилем и цветом
 
 ```js
-const mkText = async (name, chars, hash, colorVar) => {
+const mkText = async (name, chars, hash, colorVar) => {   // colorVar: переменная цвета, например await V('1:41') для text/secondary (по умолчанию text/primary)
   const t = figma.createText(); t.name = name; t.characters = chars;
-  await style(t, hash); bindFill(t, colorVar); return t;
+  await style(t, hash); bindFill(t, colorVar || await V('1:40')); return t;
 };
 ```
 
@@ -56,6 +56,8 @@ setProp(btn, 'Label', 'Войти');
 ```
 
 Для одиночного компонента (Header, TutorCard, ListRow) берут `getNodeByIdAsync(id)` и `createInstance()`.
+
+`createInstance()` кладёт узел на страницу в (0,0). Если экземпляр нужен только чтобы прочитать свойства или слои, после чтения вызови `inst.remove()`; иначе он останется мусором в углу страницы.
 
 ## Переопределение вложенного текста / иконки
 
@@ -110,6 +112,28 @@ const tags = figma.createAutoLayout('HORIZONTAL'); tags.fills = []; tags.layoutW
 bindNum(tags, 'itemSpacing', await V('1:68')); bindNum(tags, 'counterAxisSpacing', await V('1:68'));   // space/8
 ```
 
+## Chip, SectionHeader, EmptyState
+
+```js
+// Ряд слотов времени (Chip 38:45), выбранный один
+const row = figma.createAutoLayout('HORIZONTAL'); row.fills = []; row.layoutWrap = 'WRAP';
+bindNum(row, 'itemSpacing', await V('1:68')); bindNum(row, 'counterAxisSpacing', await V('1:68'));
+parent.appendChild(row); row.layoutSizingHorizontal = 'FILL';
+const chip = await figma.getNodeByIdAsync('38:45');
+for (const [t, sel] of [['10:00', false], ['10:30', true], ['11:00', false]]) {
+  const c = chip.children.find(v => v.name === (sel ? 'State=Selected' : 'State=Default')).createInstance();
+  row.appendChild(c); setProp(c, 'Label', t);
+}
+// SectionHeader 38:46
+const sh = (await figma.getNodeByIdAsync('38:46')).createInstance(); parent.appendChild(sh); sh.layoutSizingHorizontal = 'FILL';
+setProp(sh, 'Title', 'Последние операции'); setProp(sh, 'Action', 'Все');   // без действия: setProp(sh, 'Show action', false)
+// EmptyState 38:61
+const es = (await figma.getNodeByIdAsync('38:61')).children.find(v => v.name === 'Size=Screen').createInstance();
+parent.appendChild(es); es.layoutSizingHorizontal = 'FILL';
+setProp(es, 'Title', 'Записей пока нет'); setProp(es, 'Text', 'Выберите врача и время приёма');
+setProp(es, 'Icon', '1:141');   // id иконки Calendar
+```
+
 ## Красная подпись у Text-кнопки («Выйти», «Удалить»)
 
 Деструктивного варианта кнопки нет. Допустимое исключение: перекрась подпись переменной `text/error` (`VariableID:1:46`).
@@ -121,11 +145,12 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 
 ## Аудит после сборки (правило 11)
 
-Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми. `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48).
+Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми (`modes` у Light пустой, у Dark содержит Dark). `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48).
 
 ```js
 const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
-const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [];
+const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [];
+const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Пока ничего нет', 'Здесь появится содержимое', 'Label', 'Title'];   // забытый дефолтный текст компонентов (плейсхолдеры полей Input Default сюда не входят: проверь их глазами)
 const all = root.findAll(() => true);
 const bound = p => p.boundVariables && p.boundVariables.color;
 const rb = root.absoluteBoundingBox;
@@ -135,6 +160,7 @@ for (const n of all) {
   if (n.type === 'TEXT') {
     if (!n.textStyleId) textNoStyle.push(n.id);
     if (n.textAutoResize === 'NONE') fixedText.push(n.id);
+    if (DEFAULTS.includes(n.characters)) placeholders.push(n.id);
   }
   if ('fills' in n && Array.isArray(n.fills) && n.type !== 'INSTANCE' && n.fills.some(f => f.type === 'SOLID' && f.visible !== false) && !n.fills.every(bound)) unboundFills.push(n.id);
   if ('strokes' in n && n.type !== 'INSTANCE' && n.strokes.some(s => s.type === 'SOLID') && !n.strokes.every(bound)) unboundStrokes.push(n.id);
@@ -143,7 +169,7 @@ for (const n of all) {
     for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[k] % 4 !== 0) offScale.push(n.id + ':' + k);
   }
 }
-return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow };   // overflow ловит кнопку, не влезшую в 844
+return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, placeholders, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
 ```
 
 Для контраста в Dark проверь скриншотом при масштабе 1 (а не 0.5): особенно инициалы в аватарах и серый текст.

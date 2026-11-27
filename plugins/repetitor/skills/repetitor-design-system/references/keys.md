@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.4.0)
+# Figma: ключи и ID (v1.5.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -81,6 +81,23 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 Свойства: `Title#14:0`, `Subtitle#14:1`, `Value#14:2` (TEXT); `Show avatar#14:3`, `Show subtitle#14:4`, `Show value#14:5` (BOOLEAN, по умолч. true); `Show tag#18:0`, `Show chevron#18:1`, `Show switch#18:2` (BOOLEAN, по умолч. false); `Switch#18:3` INSTANCE_SWAP (Switch Off; для «вкл» передай id `18:35`).
 Инициалы: `avatar > initials`. Подпись тега: `tag > label` (`.characters`), вид тега меняют `tag.swapComponent(<Tag variant>)`.
 Брать для строк заказа, корзины, итогов («Доставка 500 ₸», Show avatar=false), настроек (Show switch или Show chevron), тренировок со статусом (Show tag). Растягивать `layoutSizingHorizontal='FILL'`.
+
+### Chip (set 38:45, key `94fa89d41759d48c6f8d2306f87968f931c58daf`)
+Чип для слота времени, даты, фильтра. Высота 44, ширина по тексту (HUG), padding 16, radius/full. Свойство `Label#38:0` TEXT. Варианты `State=<S>`:
+
+| State | ID | key |
+|---|---|---|
+| Default | 38:39 | b23301b44f7b63d99fa8700d0e5056c246bfc3f2 |
+| Selected | 38:41 | 78be072a321424c9e396d49d063ebd3ba01ef6d5 |
+| Disabled | 38:43 | 923bc015e0608ad3e57ae4d310d612a4c7d76dda |
+
+Default: белый фон и рамка border/strong; Selected: синий accent/default, белый текст; Disabled: серый фон, текст disabled. Слой текста `label`.
+
+### SectionHeader (component 38:46, key `98928565fa6d9ede00ac9a9d81227fdaa6dcfa6c`)
+358×28. Заголовок H3 слева, действие Label/M цветом text/link справа. Свойства: `Title#38:4`, `Action#38:5` (TEXT), `Show action#38:6` BOOLEAN (true). Растягивать FILL.
+
+### EmptyState (set 38:61, key `a1fa1d953b15202e1569169588b3396be2df97c9`)
+Круг с иконкой, заголовок, пояснение. Варианты `Size=Section` (38:49, key 428ba825a2e2736d9c3a6c7bbf2d6efbc67c452e, круг 48, заголовок Label/M) и `Size=Screen` (38:55, key de9961b81720bbba3bd9cab1a01769d090847fa2, круг 64, заголовок H3). Свойства: `Title#38:7`, `Text#38:10` (TEXT), `Icon#38:13` INSTANCE_SWAP (по умолчанию Info; передай id компонента иконки). Кнопки в компоненте нет. Растягивать FILL.
 
 ### Switch (set 18:37, key `5f635ce15c2d7e7ac1ac44bc62a9cec643186230`)
 44×24. Варианты `State=Off` (`18:33`, key `de4628999abeb127126be136f5e5d68312d4a6b0`), `State=On` (`18:35`, key `ffbebb72c16dbcc8fe895c566ee5bfb9c0201326`). Обычно внутри ListRow, отдельно ставят справа в строке-контейнере.

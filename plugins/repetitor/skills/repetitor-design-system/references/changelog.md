@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 — 2026-11-27
+- Раунд 5 (клиника): +3 иконки (Phone, Check Circle, Medical Cross), всего 38.
+- Новые компоненты: Chip (Default/Selected/Disabled, высота 44), SectionHeader (заголовок + действие), EmptyState (Size=Section/Screen). Chip исправляет перевёрнутую иерархию выбранного тега в Dark.
+- SKILL.md: строки таблицы для новых компонентов, пустое состояние через EmptyState, лимиты ListRow (стили текста, value, аватар+тег), смена тега в TutorCard, `inst.remove()`, имена тестовых кадров, пример «Ожидает».
+- snippets.md: mkText с цветом, рецепт Chip/SectionHeader/EmptyState, аудит с placeholders и modes.
+
 ## 1.4.0 — 2026-11-27
 - Раунд 4 (отели): +3 иконки (Map Pin, Users, Image), всего 35.
 - SKILL.md: иерархия заголовков, рецепты выбора из списка, фильтров-чипов, фото-заглушки, отзыва, рейтинга; результаты поиска с TabBar; лимиты текста в ListRow/TutorCard; порядок сборки кадра; убран дубль про TabBar.
