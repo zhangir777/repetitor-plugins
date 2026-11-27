@@ -1,0 +1,14 @@
+{
+  "name": "repetitor-plugins",
+  "owner": {
+    "name": "zhangir777"
+  },
+  "plugins": [
+    {
+      "name": "repetitor",
+      "source": "./plugins/repetitor",
+      "description": "Design system skill for the Репетитор рядом app (Figma tokens, components, rules).",
+      "version": "1.0.0"
+    }
+  ]
+}

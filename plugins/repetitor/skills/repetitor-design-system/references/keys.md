@@ -1,0 +1,97 @@
+# Figma: ключи и ID (v1.0.0)
+
+Файл: **Репетитор рядом — Design System**
+fileKey: `udpcHLKVTTYt66l2tiW2AU`
+URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
+
+Как использовать:
+- В этом же файле: `figma.getNodeByIdAsync('<id>')` и `createInstance()` (id из колонки ID).
+- Из другого файла: сначала опубликуй библиотеку в Figma (Assets → Publish), потом `importComponentByKeyAsync('<key>')` (колонка key).
+- Свойства задавай через `inst.setProperties({[ключ]: значение})`. Ключи с `#...` ищи так: `Object.keys(inst.componentProperties).find(k => k.startsWith('Label#'))`.
+
+## Страницы
+
+| Страница | ID |
+|---|---|
+| Cover | 0:1 |
+| Read me | 1:93 |
+| Colors | 1:95 |
+| Typography | 1:96 |
+| Spacing & Radius | 1:97 |
+| Icons | 1:98 |
+| Button | 1:100 |
+| Input | 1:101 |
+| Tag & Avatar | 1:102 |
+| Cards & Navigation | 1:103 |
+| Key screens | 1:105 |
+| Archive / sandbox | 1:106 / 1:107 |
+
+## Компоненты
+
+### Button (set 2:137, key `2c50560a9269418ebdddf936b0f9a3f2d8b2a716`)
+32 варианта. Имя варианта: `Type=<T>, State=<S>, Size=<Z>`.
+- Type: Primary | Secondary | CTA | Text
+- State: Default | Hover | Pressed | Disabled
+- Size: M (высота 40) | L (высота 48)
+- Свойства: `Label#2:0` TEXT (по умолч. «Кнопка»), `Show icon#2:33` BOOLEAN (false), `Icon#2:66` INSTANCE_SWAP (Actions/Plus).
+- Слои: `icon-left`, `label`.
+- Ключ первого варианта: `47368edf0e981fabb755032d000f36dc5bd50117`.
+- Для вставки берут вариант `State=Default`, состояния Hover/Pressed/Disabled показывают только в прототипе.
+
+### Input (set 3:137, key `99e66e860a12ed2f4ef10f23922f50a24bd2273f`)
+15 вариантов. `Type=<T>, State=<S>`.
+- Type: Text | Password (глаз справа) | Search (лупа слева)
+- State: Default | Focus | Filled | Error | Disabled
+- Свойства: `Label#3:0` TEXT, `Show label#3:48` BOOLEAN, `Show helper#3:64` BOOLEAN.
+- Слои: `label`, `field` (внутри `icon-left`, `value`, `icon-right`), `helper`. Значение и подсказку правят текстом слоя `value` и `helper` внутри экземпляра.
+- Высота поля 48, ширина по умолчанию 320, растягивается (`layoutSizingHorizontal='FILL'`).
+
+### Tag (set 3:148, key `07b6dfaabe66841ea748ca3b2ec23cad22fd1653`)
+Свойство `Label#3:80` TEXT. Варианты `Variant=<V>`:
+
+| Variant | ID | key |
+|---|---|---|
+| Neutral | 3:138 | 92a8a9b5df291aa415195dd1dc2898ffd414bcf0 |
+| Primary | 3:140 | 7178c1f8ddc598ae6fa2a31207ab08257b7dee29 |
+| Success | 3:142 | 93c33675ce93cf77cd0ceb2fb05f7ac08de6b68e |
+| Warning | 3:144 | 0df223d89bf98096203df1083371e7ca1901a991 |
+| Error | 3:146 | 9fd1eb0d4ebd7bb83ff240e696f14047aeabee39 |
+
+### Avatar (set 3:155, key `aab81c05b346ea26d138392d672d545f030f4e0b`)
+Свойство `Initials#3:86` TEXT. Варианты `Size=<S>`:
+
+| Size | px | ID | key |
+|---|---|---|---|
+| S | 32 | 3:149 | d34978dbfdf75fbbc51c6180b4d843e8e0390c0a |
+| M | 48 | 3:151 | a1c2c042eaca6770ca337823a1d1a332b47a7fc1 |
+| L | 64 | 3:153 | d00fd615efab0de3a4ee70e31d2d8aaa8ce0f5b9 |
+
+Слой текста внутри: `initials`.
+
+### TutorCard (component 4:2, key `2f12061ab532d234b5577a575d81bb380d889310`)
+Ширина 358. Свойства: `Name#4:0`, `Subject#4:1`, `Rating#4:2`, `Price#4:3` (TEXT), `Show tag#4:4` BOOLEAN.
+Внутри вложенные экземпляры `avatar` (Size M) и `tag` (Neutral). Подпись тега меняют так: `inst.findOne(n=>n.name==='tag').findOne(n=>n.name==='label').characters = '...'`. Инициалы: слой `initials`.
+
+### Header (component 4:17, key `b596c1c238dd3b1a498f477ab2af80b39fc4cefd`)
+390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа по 40 px.
+
+### TabBar (set 4:91, key `78ef66b33fef5233ad2f0b0d353427cd1c3c0214`)
+390×64. Вариант `Active=<X>`:
+
+| Active | ID | key |
+|---|---|---|
+| Home | 4:23 | 0e4d4556a796e18696648d89fcab3658d92910c8 |
+| Search | 4:40 | 3fe6ecefb99730417c351de02ba295cf3fda1d2d |
+| Messages | 4:57 | 28c8188a9853d83aa7adc698c497a076e6a3ade5 |
+| Profile | 4:74 | b16d6ecea2fb18ea2b09e29613d0f678f924164b |
+
+## Экраны-образцы (страница Key screens, 390×844)
+
+| Экран | Light | Dark |
+|---|---|---|
+| Login | 5:63 | 6:174 |
+| Home | 5:99 | 6:183 |
+| Tutor profile | 5:192 | 6:196 |
+| Booking | 5:226 | 6:213 |
+
+Тёмная версия = клон экрана + `frame.setExplicitVariableModeForCollection(themeCollection, '1:2')`.
