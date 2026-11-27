@@ -1,15 +1,15 @@
-# Сниппеты для use_figma (v1.2.0)
+# Сниппеты для use_figma (v1.3.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
 ## Хелперы
 
 ```js
-const V = id => figma.variables.getVariableByIdAsync('VariableID:' + id);
+const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id); // можно '1:48' или 'VariableID:1:48'
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
 const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
 const bindNum = (n, field, v) => n.setBoundVariable(field, v); // 'paddingLeft','paddingTop','itemSpacing','topLeftRadius'...
-const style = (t, hash) => t.setTextStyleIdAsync('S:' + hash + ',');           // hash из tokens.md
+const style = (t, hash) => t.setTextStyleIdAsync(hash.startsWith('S:') ? hash : 'S:' + hash + ',');  // хэш или полный ID из tokens.md
 const propKey = (inst, name) => Object.keys(inst.componentProperties).find(k => k.startsWith(name + '#'));
 const setProp = (inst, name, val) => inst.setProperties({ [propKey(inst, name)]: val });
 // шрифты перед любым текстом
@@ -68,7 +68,8 @@ inst.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByI
 
 ```js
 const theme = await figma.variables.getVariableCollectionByIdAsync('VariableCollectionId:1:39');
-const dark = screen.clone(); dark.name = screen.name.replace('Light', 'Dark'); dark.y = screen.y + screen.height + 56; // если просили «правее существующих»: dark.x = screen.x + screen.width + 40; dark.y = screen.y;
+const dark = screen.clone(); dark.name = screen.name.replace('Light', 'Dark');
+dark.x = screen.x + screen.width + 100; dark.y = screen.y;   // по умолчанию справа от Light с шагом 100 (как экраны в файле)
 dark.setExplicitVariableModeForCollection(theme, '1:2');
 ```
 
@@ -83,22 +84,28 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 
 ## Аудит после сборки (правило 11)
 
-Запусти на корневом кадре экрана, ожидай `unboundFills: [], textNoStyle: [], small: []`.
+Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми. `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое; если у клона их заметно меньше, ты проверяешь не тот кадр.
 
 ```js
 const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
-const unboundFills = [], textNoStyle = [], small = [];
+const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [];
 const all = root.findAll(() => true);
+const bound = p => p.boundVariables && p.boundVariables.color;
 for (const n of all) {
-  if (n.type === 'TEXT' && !n.textStyleId) textNoStyle.push(n.id);
-  if ('fills' in n && Array.isArray(n.fills) && n.type !== 'INSTANCE' && n.fills.some(f => f.type === 'SOLID' && f.visible !== false)) {
-    if (!n.fills.every(f => f.boundVariables && f.boundVariables.color)) unboundFills.push(n.id);
+  if (n.type === 'TEXT') {
+    if (!n.textStyleId) textNoStyle.push(n.id);
+    if (n.textAutoResize === 'NONE') fixedText.push(n.id);
   }
+  if ('fills' in n && Array.isArray(n.fills) && n.type !== 'INSTANCE' && n.fills.some(f => f.type === 'SOLID' && f.visible !== false) && !n.fills.every(bound)) unboundFills.push(n.id);
+  if ('strokes' in n && n.type !== 'INSTANCE' && n.strokes.some(s => s.type === 'SOLID') && !n.strokes.every(bound)) unboundStrokes.push(n.id);
   if (n.type === 'INSTANCE' && n.name.startsWith('Button') && n.height < 44) small.push(n.id);
+  if ('layoutMode' in n && n.layoutMode !== 'NONE' && n.type !== 'INSTANCE') {
+    for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[k] % 4 !== 0) offScale.push(n.id + ':' + k);
+  }
 }
-return { total: all.length, unboundFills, textNoStyle, small };
+return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText };
 ```
 
-Аудит Dark-клона: запускай на клоне после `setExplicitVariableModeForCollection`; число узлов в `findAll` у клона с экземплярами может отличаться от оригинала, ориентируйся на пустые `unboundFills` и `textNoStyle`, а полноту проверяй скриншотом. Для обводок добавь проверку: `n.strokes.some(s => s.type==='SOLID') && !n.strokes.every(s => s.boundVariables && s.boundVariables.color)`.
+Для контраста в Dark проверь скриншотом при масштабе 1 (а не 0.5): особенно инициалы в аватарах и серый текст.
 
 Узлы внутри экземпляров компонентов уже привязаны в самом компоненте. У векторов иконок цвет в обводке (`strokes`), он привязан в компоненте.

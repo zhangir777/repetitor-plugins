@@ -1,4 +1,6 @@
-# Токены (v1.2.0)
+# Токены (v1.3.0)
+
+> В хелперы `V` и `style` из `snippets.md` можно передавать как полные ID из этой таблицы (`VariableID:1:48`, `S:…,`), так и короткие (`1:48`, хэш): хелперы сами убирают лишний префикс.
 
 Коллекции: Primitives (`VariableCollectionId:1:2`, скрыта, scopes `[]`) → Theme (`VariableCollectionId:1:39`, режимы Light `1:1`, Dark `1:2`) + Spacing, Radius, Size.
 В экранах и компонентах привязывают только **Theme, Spacing, Radius, Size**. Primitives напрямую не использовать.
@@ -14,6 +16,8 @@
 | text/on-accent | VariableID:1:43 | neutral0 | neutral0 | var(--text-on-accent) | текст на синей кнопке |
 | text/on-cta | VariableID:1:44 | neutral900 | neutral900 | var(--text-on-cta) | текст на оранжевой кнопке (всегда тёмный) |
 | text/link | VariableID:1:45 | primary600 | primary300 | var(--text-link) | ссылки, текст Secondary/Text кнопок, активная вкладка |
+| text/success | VariableID:24:599 | success700 | success300 | var(--text-success) | положительные суммы, успех в тексте |
+| text/warning | VariableID:24:600 | warning700 | warning300 | var(--text-warning) | предупреждение в тексте |
 | text/error | VariableID:1:46 | error700 | error300 | var(--text-error) | текст ошибки |
 | surface/page | VariableID:1:47 | neutral50 | neutral900 | var(--surface-page) | фон экрана |
 | surface/card | VariableID:1:48 | neutral0 | neutral800 | var(--surface-card) | карточки, поля, шапка, таббар |

@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.2.0)
+# Figma: ключи и ID (v1.3.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -25,7 +25,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 | Cards & Navigation | 1:103 |
 | Key screens | 1:105 |
 | Archive | 1:106 |
-| sandbox (пустая, для тестов) | 1:107 |
+| sandbox (тестовая; там кадры прошлых прогонов TEST-*, не удаляй чужие, новые ставь правее максимального x + 100) | 1:107 |
 
 ## Компоненты
 
@@ -44,7 +44,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 - Type: Text | Password (глаз справа) | Search (лупа слева)
 - State: Default | Focus | Filled | Error | Disabled
 - Свойства: `Label#3:0` TEXT, `Show label#3:48` BOOLEAN, `Show helper#3:64` BOOLEAN.
-- Слои: `label`, `field` (внутри `icon-left`, `value`, `icon-right`), `helper`. Значение и подсказку правят текстом слоя `value` и `helper` внутри экземпляра.
+- Слои: `label`, `field` (внутри `icon-left`, `value`, `icon-right`), `helper`. Значение и подсказку правят текстом слоя `value` и `helper` внутри экземпляра. В State=Default слой `value` служит плейсхолдером (серый), в Filled это введённое значение. Отдельного суффикса валюты («₸») и многострочного поля нет: валюту пиши в само значение.
 - Высота поля 48, ширина по умолчанию 320, растягивается (`layoutSizingHorizontal='FILL'`).
 
 ### Tag (set 3:148, key `07b6dfaabe66841ea748ca3b2ec23cad22fd1653`)
@@ -74,7 +74,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 Универсальная карточка «аватар + название + подзаголовок + рейтинг + цена + тег»: подходит для репетитора, ресторана, курса, товара. `Rating` это одна строка целиком (по умолчанию «4.9 · 120 отзывов»), правь её полностью. Внутри вложенные экземпляры `avatar` (Size M) и `tag` (Neutral). Подпись тега меняют так: `inst.findOne(n=>n.name==='tag').findOne(n=>n.name==='label').characters = '...'`. Инициалы: слой `initials`.
 
 ### Header (component 4:17, key `b596c1c238dd3b1a498f477ab2af80b39fc4cefd`)
-390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа по 40 px. Слои `icon-back` (Arrow Left) и `icon-action` (по умолчанию Bell). Иконку меняют: `inst.findOne(n=>n.name==='icon-action').swapComponent(iconComponent)`.
+390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа по 44 px (зона касания 44 × 56). Слои `icon-back` (Arrow Left) и `icon-action` (по умолчанию Bell). Иконку меняют: `inst.findOne(n=>n.name==='icon-action').swapComponent(iconComponent)`.
 
 ### ListRow (component 14:23, key `46373a43e1552f3a093b2e8fd80968d1633d98e0`)
 Строка списка 358×56. Собственный padding 16/12 (по бокам 16, сверху и снизу 12), gap 12, без заливки. Слои по порядку: `avatar` (S), `texts` (`title`, `subtitle`), `tag`, `value`, `switch`, `chevron`.
@@ -89,7 +89,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 358×1, цвет border/default. Между строками ListRow. Растягивать FILL.
 
 ### TabBar (set 4:91, key `78ef66b33fef5233ad2f0b0d353427cd1c3c0214`)
-390×64. Вариант `Active=<X>`. Всегда 4 вкладки. Подписи и иконки можно переопределить: слои `tab-Home|Search|Messages|Profile` > `label` (TEXT, `.characters`) и `icon` (`swapComponent`).
+390×64. Вариант `Active=<X>`. Всегда 4 вкладки (`Active=Home|Search|Messages|Profile` = вкладки 1–4, названия служебные). Подписи и иконки можно переопределить: слои `tab-Home|Search|Messages|Profile` > `label` (TEXT, `.characters`) и `icon` (`swapComponent`).
 
 | Active | ID | key |
 |---|---|---|

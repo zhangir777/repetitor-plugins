@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-11-27
+- Раунд 3 (банк): +14 иконок (Filter, More, Edit, Trash, Lock, Qr Code, Arrow Up/Down/Up Right, Heart, Bag, Card, Wallet, Info), всего 32.
+- Новые переменные text/success и text/warning (Light и Dark).
+- Header: слоты 44 px (зона касания 44×56).
+- SKILL.md: CTA = деньги или запись; таблица «экран → TabBar»; названия вариантов TabBar служебные; рецепт пустого состояния; мало/много контента; нет статус-бара; десктоп не собирать, готовая фраза ответа; секция с действием; положительные суммы.
+- snippets.md: хелперы принимают полные и короткие ID; один способ позиции Dark-клона; расширенный аудит (обводки, шаг 4, фиксированный текст).
+- keys.md: sandbox описана верно; Input default value = плейсхолдер.
+
 ## 1.2.0 — 2026-11-27
 - Новые компоненты: Switch (Off/On), Divider.
 - ListRow: слоты Tag, Chevron, Switch (свойства Show tag, Show chevron, Show switch, Switch).

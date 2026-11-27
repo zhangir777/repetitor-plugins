@@ -1,6 +1,6 @@
-# Иконки (v1.2.0)
+# Иконки (v1.3.0)
 
-18 иконок, страница Icons (1:98). Все 24×24, контур 2 px, скруглённые концы, цвет контура привязан к `text/primary`. Внутри каждой один векторный слой `glyph`.
+32 иконки, страница Icons (1:98). Все 24×24, контур 2 px, скруглённые концы, цвет контура привязан к `text/primary`. Внутри каждой один векторный слой `glyph`.
 
 Правила:
 - Иконку вставляют экземпляром компонента, размер 24 (для звезды рейтинга 16).
@@ -28,5 +28,19 @@
 | Navigation/User | 1:156 | f06f081078b1ba27591b8246758f82a3e3bd48ed |
 | Navigation/Bell | 1:159 | 7149e48c120fa5fa9fbf2c476dadf206e58b4e61 |
 | Status/Spinner | 1:162 | fa730127d32c9a5017a941f9c90b8d716c549d54 |
+| Actions/Filter | 24:603 | c8d529946e1a499f8b0bcb6dd3360304974e4d50 |
+| Actions/More | 24:606 | 5eb605d4597c4b5011120ce64902561bba5f5721 |
+| Actions/Edit | 24:609 | df041838a0b65f71a13abae07424e5f745019a73 |
+| Actions/Trash | 24:612 | 72482644709d18c2ef7f594980cdf2edd336b988 |
+| Actions/Lock | 24:618 | 6f7494bb796c73810caa90611ac7bb4fd83b1d7e |
+| Actions/Qr Code | 24:626 | 6b452d6179a4622b8763e9188b26683fa5497fd2 |
+| Arrows/Arrow Up | 24:629 | 6e0fef2c59a1b8435e22d1aac281db2e3b18356d |
+| Arrows/Arrow Down | 24:632 | 4e4620933c31435858974755223dcc97a364d925 |
+| Arrows/Arrow Up Right | 24:635 | 4c81cbf92b999a6f0b8e37ff09501c9fb1703840 |
+| Content/Heart | 24:638 | f785900570aa7b36a7a46c7bb09cb4e46162d006 |
+| Content/Bag | 24:641 | 0afe85182a2ef1d3b24ccbb1575d555995f6f4c2 |
+| Finance/Card | 24:647 | 4ada1160051432834ce84fab60007abac200379a |
+| Finance/Wallet | 24:653 | ff643f3cf8572502bb67d9c79e775f161f4a1eb5 |
+| Status/Info | 24:659 | daf0430f91b5645cada06b2faf949701d8884b22 |
 
-Подбор: назад = Arrow Left; вперёд, «подробнее» = Chevron Right; раскрыть = Chevron Down; поиск = Search; показать пароль = Eye; рейтинг = Star; запись, дата = Calendar; время = Clock; чат = Message; уведомления = Bell; профиль = User; главная = Home; закрыть = Close; готово = Check; добавить = Plus; загрузка = Spinner; избранное = Bookmark.
+Подбор: назад = Arrow Left; вперёд, «подробнее» = Chevron Right; раскрыть = Chevron Down; поиск = Search; показать пароль = Eye; рейтинг = Star; запись, дата = Calendar; время = Clock; чат = Message; уведомления = Bell; профиль = User; главная = Home; закрыть = Close; готово = Check; добавить = Plus; загрузка = Spinner; избранное = Bookmark или Heart; фильтры = Filter; ещё/меню = More; редактировать = Edit; удалить = Trash; безопасность, PIN = Lock; QR = Qr Code; пополнить, вверх = Arrow Up; вывести, вниз = Arrow Down; перевод, отправить = Arrow Up Right; карта = Card; кошелёк, баланс = Wallet; покупки, заказ = Bag; информация = Info.
