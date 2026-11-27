@@ -1,4 +1,4 @@
-// Аудит экрана (v1.13.0). Вставь файл в вызов use_figma ОТДЕЛЬНЫМ вызовом после сборки или клонирования (вложенные экземпляры должны успеть загрузиться),
+// Аудит экрана (v1.14.0). Вставь файл в вызов use_figma ОТДЕЛЬНЫМ вызовом после сборки или клонирования (вложенные экземпляры должны успеть загрузиться),
 // замени ID и верни результат. Ожидай все массивы пустыми, см. пояснения в snippets.md (раздел «Аудит после сборки»).
 const audit = async rootId => {
   const root = await figma.getNodeByIdAsync(rootId);
@@ -7,7 +7,7 @@ const audit = async rootId => {
   const unboundNums = [], clipped = [], detached = []; let primaryCount = 0;
   const vis = n => { for (let p = n; p && p !== root.parent; p = p.parent) if (p.visible === false) return false; return true; };   // узел и все его предки видимы
   const inInst = n => { for (let p = n.parent; p && p !== root.parent; p = p.parent) if (p.type === 'INSTANCE') return true; return false; };   // текст внутри экземпляра компонента
-  const COMP = ['Button','Input','Tag','Avatar','TutorCard','ListingCard','Header','ListRow','TabBar','Switch','Divider','Chip','SectionHeader','EmptyState','ProgressBar','Option','PlanCard','StepRow','Stepper','SegmentedControl','Checkbox','MessageInput','PhotoTile'];
+  const COMP = ['Button','Input','Tag','Avatar','TutorCard','ListingCard','Header','ListRow','TabBar','Switch','Divider','Chip','SectionHeader','EmptyState','ProgressBar','Option','PlanCard','StepRow','Stepper','SegmentedControl','Checkbox','MessageInput','PhotoTile','NewsCard'];
   const all = root.findAll(() => true);
   const bound = p => p.boundVariables && p.boundVariables.color;
   const rb = root.absoluteBoundingBox;

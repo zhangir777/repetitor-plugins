@@ -1,5 +1,5 @@
-// Пролог для каждого вызова use_figma (v1.13.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
-// Здесь всё нужное для сборки экрана: mkText, mkHeader, mkTabBar, mkPanel, mkRow, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
+// Пролог для каждого вызова use_figma (v1.14.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
 const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
@@ -34,6 +34,10 @@ const mkHeader = async (parent, title, { back = true, actionIconId = null } = {}
   setProp(h, 'Title', title); setProp(h, 'Show back', back); setProp(h, 'Show action', !!actionIconId);   // действие включено по умолчанию: выключай явно
   if (actionIconId) h.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByIdAsync(actionIconId));
   return h;
+};
+// mkParagraph(parent, chars, { hash, color }): абзац длинного текста (по умолчанию Body/M, text/primary), переносится по ширине FILL
+const mkParagraph = async (parent, chars, { hash = 'f11b85b6f3ae996da89c9c76db0b436fe091adb3', color } = {}) => {
+  const t = await mkText('paragraph', chars, hash, color); parent.appendChild(t); t.textAutoResize = 'HEIGHT'; t.layoutSizingHorizontal = 'FILL'; return t;
 };
 const mkSpring = parent => { const s = figma.createAutoLayout(); s.name = 'spring'; s.fills = []; parent.appendChild(s); s.layoutSizingVertical = 'FILL'; s.layoutSizingHorizontal = 'FILL'; return s; };
 // Панель-контейнер. rows = true: внутри ListRow (padding и gap space/0), иначе padding space/16 и gap space/8. Обводка добавляет 2 px к высоте.

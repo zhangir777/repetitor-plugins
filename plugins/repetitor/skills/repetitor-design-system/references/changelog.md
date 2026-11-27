@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.0 — 2026-11-27
+- Раунд 14 («Лента», новости и статьи, 8/10): новый компонент NewsCard (`Layout=Card|Row`, свойства Category, Title, Meta; иерархия новостная: заголовок главнее категории и источника), иконка Bookmark Filled (accent/default), всего 66 иконок.
+- prelude.js: mkParagraph (абзац Body/M, FILL, перенос). snippets.md: раздел «Длинный экран и текст статьи» с кодом (порядок resize и primaryAxisSizingMode), рецепты byline, цитаты, обложки.
+- SKILL.md: строки для новости, статьи, закладки; статья без TabBar (противоречие про TabBar в длинном экране убрано); лимиты NewsCard. audit.js: NewsCard в списке компонентов.
+
 ## 1.13.0 — 2026-11-27
 - Раунд 13 («Барахолка», маркетплейс объявлений, 8/10): новые компоненты MessageInput (Input и круг отправки) и PhotoTile (Kind=Add/Filled); проверены в Light и Dark.
 - Новый файл references/audit.js: аудит одной функцией `audit(rootId)`; prelude.js дополнен mkText, mkHeader, mkTabBar (меньше копирования кода в каждый вызов), дубли убраны из snippets.md.

@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.13.0)
+# Figma: ключи и ID (v1.14.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -122,6 +122,9 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 
 ### ChatBubble (set 90:50, key `bf14c7b1e23d94b3e38157caeead39364803a942`)
 Пузырь сообщения, 358 в ширину, высота HUG. `Direction=In` (90:42, key `ca985386f1e83cd0b077c42071d4bf188d032495`: слева, surface/muted, текст text/primary) | `Direction=Out` (90:46, key `c141fa73c2cd6c675219241bb507710fda8457a0`: справа, accent/default, текст text/on-accent). Пузырь hug с радиусом 16, текст переносится на 246 px. Свойства `Text#90:0`, `Time#90:3` (TEXT), `Show time#90:6` (BOOLEAN). Колонка auto-layout с gap space/8, каждый экземпляр FILL по ширине (высота сама растёт).
+
+### NewsCard (set 100:70, key `c5a922d459048d9fed1c388b6daa6c606e178efc`)
+Карточка новости или статьи, 358 в ширину, высота HUG. `Layout=Card` (100:54, key `88def9c116afe08e74b58175aca1ab54c5b8d1ff`: обложка-заглушка 180 сверху, ~318 в высоту) | `Layout=Row` (100:62, key `a655f75167931f175368b08152d169ece00d4874`: текст слева, миниатюра 88 справа, ~138 в высоту). Иерархия как в новостях: категория Caption text/link, заголовок Heading/H3, источник и время Caption text/secondary. Свойства `Category#100:0`, `Title#100:3`, `Meta#100:6` (TEXT). Заголовок до ~40 знаков в Card, до ~36 в Row (две строки). Закладку «сохранено» поверх не ставят: рядом или в Header используй Bookmark Filled.
 
 ### MessageInput (component 96:42, key `050480bb941d123082d4ec836aa9daeaa5676941`)
 Поле ввода сообщения 358×48: Input (слой `input`, Text/Default без подписи и подсказки, FILL) и круг `send` 48 accent/default с иконкой Arrow Up (text/on-accent). Единый компонент без свойств: текст меняй слоем `value` внутри `input` (в Default это серый плейсхолдер «Введите текст», для набранного текста сделай слой цветом text/primary переменной `1:40`). Ставь внизу экрана строкой FILL над TabBar или у нижнего края вместо TabBar.

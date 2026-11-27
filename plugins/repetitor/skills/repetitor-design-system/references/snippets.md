@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.13.0)
+# Сниппеты для use_figma (v1.14.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -196,3 +196,20 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 Для контраста в Dark проверь скриншотом при масштабе 1 (а не 0.5): особенно инициалы в аватарах и серый текст.
 
 Узлы внутри экземпляров компонентов уже привязаны в самом компоненте. У векторов иконок цвет в обводке (`strokes`), он привязан в компоненте.
+
+## Длинный экран и текст статьи
+
+Экран выше 844 (статья, длинный список). Порядок важен: сначала `resize(390, 844)`, потом высота по содержимому, иначе кадр останется 844.
+
+```js
+const screen = figma.createAutoLayout('VERTICAL'); screen.name = 'Article'; screen.itemSpacing = 0;
+bindFill(screen, await V('1:47'));
+screen.resize(390, 844); screen.primaryAxisSizingMode = 'AUTO';   // ширина 390, высота растёт по содержимому
+await mkHeader(screen, 'Статья');                                // Header сверху, в макете не «липкий»
+const content = figma.createAutoLayout('VERTICAL'); content.name = 'content'; content.fills = [];
+screen.appendChild(content); content.layoutSizingHorizontal = 'FILL';   // высота HUG по умолчанию
+for (const f of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) bindNum(content, f, await V('1:70'));
+await mkParagraph(content, 'Текст абзаца…');                      // абзац: Body/M, FILL, перенос строк
+```
+
+Элементы статьи (отдельных компонентов нет): заголовок Heading/H2 `mkText` + `textAutoResize='HEIGHT'` + FILL; byline: ряд HORIZONTAL gap space/8 (Avatar S, колонка из имени Label/M и даты Caption text/secondary); обложка: заглушка 358×200 surface/muted с иконкой Image; цитата: ряд из полосы шириной 4 accent/default и текста Body/M; подзаголовок внутри текста Heading/H3. Блок «Читайте также»: NewsCard `Layout=Row`. TabBar на экран статьи не ставят (это деталь, а не вкладка).
