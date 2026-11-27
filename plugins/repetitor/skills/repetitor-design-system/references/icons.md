@@ -1,6 +1,6 @@
-# Иконки (v1.5.0)
+# Иконки (v1.6.0)
 
-38 иконок, страница Icons (1:98). Все 24×24, контур 2 px, скруглённые концы, цвет контура привязан к `text/primary`. Внутри каждой один векторный слой `glyph`.
+44 иконки, страница Icons (1:98). Все 24×24, контур 2 px, скруглённые концы, цвет контура привязан к `text/primary`. Внутри каждой один векторный слой `glyph`.
 
 Правила:
 - Иконку вставляют экземпляром компонента, размер 24 (для звезды рейтинга 16).
@@ -48,5 +48,11 @@
 | Actions/Phone | 38:4 | 974af465db5288fd51d845ce14cccda240f0a542 |
 | Status/Check Circle | 38:10 | 8c30c91a21069e55cd570fd8b33ec6dcce0df8c2 |
 | Content/Medical Cross | 38:16 | f0b00f4cb8eaf9dd10cc9ca3898a883aa3f5ec9b |
+| Actions/Share | 44:33 | 873aae1b262f8c4a72afd79e11622192c2f74ed0 |
+| Content/Wifi | 44:39 | f694834e6ebc37f38ffe6fb53597f3c8103df8d5 |
+| Content/Bed | 44:42 | 1c12c581b2ac86f33e8e44bf4c6782ba7fa1c533 |
+| Content/Area | 44:48 | 34ecb657eb23148a5c981ba8170de521d965b688 |
+| Content/Car | 44:56 | 61eedbdff2491d22cfccc3ffdcad36792bd1974e |
+| Content/Heart Filled | 44:59 | 5c264013d3bc9a76eca74ac68400fd410bf3afec |
 
-Подбор: назад = Arrow Left; вперёд, «подробнее» = Chevron Right; раскрыть = Chevron Down; поиск = Search; показать пароль = Eye; рейтинг = Star; запись, дата = Calendar; время = Clock; чат = Message; уведомления = Bell; профиль = User; главная = Home; закрыть = Close; готово = Check; добавить = Plus; загрузка = Spinner; избранное = Bookmark или Heart; фильтры = Filter; ещё/меню = More; редактировать = Edit; удалить = Trash; безопасность, PIN = Lock; QR = Qr Code; пополнить, вверх = Arrow Up; вывести, вниз = Arrow Down; перевод, отправить = Arrow Up Right; карта = Card; кошелёк, баланс = Wallet; покупки, заказ = Bag; информация = Info; место, адрес, город, отель, поездка = Map Pin; гости, люди, группа = Users; фото, изображение = Image; звонок, телефон = Phone; успех, «записано», «оплачено» = Check Circle; клиника, врач, здоровье = Medical Cross.
+Подбор: назад = Arrow Left; вперёд, «подробнее» = Chevron Right; раскрыть = Chevron Down; поиск = Search; показать пароль = Eye; рейтинг = Star; запись, дата = Calendar; время = Clock; чат = Message; уведомления = Bell; профиль = User; главная = Home; закрыть = Close; готово = Check; добавить = Plus; загрузка = Spinner; избранное = Bookmark или Heart; фильтры = Filter; ещё/меню = More; редактировать = Edit; удалить = Trash; безопасность, PIN = Lock; QR = Qr Code; пополнить, вверх = Arrow Up; вывести, вниз = Arrow Down; перевод, отправить = Arrow Up Right; карта = Card; кошелёк, баланс = Wallet; покупки, заказ = Bag; информация = Info; место, адрес, город, отель, поездка = Map Pin; гости, люди, группа = Users; фото, изображение = Image; звонок, телефон = Phone; успех, «записано», «оплачено» = Check Circle; клиника, врач, здоровье = Medical Cross; поделиться = Share; интернет = Wifi; комнаты, спальня = Bed; площадь = Area; парковка, авто = Car; избранное добавлено = Heart Filled (заливка и обводка text/error, цвет не менять).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 — 2026-11-27
+- Раунд 6 (аренда квартир «Домик»): новый компонент ListingCard (Layout=Card/Row, свойства Price/Title/Address/Show tag/Show favorite/Favorite). +6 иконок (Share, Wifi, Bed, Area, Car, Heart Filled), всего 44.
+- SKILL.md: бюджет высоты content (724/788/780/844), ширина и перенос Chip, две пружины для центра EmptyState, пустое состояние корневой вкладки с TabBar, убрано противоречие про «товар» в TutorCard, как смотреть скриншот, y=100 и Dark под Light, пропуск discovery через search_design_system, описание шире (каталог, объявления).
+- snippets.md: аудит дополнен проверками `clipped` (контент вне контейнера) и `unboundNums` (отступы, зазоры, радиусы без переменных), Chip в проверке касания, DEFAULTS сверен с реальными значениями; mkHeader; мелкие рецепты; ListingCard.
+- keys.md: ListingCard, Chip Default = surface/card.
+
 ## 1.5.0 — 2026-11-27
 - Раунд 5 (клиника): +3 иконки (Phone, Check Circle, Medical Cross), всего 38.
 - Новые компоненты: Chip (Default/Selected/Disabled, высота 44), SectionHeader (заголовок + действие), EmptyState (Size=Section/Screen). Chip исправляет перевёрнутую иерархию выбранного тега в Dark.

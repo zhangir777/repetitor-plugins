@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.5.0)
+# Figma: ключи и ID (v1.6.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -25,7 +25,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 | Cards & Navigation | 1:103 |
 | Key screens | 1:105 |
 | Archive | 1:106 |
-| sandbox (тестовая; там кадры прошлых прогонов TEST-*, не удаляй чужие, новые ставь правее: `maxRight = max(x + width)` по всем кадрам страницы, новый `x = maxRight + 100`, не от левого края последнего кадра) | 1:107 |
+| sandbox (тестовая; там кадры прошлых прогонов TEST-*, не удаляй чужие, новые ставь правее: `maxRight = max(x + width)` по всем кадрам страницы, новый `x = maxRight + 100`, `y = 100`, не от левого края последнего кадра; Dark-клон можно положить под свой Light: `y + 944`) | 1:107 |
 
 ## Компоненты
 
@@ -91,13 +91,23 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 | Selected | 38:41 | 78be072a321424c9e396d49d063ebd3ba01ef6d5 |
 | Disabled | 38:43 | 923bc015e0608ad3e57ae4d310d612a4c7d76dda |
 
-Default: белый фон и рамка border/strong; Selected: синий accent/default, белый текст; Disabled: серый фон, текст disabled. Слой текста `label`.
+Default: фон surface/card и рамка border/strong; Selected: синий accent/default, белый текст; Disabled: серый фон, текст disabled. Слой текста `label`.
 
 ### SectionHeader (component 38:46, key `98928565fa6d9ede00ac9a9d81227fdaa6dcfa6c`)
 358×28. Заголовок H3 слева, действие Label/M цветом text/link справа. Свойства: `Title#38:4`, `Action#38:5` (TEXT), `Show action#38:6` BOOLEAN (true). Растягивать FILL.
 
 ### EmptyState (set 38:61, key `a1fa1d953b15202e1569169588b3396be2df97c9`)
 Круг с иконкой, заголовок, пояснение. Варианты `Size=Section` (38:49, key 428ba825a2e2736d9c3a6c7bbf2d6efbc67c452e, круг 48, заголовок Label/M) и `Size=Screen` (38:55, key de9961b81720bbba3bd9cab1a01769d090847fa2, круг 64, заголовок H3). Свойства: `Title#38:7`, `Text#38:10` (TEXT), `Icon#38:13` INSTANCE_SWAP (по умолчанию Info; передай id компонента иконки). Кнопки в компоненте нет. Растягивать FILL.
+
+### ListingCard (set 44:86, key `968a2b8b00ad4d48b1aa8433a1375bf476032ad6`)
+Карточка объявления (квартира, товар, блюдо без рейтинга). Ширина 358, FILL. Варианты `Layout=<L>`:
+
+| Layout | ID | key | Размер |
+|---|---|---|---|
+| Card | 44:60 | c564ec5d64d31c68b12d5d801477381bf91bc7ea | фото 358×200, высота ~338 |
+| Row | 44:73 | d7b305372ccb2c6908c9ac11752075d00a7c1f4a | миниатюра 88×88, высота ~114–130 |
+
+Свойства: `Price#44:0`, `Title#44:3`, `Address#44:6` (TEXT); `Show tag#44:9`, `Show favorite#44:12` (BOOLEAN, true); `Favorite#44:15` INSTANCE_SWAP (по умолчанию Heart 24:638; для «добавлено» передай `44:59`). Слои: `photo` (внутри `photo-icon`), `price-row` (`price`, `icon-favorite`), `title`, `address`, `tag` (Tag Neutral, подпись `tag > label`). Фото-заглушка: настоящее фото кладут заливкой слоя `photo`.
 
 ### Switch (set 18:37, key `5f635ce15c2d7e7ac1ac44bc62a9cec643186230`)
 44×24. Варианты `State=Off` (`18:33`, key `de4628999abeb127126be136f5e5d68312d4a6b0`), `State=On` (`18:35`, key `ffbebb72c16dbcc8fe895c566ee5bfb9c0201326`). Обычно внутри ListRow, отдельно ставят справа в строке-контейнере.

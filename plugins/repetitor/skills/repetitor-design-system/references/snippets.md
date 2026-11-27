@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.5.0)
+# Сниппеты для use_figma (v1.6.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -94,6 +94,40 @@ const mkTabBar = async (parent, active /* 0..3 */, tabs /* [{label, iconId}] x4 
 };
 ```
 
+## Header одной строкой
+
+```js
+const mkHeader = async (parent, title, { back = true, actionIconId = null } = {}) => {
+  const h = (await figma.getNodeByIdAsync('4:17')).createInstance(); parent.appendChild(h); h.layoutSizingHorizontal = 'FILL';
+  setProp(h, 'Title', title); setProp(h, 'Show back', back); setProp(h, 'Show action', !!actionIconId);   // действие включено по умолчанию: выключай явно
+  if (actionIconId) h.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByIdAsync(actionIconId));
+  return h;
+};
+```
+
+## Мелкие рецепты
+
+```js
+// Панель настроек: ListRow + Divider, padding и gap = space/0 (VariableID:18:2)
+//   card = карточка-панель, bindNum(card, 'paddingLeft'|…|'itemSpacing', await V('18:2')); внутри ListRow, Divider, ListRow …; всё FILL.
+// Ряд кнопок 50/50: auto-layout HORIZONTAL, gap space/8 (1:68), обе кнопки layoutSizingHorizontal = 'FILL' (Primary L + Secondary L).
+// Ряд «иконка + текст» (адрес, удобство): HORIZONTAL, counterAxisAlignItems='CENTER', gap space/8; иконка 24 (swap), текст Body/S или Caption, цвет text/secondary.
+// Строка «цена + период»: HORIZONTAL, counterAxisAlignItems='MAX' (по базовой линии), gap space/4: цена Heading/H3 + период Caption text/secondary.
+// Две пружины для центра: mkSpring до и после блока (EmptyState), кнопку ставь после нижней.
+// Фото-заглушка: auto-layout VERTICAL по центру, fill surface/muted, radius/16 (миниатюра radius/12), внутри экземпляр Image 24; размеры 358×200 или 88×88.
+```
+
+## ListingCard
+
+```js
+const lc = await figma.getNodeByIdAsync('44:86');
+const card = lc.children.find(v => v.name === 'Layout=Card').createInstance();   // или 'Layout=Row'
+parent.appendChild(card); card.layoutSizingHorizontal = 'FILL';
+setProp(card, 'Price', '180 000 ₸ / мес'); setProp(card, 'Title', '2-комнатная, 54 м²'); setProp(card, 'Address', 'Алматы, ул. Абая 10');
+setProp(card, 'Show tag', false);
+setProp(card, 'Favorite', '44:59');   // «добавлено» = Heart Filled (передай id компонента иконки)
+```
+
 ## Пружина, строка секции, перенос тегов
 
 ```js
@@ -145,12 +179,13 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 
 ## Аудит после сборки (правило 11)
 
-Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми (`modes` у Light пустой, у Dark содержит Dark). `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48).
+Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми. `modes` не массив, а объект: у Light `{}`, у Dark `{"VariableCollectionId:1:39": "1:2"}`. `clipped` ловит контент, вышедший за свой контейнер (например за content под TabBar); `unboundNums` ловит отступы, зазоры и радиусы без привязки к Spacing/Radius (правило 2). `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48).
 
 ```js
 const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
 const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [];
-const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Пока ничего нет', 'Здесь появится содержимое', 'Label', 'Title'];   // забытый дефолтный текст компонентов (плейсхолдеры полей Input Default сюда не входят: проверь их глазами)
+const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'Название', 'Описание', '0 ₸', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час'];   // забытые дефолтные тексты компонентов (реальные defaultValue, сверено с файлом); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
+const unboundNums = [], clipped = [];
 const all = root.findAll(() => true);
 const bound = p => p.boundVariables && p.boundVariables.color;
 const rb = root.absoluteBoundingBox;
@@ -164,12 +199,21 @@ for (const n of all) {
   }
   if ('fills' in n && Array.isArray(n.fills) && n.type !== 'INSTANCE' && n.fills.some(f => f.type === 'SOLID' && f.visible !== false) && !n.fills.every(bound)) unboundFills.push(n.id);
   if ('strokes' in n && n.type !== 'INSTANCE' && n.strokes.some(s => s.type === 'SOLID') && !n.strokes.every(bound)) unboundStrokes.push(n.id);
-  if (n.type === 'INSTANCE' && n.name.startsWith('Button') && n.height < 44) small.push(n.id);
+  if (n.type === 'INSTANCE' && (n.name.startsWith('Button') || n.name.startsWith('Chip')) && n.height < 44) small.push(n.id);
+  if (n.type === 'FRAME' && n !== root && n.layoutMode !== 'NONE' && b) {   // контент вышел за границы контейнера (clipsContent режет молча)
+    for (const ch of n.children) { const cb = ch.absoluteBoundingBox; if (ch.visible !== false && cb && (cb.x < b.x - 0.5 || cb.y < b.y - 0.5 || cb.x + cb.width > b.x + b.width + 0.5 || cb.y + cb.height > b.y + b.height + 0.5)) clipped.push(ch.id); }
+  }
+  if (n.type !== 'INSTANCE' && n !== root && 'boundVariables' in n) {   // правило 2: отступы и радиусы привязаны к переменным
+    const bv = n.boundVariables || {};
+    if ('layoutMode' in n && n.layoutMode !== 'NONE') for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom']) if (n[k] > 0 && !bv[k]) unboundNums.push(n.id + ':' + k);
+    if ('layoutMode' in n && n.layoutMode !== 'NONE' && n.primaryAxisAlignItems !== 'SPACE_BETWEEN' && n.itemSpacing > 0 && !bv.itemSpacing) unboundNums.push(n.id + ':itemSpacing');
+    if ('topLeftRadius' in n && n.topLeftRadius > 0 && !bv.topLeftRadius) unboundNums.push(n.id + ':radius');
+  }
   if ('layoutMode' in n && n.layoutMode !== 'NONE' && n.type !== 'INSTANCE') {
     for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[k] % 4 !== 0) offScale.push(n.id + ':' + k);
   }
 }
-return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, placeholders, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
+return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, clipped, unboundNums, placeholders, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
 ```
 
 Для контраста в Dark проверь скриншотом при масштабе 1 (а не 0.5): особенно инициалы в аватарах и серый текст.
