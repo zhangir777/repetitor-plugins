@@ -1,6 +1,6 @@
-# Иконки (v1.7.0)
+# Иконки (v1.8.0)
 
-51 иконка, страница Icons (1:98). Все 24×24, контур 2 px, скруглённые концы, цвет контура привязан к `text/primary`. Внутри каждой один векторный слой `glyph`.
+54 иконки, страница Icons (1:98). Все 24×24, контур 2 px, скруглённые концы, цвет контура привязан к `text/primary`. Внутри каждой один векторный слой `glyph`.
 
 Правила:
 - Иконку вставляют экземпляром компонента, размер 24 (для звезды рейтинга 16).
@@ -61,5 +61,8 @@
 | Actions/Settings | 50:66 | 4dc1487852183ad1b7e189c6f97f03a7a5a0c4d4 |
 | Content/Volume | 50:73 | af1c131407535056a94b38b9ab6534f5ecb34b5d |
 | Actions/Close Circle | 50:80 | 2601202b8a2c899ca48714f33f357a103bdfd221 |
+| Content/Plane | 59:2449 | 4bef0b1a1c07b37bea7f4b2cdcfd4fece31bcec4 |
+| Arrows/Swap Vertical | 59:2455 | 007bb8d5d7bed4f03bb4ef422f0d4c585b4f1ead |
+| Actions/Minus | 59:2461 | 66658991df7b7e975fb12da4d25390bda1e68f46 |
 
-Подбор: назад = Arrow Left; вперёд, «подробнее» = Chevron Right; раскрыть = Chevron Down; поиск = Search; показать пароль = Eye; рейтинг = Star; запись, дата = Calendar; время = Clock; чат = Message; уведомления = Bell; профиль = User; главная = Home; закрыть = Close; готово = Check; добавить = Plus; загрузка = Spinner; избранное = Bookmark или Heart; фильтры = Filter; ещё/меню = More; редактировать = Edit; удалить = Trash; безопасность, PIN = Lock; QR = Qr Code; пополнить, вверх = Arrow Up; вывести, вниз = Arrow Down; перевод, отправить = Arrow Up Right; карта = Card; кошелёк, баланс = Wallet; покупки, заказ = Bag; информация = Info; место, адрес, город, отель, поездка = Map Pin; гости, люди, группа = Users; фото, изображение = Image; звонок, телефон = Phone; успех, «записано», «оплачено» = Check Circle; клиника, врач, здоровье = Medical Cross; поделиться = Share; интернет = Wifi; комнаты, спальня = Bed; площадь = Area; парковка, авто = Car; избранное добавлено = Heart Filled (заливка и обводка text/error, цвет не менять); серия дней, огонь = Flame; курс, урок, словарь, книга = Book; награда, достижение = Trophy; язык, сайт, мир = Globe; настройки = Settings (шестерёнка; фильтры = Filter); звук, озвучка = Volume; неверно, ошибка в кружке = Close Circle (верно = Check Circle); закрыто, замок = Lock.
+Подбор: назад = Arrow Left; вперёд, «подробнее» = Chevron Right; раскрыть = Chevron Down; поиск = Search; показать пароль = Eye; рейтинг = Star; запись, дата = Calendar; время = Clock; чат = Message; уведомления = Bell; профиль = User; главная = Home; закрыть = Close; готово = Check; добавить = Plus; загрузка = Spinner; избранное = Bookmark или Heart; фильтры = Filter; ещё/меню = More; редактировать = Edit; удалить = Trash; безопасность, PIN = Lock; QR = Qr Code; пополнить, вверх = Arrow Up; вывести, вниз = Arrow Down; перевод, отправить = Arrow Up Right; карта = Card; кошелёк, баланс = Wallet; покупки, заказ = Bag; информация = Info; место, адрес, город, отель, поездка = Map Pin; гости, люди, группа = Users; фото, изображение = Image; звонок, телефон = Phone; успех, «записано», «оплачено» = Check Circle; клиника, врач, здоровье = Medical Cross; поделиться = Share; интернет = Wifi; комнаты, спальня = Bed; площадь = Area; парковка, авто = Car; избранное добавлено = Heart Filled (заливка и обводка text/error, цвет не менять); серия дней, огонь = Flame; курс, урок, словарь, книга = Book; награда, достижение = Trophy; язык, сайт, мир = Globe; настройки = Settings (шестерёнка; фильтры = Filter); звук, озвучка = Volume; неверно, ошибка в кружке = Close Circle (верно = Check Circle); закрыто, замок = Lock; самолёт, рейс, перелёт = Plane (наземный транспорт и «поездки» = Map Pin, Car); поменять местами «Откуда / Куда» = Swap Vertical; убавить = Minus (прибавить = Plus).

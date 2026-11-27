@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.7.0)
+# Сниппеты для use_figma (v1.8.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -64,6 +64,9 @@ setProp(btn, 'Label', 'Войти');
 ```js
 inst.findOne(n => n.name === 'initials').characters = 'МГ';       // шрифт Inter загружен выше
 inst.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByIdAsync('1:114'));
+// Перекраска иконки (проверено, работает на экземпляре; после присвоения перечитай boundVariables, чтобы убедиться):
+const g = icon.children[0];   // слой glyph
+g.strokes = [figma.variables.setBoundVariableForPaint(g.strokes[0], 'color', await V('1:41'))];   // text/secondary
 ```
 
 ## Тёмная версия экрана
@@ -210,7 +213,7 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 ```js
 const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
 const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [];
-const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'Название', 'Описание', '0 ₸', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час'];   // забытые дефолтные тексты компонентов (реальные defaultValue, сверено с файлом); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
+const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'Название', 'Описание', '0 ₸', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час', 'Вариант ответа', 'Вариант 1', 'Вариант 2', 'Вариант 3', 'Выберите'];   // забытые дефолтные тексты компонентов системы (реальные defaultValue; список один для любого домена, доменные плейсхолдеры проверяй глазами); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
 const unboundNums = [], clipped = [], detached = []; let primaryCount = 0;
 const vis = n => { for (let p = n; p && p !== root.parent; p = p.parent) if (p.visible === false) return false; return true; };   // узел и все его предки видимы
 const COMP = ['Button','Input','Tag','Avatar','TutorCard','ListingCard','Header','ListRow','TabBar','Switch','Divider','Chip','SectionHeader','EmptyState','ProgressBar','Option','PlanCard'];

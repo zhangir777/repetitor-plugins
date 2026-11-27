@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.7.0)
+# Figma: ключи и ID (v1.8.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -40,12 +40,12 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 - Для вставки берут вариант `State=Default`, состояния Hover/Pressed/Disabled показывают только в прототипе.
 
 ### Input (set 3:137, key `99e66e860a12ed2f4ef10f23922f50a24bd2273f`)
-15 вариантов. `Type=<T>, State=<S>`.
-- Type: Text | Password (глаз справа) | Search (лупа слева)
+20 вариантов. `Type=<T>, State=<S>`.
+- Type: Text | Password (глаз справа) | Search (лупа слева) | Select (шеврон вниз справа; для списков и дат; ключи Select Default 3901bc718f53f361f293ef4c6f944609873c2f0c, Focus 08c953f66b2d3652e9cd156414d69f958bcda4b1, Filled 098599c8eb6d0f2e8991c1338e2b386298cf1dc8, Error 7bacd7fc311d1f9756ca06e397f79dc92537dfc7, Disabled 3a9bfbee937ade3b644f43573c73da0e5eb9a6d3)
 - State: Default | Focus | Filled | Error | Disabled
 - Свойства: `Label#3:0` TEXT, `Show label#3:48` BOOLEAN, `Show helper#3:64` BOOLEAN.
 - Слои: `label`, `field` (внутри `icon-left`, `value`, `icon-right`), `helper`. Значение и подсказку правят текстом слоя `value` и `helper` внутри экземпляра. В State=Default слой `value` служит плейсхолдером (серый), в Filled это введённое значение. Отдельного суффикса валюты («₸») и многострочного поля нет: валюту пиши в само значение.
-- Иконки `icon-left`/`icon-right` в экземпляре недоступны (включены только у Password и Search). Высота поля 48, ширина по умолчанию 320, растягивается (`layoutSizingHorizontal='FILL'`).
+- Иконки `icon-left`/`icon-right` в экземпляре недоступны (включены только у Password, Search и Select; у Text скрыты и в экземпляре их слоёв нет). Высота: 100 с подписью и подсказкой, 76 без подсказки (`Show helper=false`), 48 без обоих. Высота поля 48, ширина по умолчанию 320, растягивается (`layoutSizingHorizontal='FILL'`).
 
 ### Tag (set 3:148, key `07b6dfaabe66841ea748ca3b2ec23cad22fd1653`)
 Свойство `Label#3:80` TEXT. Варианты `Variant=<V>`:
@@ -108,6 +108,12 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Row | 44:73 | d7b305372ccb2c6908c9ac11752075d00a7c1f4a | миниатюра 88×88, высота ~114–130 |
 
 Свойства: `Price#44:0`, `Title#44:3`, `Address#44:6` (TEXT); `Show tag#44:9`, `Show favorite#44:12` (BOOLEAN, true); `Favorite#44:15` INSTANCE_SWAP (по умолчанию Heart 24:638; для «добавлено» передай `44:59`). Слои: `photo` (внутри `photo-icon`), `price-row` (`price`, `icon-favorite`), `title`, `address`, `tag` (Tag Neutral, подпись `tag > label`). Фото-заглушка: настоящее фото кладут заливкой слоя `photo`.
+
+### SegmentedControl (set 60:57, key `8f258174d55c9adc2c6b1ade5e306e46dbb240d0`)
+Переключатель 2-3 режимов, 358×40, фон surface/muted, активный сегмент surface/card с рамкой border/default. Варианты `Active=1|2|3` (ID 60:36, 60:43, 60:50). Свойства: `Label 1#60:0`, `Label 2#60:4`, `Label 3#60:8` (TEXT), `Show 3#60:12` (BOOLEAN; false = два сегмента). Растягивать FILL. Смена активного: `inst.setProperties({ Active: '2' })`.
+
+### Stepper (set 60:78, key `ecbd4686c57315185b1cf944c2871a5aae193831`)
+Счётчик «− N +», 358×56: подпись слева, кнопки 44 справа. `State=Default` (60:58) / `State=Min` (60:68, минус неактивен). Свойства `Title#60:16`, `Value#60:19` (TEXT). Значение меняет экран сам, состояние Min ставит при значении на нижней границе (`inst.setProperties({ State: 'Min' })`).
 
 ### ProgressBar (component 50:809, key `5140c9be5a84b5d1b299ba931456bcaec9c824ac`)
 Линейный индикатор 358×8: трек surface/muted, заливка accent/default, radius/full. Auto-layout, заливка = слой `fill` (FILL), по умолчанию 50%. Долю задают правым отступом самого экземпляра: `inst.paddingRight = inst.width * (1 - доля)` (размер слоя `fill` в экземпляре не меняется, это ограничение API). После смены отступа заново найди `fill`, старая ссылка может устареть. 0% даёт 1 px заливки.

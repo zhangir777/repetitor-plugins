@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 — 2026-11-27
+- Раунд 8 (авиабилеты «Рейс», оценка 8/10): новые компоненты SegmentedControl (2-3 сегмента), Stepper («− N +»), вариант Input `Type=Select` (поле с шевроном для списков и дат). +3 иконки (Plane, Swap Vertical, Minus), всего 54.
+- SKILL.md: строки таблицы для Select/SegmentedControl/Stepper, критерий CTA и Primary для промежуточных шагов, экран без главной кнопки, высоты Input (100/76/48) в бюджете, образец потока поиск-результаты-детали-оплата, крупное значение в ListRow, обновлён раздел «Чего нет».
+- keys.md: Input 20 вариантов (ключи Select), SegmentedControl, Stepper. icons.md: Plane, Swap Vertical, Minus и подбор для транспорта. snippets.md: проверенный рецепт перекраски иконки; DEFAULTS расширен.
+- Проверено: заявленный в отчёте сбой перекраски иконки не воспроизводится (стрелки привязаны к text/secondary).
+
 ## 1.7.0 — 2026-11-27
 - Раунд 7 (изучение английского «Слово», оценка 8/10): новые компоненты ProgressBar, Option (Default/Selected/Correct/Wrong), PlanCard (Default/Selected); у ListRow слот ведущей иконки (`Show lead`, `Lead icon`). +7 иконок (Flame, Book, Trophy, Globe, Settings, Volume, Close Circle), всего 51.
 - SKILL.md: новые строки в таблице, лимиты Option/PlanCard, Chip FILL, экраны потока (урок, квиз, оплата) без TabBar, Close вместо стрелки в Header, Dark по умолчанию под Light, обновлён раздел «Чего нет».
