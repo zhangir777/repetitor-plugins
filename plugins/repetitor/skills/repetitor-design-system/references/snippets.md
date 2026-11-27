@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.3.0)
+# Сниппеты для use_figma (v1.4.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -69,8 +69,45 @@ inst.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByI
 ```js
 const theme = await figma.variables.getVariableCollectionByIdAsync('VariableCollectionId:1:39');
 const dark = screen.clone(); dark.name = screen.name.replace('Light', 'Dark');
-dark.x = screen.x + screen.width + 100; dark.y = screen.y;   // по умолчанию справа от Light с шагом 100 (как экраны в файле)
+const maxRight = Math.max(...figma.currentPage.children.map(c => c.x + c.width));
+dark.x = maxRight + 100; dark.y = screen.y;   // в конец ряда на странице, шаг 100 (иначе Dark ляжет на место следующего Light)
 dark.setExplicitVariableModeForCollection(theme, '1:2');
+```
+
+## TabBar с подписями и иконками под продукт
+
+```js
+// шрифты Inter Regular и Semi Bold загружены заранее
+const mkTabBar = async (parent, active /* 0..3 */, tabs /* [{label, iconId}] x4 */) => {
+  const set = await figma.getNodeByIdAsync('4:91');
+  const names = ['Home', 'Search', 'Messages', 'Profile'];   // служебные имена = вкладки 1..4
+  const inst = set.children.find(c => c.name === 'Active=' + names[active]).createInstance();
+  parent.appendChild(inst); inst.layoutSizingHorizontal = 'FILL';
+  for (let i = 0; i < 4; i++) {
+    const tab = inst.findOne(n => n.name === 'tab-' + names[i]);
+    tab.findOne(n => n.name === 'label').characters = tabs[i].label;
+    tab.findOne(n => n.name === 'icon').swapComponent(await figma.getNodeByIdAsync(tabs[i].iconId));
+  }
+  return inst;
+};
+```
+
+## Пружина, строка секции, перенос тегов
+
+```js
+// Пружина в вертикальном контейнере (кнопки прижать вниз):
+const spring = figma.createAutoLayout(); spring.name = 'spring'; spring.fills = [];
+parent.appendChild(spring); spring.layoutSizingVertical = 'FILL'; spring.layoutSizingHorizontal = 'FILL';
+// В горизонтальной строке пружина раздувает высоту до 100. Вместо неё: row.primaryAxisAlignItems = 'SPACE_BETWEEN'.
+
+// Строка секции «Заголовок · Все»:
+const row = figma.createAutoLayout('HORIZONTAL'); row.fills = []; row.counterAxisAlignItems = 'CENTER';
+row.primaryAxisAlignItems = 'SPACE_BETWEEN'; parent.appendChild(row); row.layoutSizingHorizontal = 'FILL';
+// внутрь: mkText Heading/H3 и экземпляр Button Type=Text (layoutSizingHorizontal = 'HUG')
+
+// Ряд тегов-фильтров с переносом:
+const tags = figma.createAutoLayout('HORIZONTAL'); tags.fills = []; tags.layoutWrap = 'WRAP';
+bindNum(tags, 'itemSpacing', await V('1:68')); bindNum(tags, 'counterAxisSpacing', await V('1:68'));   // space/8
 ```
 
 ## Красная подпись у Text-кнопки («Выйти», «Удалить»)
@@ -84,14 +121,17 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 
 ## Аудит после сборки (правило 11)
 
-Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми. `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое; если у клона их заметно меньше, ты проверяешь не тот кадр.
+Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми. `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48).
 
 ```js
 const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
-const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [];
+const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [];
 const all = root.findAll(() => true);
 const bound = p => p.boundVariables && p.boundVariables.color;
+const rb = root.absoluteBoundingBox;
 for (const n of all) {
+  const b = n.absoluteBoundingBox;
+  if (n !== root && n.visible !== false && b && (b.x < rb.x - 0.5 || b.y < rb.y - 0.5 || b.x + b.width > rb.x + rb.width + 0.5 || b.y + b.height > rb.y + rb.height + 0.5)) overflow.push(n.id);
   if (n.type === 'TEXT') {
     if (!n.textStyleId) textNoStyle.push(n.id);
     if (n.textAutoResize === 'NONE') fixedText.push(n.id);
@@ -103,7 +143,7 @@ for (const n of all) {
     for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[k] % 4 !== 0) offScale.push(n.id + ':' + k);
   }
 }
-return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText };
+return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow };   // overflow ловит кнопку, не влезшую в 844
 ```
 
 Для контраста в Dark проверь скриншотом при масштабе 1 (а не 0.5): особенно инициалы в аватарах и серый текст.

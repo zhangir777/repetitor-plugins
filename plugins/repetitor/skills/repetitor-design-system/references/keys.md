@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.3.0)
+# Figma: ключи и ID (v1.4.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -6,7 +6,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 
 Как использовать:
 - В этом же файле: `figma.getNodeByIdAsync('<id>')` и `createInstance()` (id из колонки ID).
-- Из другого файла: сначала опубликуй библиотеку в Figma (Assets → Publish), потом `importComponentByKeyAsync('<key>')` (колонка key).
+- Библиотека пока не опубликована: работай в этом же файле (страница sandbox). Колонка key нужна для будущей публикации, `importComponentByKeyAsync` не проверялся.
 - Свойства задавай через `inst.setProperties({[ключ]: значение})`. Ключи с `#...` ищи так: `Object.keys(inst.componentProperties).find(k => k.startsWith('Label#'))`.
 
 ## Страницы
@@ -25,7 +25,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 | Cards & Navigation | 1:103 |
 | Key screens | 1:105 |
 | Archive | 1:106 |
-| sandbox (тестовая; там кадры прошлых прогонов TEST-*, не удаляй чужие, новые ставь правее максимального x + 100) | 1:107 |
+| sandbox (тестовая; там кадры прошлых прогонов TEST-*, не удаляй чужие, новые ставь правее: `maxRight = max(x + width)` по всем кадрам страницы, новый `x = maxRight + 100`, не от левого края последнего кадра) | 1:107 |
 
 ## Компоненты
 
@@ -45,7 +45,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 - State: Default | Focus | Filled | Error | Disabled
 - Свойства: `Label#3:0` TEXT, `Show label#3:48` BOOLEAN, `Show helper#3:64` BOOLEAN.
 - Слои: `label`, `field` (внутри `icon-left`, `value`, `icon-right`), `helper`. Значение и подсказку правят текстом слоя `value` и `helper` внутри экземпляра. В State=Default слой `value` служит плейсхолдером (серый), в Filled это введённое значение. Отдельного суффикса валюты («₸») и многострочного поля нет: валюту пиши в само значение.
-- Высота поля 48, ширина по умолчанию 320, растягивается (`layoutSizingHorizontal='FILL'`).
+- Иконки `icon-left`/`icon-right` в экземпляре недоступны (включены только у Password и Search). Высота поля 48, ширина по умолчанию 320, растягивается (`layoutSizingHorizontal='FILL'`).
 
 ### Tag (set 3:148, key `07b6dfaabe66841ea748ca3b2ec23cad22fd1653`)
 Свойство `Label#3:80` TEXT. Варианты `Variant=<V>`:
@@ -74,10 +74,10 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 Универсальная карточка «аватар + название + подзаголовок + рейтинг + цена + тег»: подходит для репетитора, ресторана, курса, товара. `Rating` это одна строка целиком (по умолчанию «4.9 · 120 отзывов»), правь её полностью. Внутри вложенные экземпляры `avatar` (Size M) и `tag` (Neutral). Подпись тега меняют так: `inst.findOne(n=>n.name==='tag').findOne(n=>n.name==='label').characters = '...'`. Инициалы: слой `initials`.
 
 ### Header (component 4:17, key `b596c1c238dd3b1a498f477ab2af80b39fc4cefd`)
-390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа по 44 px (зона касания 44 × 56). Слои `icon-back` (Arrow Left) и `icon-action` (по умолчанию Bell). Иконку меняют: `inst.findOne(n=>n.name==='icon-action').swapComponent(iconComponent)`.
+390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа шириной 44 px (иконка 24 внутри; касание на всю высоту Header 56, высота самого слота в Figma 24). Слои `icon-back` (Arrow Left) и `icon-action` (по умолчанию Bell). Иконку меняют: `inst.findOne(n=>n.name==='icon-action').swapComponent(iconComponent)`.
 
 ### ListRow (component 14:23, key `46373a43e1552f3a093b2e8fd80968d1633d98e0`)
-Строка списка 358×56. Собственный padding 16/12 (по бокам 16, сверху и снизу 12), gap 12, без заливки. Слои по порядку: `avatar` (S), `texts` (`title`, `subtitle`), `tag`, `value`, `switch`, `chevron`.
+Строка списка 358×56 (высота фиксирована, длинный текст не переносится). Собственный padding 16/12 (по бокам 16, сверху и снизу 12), gap 12, без заливки. Слои по порядку: `avatar` (S), `texts` (`title`, `subtitle`), `tag`, `value`, `switch`, `chevron`.
 Свойства: `Title#14:0`, `Subtitle#14:1`, `Value#14:2` (TEXT); `Show avatar#14:3`, `Show subtitle#14:4`, `Show value#14:5` (BOOLEAN, по умолч. true); `Show tag#18:0`, `Show chevron#18:1`, `Show switch#18:2` (BOOLEAN, по умолч. false); `Switch#18:3` INSTANCE_SWAP (Switch Off; для «вкл» передай id `18:35`).
 Инициалы: `avatar > initials`. Подпись тега: `tag > label` (`.characters`), вид тега меняют `tag.swapComponent(<Tag variant>)`.
 Брать для строк заказа, корзины, итогов («Доставка 500 ₸», Show avatar=false), настроек (Show switch или Show chevron), тренировок со статусом (Show tag). Растягивать `layoutSizingHorizontal='FILL'`.
