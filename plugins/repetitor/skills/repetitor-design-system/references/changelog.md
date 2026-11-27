@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 — 2026-11-27
+- Раунд 7 (изучение английского «Слово», оценка 8/10): новые компоненты ProgressBar, Option (Default/Selected/Correct/Wrong), PlanCard (Default/Selected); у ListRow слот ведущей иконки (`Show lead`, `Lead icon`). +7 иконок (Flame, Book, Trophy, Globe, Settings, Volume, Close Circle), всего 51.
+- SKILL.md: новые строки в таблице, лимиты Option/PlanCard, Chip FILL, экраны потока (урок, квиз, оплата) без TabBar, Close вместо стрелки в Header, Dark по умолчанию под Light, обновлён раздел «Чего нет».
+- snippets.md: добавлены `mkSpring` (на него уже ссылались), `mkRow`, `setProgress`; аудит: `detached`, `primaryCount`, плейсхолдеры только у видимых узлов, пояснение про `total`.
+- tokens.md: text/link допустим для акцентных цифр.
+
 ## 1.6.0 — 2026-11-27
 - Раунд 6 (аренда квартир «Домик»): новый компонент ListingCard (Layout=Card/Row, свойства Price/Title/Address/Show tag/Show favorite/Favorite). +6 иконок (Share, Wifi, Bed, Area, Car, Heart Filled), всего 44.
 - SKILL.md: бюджет высоты content (724/788/780/844), ширина и перенос Chip, две пружины для центра EmptyState, пустое состояние корневой вкладки с TabBar, убрано противоречие про «товар» в TutorCard, как смотреть скриншот, y=100 и Dark под Light, пропуск discovery через search_design_system, описание шире (каталог, объявления).

@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.6.0)
+# Figma: ключи и ID (v1.7.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -78,7 +78,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 
 ### ListRow (component 14:23, key `46373a43e1552f3a093b2e8fd80968d1633d98e0`)
 Строка списка 358×56 (высота фиксирована, длинный текст не переносится). Собственный padding 16/12 (по бокам 16, сверху и снизу 12), gap 12, без заливки. Слои по порядку: `avatar` (S), `texts` (`title`, `subtitle`), `tag`, `value`, `switch`, `chevron`.
-Свойства: `Title#14:0`, `Subtitle#14:1`, `Value#14:2` (TEXT); `Show avatar#14:3`, `Show subtitle#14:4`, `Show value#14:5` (BOOLEAN, по умолч. true); `Show tag#18:0`, `Show chevron#18:1`, `Show switch#18:2` (BOOLEAN, по умолч. false); `Switch#18:3` INSTANCE_SWAP (Switch Off; для «вкл» передай id `18:35`).
+Свойства: `Title#14:0`, `Subtitle#14:1`, `Value#14:2` (TEXT); `Show lead#50:0` (BOOLEAN, false: ведущая иконка в круге 32 accent/subtle, слой `lead` > `lead-icon`; вместе с `Show avatar` не включай), `Lead icon#50:1` INSTANCE_SWAP (по умолч. Book 50:40; передай id компонента иконки); `Show avatar#14:3`, `Show subtitle#14:4`, `Show value#14:5` (BOOLEAN, по умолч. true); `Show tag#18:0`, `Show chevron#18:1`, `Show switch#18:2` (BOOLEAN, по умолч. false); `Switch#18:3` INSTANCE_SWAP (Switch Off; для «вкл» передай id `18:35`).
 Инициалы: `avatar > initials`. Подпись тега: `tag > label` (`.characters`), вид тега меняют `tag.swapComponent(<Tag variant>)`.
 Брать для строк заказа, корзины, итогов («Доставка 500 ₸», Show avatar=false), настроек (Show switch или Show chevron), тренировок со статусом (Show tag). Растягивать `layoutSizingHorizontal='FILL'`.
 
@@ -108,6 +108,31 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Row | 44:73 | d7b305372ccb2c6908c9ac11752075d00a7c1f4a | миниатюра 88×88, высота ~114–130 |
 
 Свойства: `Price#44:0`, `Title#44:3`, `Address#44:6` (TEXT); `Show tag#44:9`, `Show favorite#44:12` (BOOLEAN, true); `Favorite#44:15` INSTANCE_SWAP (по умолчанию Heart 24:638; для «добавлено» передай `44:59`). Слои: `photo` (внутри `photo-icon`), `price-row` (`price`, `icon-favorite`), `title`, `address`, `tag` (Tag Neutral, подпись `tag > label`). Фото-заглушка: настоящее фото кладут заливкой слоя `photo`.
+
+### ProgressBar (component 50:809, key `5140c9be5a84b5d1b299ba931456bcaec9c824ac`)
+Линейный индикатор 358×8: трек surface/muted, заливка accent/default, radius/full. Auto-layout, заливка = слой `fill` (FILL), по умолчанию 50%. Долю задают правым отступом самого экземпляра: `inst.paddingRight = inst.width * (1 - доля)` (размер слоя `fill` в экземпляре не меняется, это ограничение API). После смены отступа заново найди `fill`, старая ссылка может устареть. 0% даёт 1 px заливки.
+
+### Option (set 50:823, key `75ab09798247d251c9331a556eb6751c4037589e`)
+Вариант ответа квиза или выбор одного из списка. 358×56, radius/12, подпись Body/M. Свойство `Label#50:2` TEXT. Варианты `State=<S>`:
+
+| State | ID | key | Вид |
+|---|---|---|---|
+| Default | 50:811 | 9d321035370162d3c81b0205131b97d5d969a966 | карточка, рамка border/strong 1 |
+| Selected | 50:813 | ceb1cfb311458338c29058c0f22a258103407dc3 | accent/subtle, рамка accent 2, текст text/link |
+| Correct | 50:815 | c489d30fb9bd49ce6e5f8e124d609e4104d9e896 | зелёный, справа Check Circle |
+| Wrong | 50:819 | 8330d707a44c969504354be9e9b3b95da563a701 | красный, справа Close Circle |
+
+Растягивать FILL. Вариант меняют заменой экземпляра: `inst.swapComponent(opt.children.find(c => c.name === 'State=Correct'))`.
+
+### PlanCard (set 50:857, key `9931e799e4626ec4fbcccf79268fb3c6c6ddf80a`)
+Тариф подписки. 358×80, radius/16. Свойства: `Title#50:22`, `Price#50:25`, `Period#50:28` (TEXT), `Show badge#50:31` (BOOLEAN, true). Варианты `State=<S>`:
+
+| State | ID | key |
+|---|---|---|
+| Default | 50:841 | 20a2fae9cc5836156231a159f97acf2bb3247997 |
+| Selected | 50:849 | 10f79b53278d1afc42f6a7f6bf7f733b1a6a2101 |
+
+Слои: `left` (`title`, `badge` = Tag Success), `right` (`price` H3, `period` Caption). Текст бейджа: `inst.findOne(n => n.name === 'badge').setProperties({'Label#3:80': 'Выгода 40%'})`; цвет бейджа `badge.swapComponent(<Tag variant>)`.
 
 ### Switch (set 18:37, key `5f635ce15c2d7e7ac1ac44bc62a9cec643186230`)
 44×24. Варианты `State=Off` (`18:33`, key `de4628999abeb127126be136f5e5d68312d4a6b0`), `State=On` (`18:35`, key `ffbebb72c16dbcc8fe895c566ee5bfb9c0201326`). Обычно внутри ListRow, отдельно ставят справа в строке-контейнере.
