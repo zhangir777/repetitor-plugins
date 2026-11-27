@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.1.0)
+# Сниппеты для use_figma (v1.2.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -29,7 +29,7 @@ const mkText = async (name, chars, hash, colorVar) => {
 
 ## Карточка-панель (контейнер без компонента)
 
-Если готового компонента нет (блок «Итого», карточка курьера, информационная панель), допустим контейнер из токенов. Это единственное исключение из правила 4: только контейнер, содержимое по-прежнему из компонентов и текстовых стилей.
+Если готового компонента нет (блок «Итого», карточка курьера, информационная панель, группа строк настроек), допустим контейнер из токенов. Это единственное исключение из правила 4: только контейнер, содержимое по-прежнему из компонентов и текстовых стилей.
 
 ```js
 const card = figma.createAutoLayout('VERTICAL');
@@ -41,6 +41,8 @@ for (const f of ['paddingLeft','paddingRight','paddingTop','paddingBottom']) bin
 bindNum(card, 'itemSpacing', await V('1:68'));                                                                            // space/8
 parent.appendChild(card); card.layoutSizingHorizontal = 'FILL';
 ```
+
+Если внутри панели лежат ListRow, у панели padding и gap = `space/0` (`VariableID:18:2`): ListRow уже даёт свой padding 16/12, иначе отступ удвоится. Между строками ставь Divider. Для обычного контента внутри панели padding space/16.
 
 Прозрачные служебные контейнеры (`createAutoLayout` без назначения): сразу `frame.fills = []`.
 
@@ -66,8 +68,17 @@ inst.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByI
 
 ```js
 const theme = await figma.variables.getVariableCollectionByIdAsync('VariableCollectionId:1:39');
-const dark = screen.clone(); dark.name = screen.name.replace('Light', 'Dark'); dark.y = screen.y + screen.height + 56;
+const dark = screen.clone(); dark.name = screen.name.replace('Light', 'Dark'); dark.y = screen.y + screen.height + 56; // если просили «правее существующих»: dark.x = screen.x + screen.width + 40; dark.y = screen.y;
 dark.setExplicitVariableModeForCollection(theme, '1:2');
+```
+
+## Красная подпись у Text-кнопки («Выйти», «Удалить»)
+
+Деструктивного варианта кнопки нет. Допустимое исключение: перекрась подпись переменной `text/error` (`VariableID:1:46`).
+
+```js
+const lbl = btn.findOne(n => n.name === 'label');
+lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', await V('1:46'))];
 ```
 
 ## Аудит после сборки (правило 11)
@@ -87,5 +98,7 @@ for (const n of all) {
 }
 return { total: all.length, unboundFills, textNoStyle, small };
 ```
+
+Аудит Dark-клона: запускай на клоне после `setExplicitVariableModeForCollection`; число узлов в `findAll` у клона с экземплярами может отличаться от оригинала, ориентируйся на пустые `unboundFills` и `textNoStyle`, а полноту проверяй скриншотом. Для обводок добавь проверку: `n.strokes.some(s => s.type==='SOLID') && !n.strokes.every(s => s.boundVariables && s.boundVariables.color)`.
 
 Узлы внутри экземпляров компонентов уже привязаны в самом компоненте. У векторов иконок цвет в обводке (`strokes`), он привязан в компоненте.

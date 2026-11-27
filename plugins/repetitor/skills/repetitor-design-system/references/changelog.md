@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-11-27
+- Новые компоненты: Switch (Off/On), Divider.
+- ListRow: слоты Tag, Chevron, Switch (свойства Show tag, Show chevron, Show switch, Switch).
+- Новая переменная space/0.
+- Dark: accent/default = primary600, hover = primary500, pressed = primary700 (белый текст на кнопке был ниже 4.5:1).
+- SKILL.md: порядок действий, если компонента нет; что считать верхним уровнем для TabBar; новые строки в «Что когда брать» (настройки, статусы, деструктивные действия).
+- snippets.md: padding панели с ListRow, красная подпись, положение Dark-клона, аудит обводок.
+- keys.md: полное описание ListRow (padding, слои, свойства), Switch, Divider.
+
 ## 1.1.0 — 2026-11-27
 - Исправлено: векторы всех 18 иконок были смещены в левый верхний угол 24×24, теперь по центру (иконки в Header, Button, TabBar, Input стояли выше базовой линии).
 - Новый компонент ListRow (строка списка/заказа/итога).

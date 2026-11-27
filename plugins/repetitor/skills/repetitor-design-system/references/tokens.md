@@ -1,4 +1,4 @@
-# Токены (v1.1.0)
+# Токены (v1.2.0)
 
 Коллекции: Primitives (`VariableCollectionId:1:2`, скрыта, scopes `[]`) → Theme (`VariableCollectionId:1:39`, режимы Light `1:1`, Dark `1:2`) + Spacing, Radius, Size.
 В экранах и компонентах привязывают только **Theme, Spacing, Radius, Size**. Primitives напрямую не использовать.
@@ -37,6 +37,8 @@
 | state/disabled-bg | VariableID:1:65 | neutral200 | neutral700 | var(--state-disabled-bg) | фон неактивной кнопки |
 
 
+Dark-режим акцента (с 1.2.0, для контраста белого текста на кнопке не ниже 4.5:1): accent/default = primary600, accent/hover = primary500, accent/pressed = primary700. В Light без изменений.
+
 ## Primitives (справка, не привязывать)
 
 - neutral 0 `#FFFFFF`, 50 `#F8FAFC`, 100 `#F1F5F9`, 200 `#E2E8F0`, 300 `#CBD5E1`, 400 `#94A3B8`, 500 `#64748B`, 600 `#475569`, 700 `#334155`, 800 `#1E293B`, 900 `#0F172A` (VariableID:1:3 … 1:13).
@@ -50,6 +52,7 @@
 
 | Имя | ID | px |
 |---|---|---|
+| space/0 | VariableID:18:2 | 0 (padding панели с ListRow, gap без зазора) |
 | space/4 | VariableID:1:67 | 4 |
 | space/8 | VariableID:1:68 | 8 |
 | space/12 | VariableID:1:69 | 12 |

@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.1.0)
+# Figma: ключи и ID (v1.2.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -77,7 +77,16 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа по 40 px. Слои `icon-back` (Arrow Left) и `icon-action` (по умолчанию Bell). Иконку меняют: `inst.findOne(n=>n.name==='icon-action').swapComponent(iconComponent)`.
 
 ### ListRow (component 14:23, key `46373a43e1552f3a093b2e8fd80968d1633d98e0`)
-Новое в 1.1.0. Строка списка 358×56: аватар S, название, описание, значение справа. Свойства: `Title#14:0`, `Subtitle#14:1`, `Value#14:2` (TEXT), `Show avatar#14:3`, `Show subtitle#14:4`, `Show value#14:5` (BOOLEAN). Инициалы: слой `initials` внутри `avatar`. Брать для строк заказа, корзины, итогов («Доставка 500 ₸», `Show avatar=false`), настроек. Растягивать `layoutSizingHorizontal='FILL'`.
+Строка списка 358×56. Собственный padding 16/12 (по бокам 16, сверху и снизу 12), gap 12, без заливки. Слои по порядку: `avatar` (S), `texts` (`title`, `subtitle`), `tag`, `value`, `switch`, `chevron`.
+Свойства: `Title#14:0`, `Subtitle#14:1`, `Value#14:2` (TEXT); `Show avatar#14:3`, `Show subtitle#14:4`, `Show value#14:5` (BOOLEAN, по умолч. true); `Show tag#18:0`, `Show chevron#18:1`, `Show switch#18:2` (BOOLEAN, по умолч. false); `Switch#18:3` INSTANCE_SWAP (Switch Off; для «вкл» передай id `18:35`).
+Инициалы: `avatar > initials`. Подпись тега: `tag > label` (`.characters`), вид тега меняют `tag.swapComponent(<Tag variant>)`.
+Брать для строк заказа, корзины, итогов («Доставка 500 ₸», Show avatar=false), настроек (Show switch или Show chevron), тренировок со статусом (Show tag). Растягивать `layoutSizingHorizontal='FILL'`.
+
+### Switch (set 18:37, key `5f635ce15c2d7e7ac1ac44bc62a9cec643186230`)
+44×24. Варианты `State=Off` (`18:33`, key `de4628999abeb127126be136f5e5d68312d4a6b0`), `State=On` (`18:35`, key `ffbebb72c16dbcc8fe895c566ee5bfb9c0201326`). Обычно внутри ListRow, отдельно ставят справа в строке-контейнере.
+
+### Divider (component 18:38, key `751201d7e7bf964a7d6e899aa75ad30330755398`)
+358×1, цвет border/default. Между строками ListRow. Растягивать FILL.
 
 ### TabBar (set 4:91, key `78ef66b33fef5233ad2f0b0d353427cd1c3c0214`)
 390×64. Вариант `Active=<X>`. Всегда 4 вкладки. Подписи и иконки можно переопределить: слои `tab-Home|Search|Messages|Profile` > `label` (TEXT, `.characters`) и `icon` (`swapComponent`).
