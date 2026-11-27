@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.0 — 2026-11-27
+- Раунд 13 («Барахолка», маркетплейс объявлений, 8/10): новые компоненты MessageInput (Input и круг отправки) и PhotoTile (Kind=Add/Filled); проверены в Light и Dark.
+- Новый файл references/audit.js: аудит одной функцией `audit(rootId)`; prelude.js дополнен mkText, mkHeader, mkTabBar (меньше копирования кода в каждый вызов), дубли убраны из snippets.md.
+- Аудит: текст в ChatBubble не считается `wrapped`, из списка дефолтов убраны обычные подписи «Название», «Описание» (ложные срабатывания).
+- SKILL.md: рейтинг красится в text/warning, рецепт экрана длиннее 844, строки про загрузку фото и карточку товара в чате. keys.md: MessageInput, PhotoTile.
+
 ## 1.12.0 — 2026-11-27
 - Раунд 12 («Сходка», события и чат, 8/10): новый компонент ChatBubble (Direction=In/Out, Text, Time, Show time), текст переносится на 246 px, высота HUG; проверен в Light и Dark.
 - Новый файл references/prelude.js: готовый пролог (хелперы, mkPanel, mkRow, шрифты) для вставки в каждый вызов; проверен выполнением.

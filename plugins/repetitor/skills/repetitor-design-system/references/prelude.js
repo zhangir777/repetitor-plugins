@@ -1,5 +1,5 @@
-// Пролог для каждого вызова use_figma (v1.12.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
-// Дальше: mkHeader, mkTabBar, mkText и рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
+// Пролог для каждого вызова use_figma (v1.13.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Здесь всё нужное для сборки экрана: mkText, mkHeader, mkTabBar, mkPanel, mkRow, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
 const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
@@ -10,6 +10,31 @@ const setProp = (inst, name, val) => inst.setProperties({ [propKey(inst, name)]:
 await figma.loadFontAsync({family:'Inter', style:'Regular'});
 await figma.loadFontAsync({family:'Inter', style:'Semi Bold'});
 await figma.loadFontAsync({family:'Inter', style:'Bold'});
+// mkText(name, chars, textStyleId, colorVar?): текст со стилем и цветом (по умолчанию text/primary)
+const mkText = async (name, chars, hash, colorVar) => {   // colorVar: переменная цвета, например await V('1:41') для text/secondary (по умолчанию text/primary)
+  const t = figma.createText(); t.name = name; t.characters = chars;
+  await style(t, hash); bindFill(t, colorVar || await V('1:40')); return t;
+};
+// mkTabBar(parent, active 0..3, [{label, iconId} x4]): нижняя навигация с подписями и иконками под продукт
+const mkTabBar = async (parent, active /* 0..3 */, tabs /* [{label, iconId}] x4 */) => {
+  const set = await figma.getNodeByIdAsync('4:91');
+  const names = ['Home', 'Search', 'Messages', 'Profile'];   // служебные имена = вкладки 1..4
+  const inst = set.children.find(c => c.name === 'Active=' + names[active]).createInstance();
+  parent.appendChild(inst); inst.layoutSizingHorizontal = 'FILL';
+  for (let i = 0; i < 4; i++) {
+    const tab = inst.findOne(n => n.name === 'tab-' + names[i]);
+    tab.findOne(n => n.name === 'label').characters = tabs[i].label;
+    tab.findOne(n => n.name === 'icon').swapComponent(await figma.getNodeByIdAsync(tabs[i].iconId));
+  }
+  return inst;
+};
+// mkHeader(parent, title, { back, actionIconId }): шапка; действие включено по умолчанию, поэтому выключается явно
+const mkHeader = async (parent, title, { back = true, actionIconId = null } = {}) => {
+  const h = (await figma.getNodeByIdAsync('4:17')).createInstance(); parent.appendChild(h); h.layoutSizingHorizontal = 'FILL';
+  setProp(h, 'Title', title); setProp(h, 'Show back', back); setProp(h, 'Show action', !!actionIconId);   // действие включено по умолчанию: выключай явно
+  if (actionIconId) h.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByIdAsync(actionIconId));
+  return h;
+};
 const mkSpring = parent => { const s = figma.createAutoLayout(); s.name = 'spring'; s.fills = []; parent.appendChild(s); s.layoutSizingVertical = 'FILL'; s.layoutSizingHorizontal = 'FILL'; return s; };
 // Панель-контейнер. rows = true: внутри ListRow (padding и gap space/0), иначе padding space/16 и gap space/8. Обводка добавляет 2 px к высоте.
 const mkPanel = async (parent, { rows = false } = {}) => {

@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.12.0)
+# Figma: ключи и ID (v1.13.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -122,6 +122,12 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 
 ### ChatBubble (set 90:50, key `bf14c7b1e23d94b3e38157caeead39364803a942`)
 Пузырь сообщения, 358 в ширину, высота HUG. `Direction=In` (90:42, key `ca985386f1e83cd0b077c42071d4bf188d032495`: слева, surface/muted, текст text/primary) | `Direction=Out` (90:46, key `c141fa73c2cd6c675219241bb507710fda8457a0`: справа, accent/default, текст text/on-accent). Пузырь hug с радиусом 16, текст переносится на 246 px. Свойства `Text#90:0`, `Time#90:3` (TEXT), `Show time#90:6` (BOOLEAN). Колонка auto-layout с gap space/8, каждый экземпляр FILL по ширине (высота сама растёт).
+
+### MessageInput (component 96:42, key `050480bb941d123082d4ec836aa9daeaa5676941`)
+Поле ввода сообщения 358×48: Input (слой `input`, Text/Default без подписи и подсказки, FILL) и круг `send` 48 accent/default с иконкой Arrow Up (text/on-accent). Единый компонент без свойств: текст меняй слоем `value` внутри `input` (в Default это серый плейсхолдер «Введите текст», для набранного текста сделай слой цветом text/primary переменной `1:40`). Ставь внизу экрана строкой FILL над TabBar или у нижнего края вместо TabBar.
+
+### PhotoTile (set 96:63, key `7b2ee0a0ac5ca57d67c5a0c29c4b5d9ac647f2be`)
+Плитка фото 104×104. `Kind=Add` (96:53, key `4d21a9f647bad45879c5a088e66e036fa43f45a7`: штриховая рамка border/strong, «+» и подпись `label` «Фото») | `Kind=Filled` (96:57, key `ccff14dd42591e58efa17b6b229f4fed93adbfe2`: заглушка surface/muted с иконкой Image и круглой кнопкой удалить `remove` в углу). Ряд плиток: HORIZONTAL gap space/8 (в 358 влезает три).
 
 ### Checkbox (set 69:79, key `c67ff1d9fb2da66c60e993870e5c12676e523f90`)
 Круглый чекбокс 24×24. `State=Off` (69:75, key `21e688ad33ed77ae426a871753e8a04ef555bfa6`: заливка surface/card, рамка border/strong), `State=On` (69:76, key `69882e7561144d24c25008d7f9fa6e4e275f5151`: заливка accent/default, белая галочка). Свойств нет, переключай `inst.setProperties({ State: 'On' })`. Зона касания 44 достигается отступами строки-контейнера.

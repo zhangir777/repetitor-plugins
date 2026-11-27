@@ -1,33 +1,16 @@
-# Сниппеты для use_figma (v1.12.0)
+# Сниппеты для use_figma (v1.13.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
 ## Хелперы
 
-Все хелперы ниже одним блоком: `references/prelude.js` (вставляй в начало каждого вызова целиком).
+Хелперы лежат одним файлом `references/prelude.js`: вставляй его в начало каждого вызова целиком, дальше пиши только логику экрана.
 
-```js
-const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id); // можно '1:48' или 'VariableID:1:48'
-const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
-const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
-const bindNum = (n, field, v) => n.setBoundVariable(field, v); // 'paddingLeft','paddingTop','itemSpacing','topLeftRadius'...
-const style = (t, hash) => t.setTextStyleIdAsync(hash.startsWith('S:') ? hash : 'S:' + hash + ',');  // хэш или полный ID из tokens.md
-const propKey = (inst, name) => Object.keys(inst.componentProperties).find(k => k.startsWith(name + '#'));
-const setProp = (inst, name, val) => inst.setProperties({ [propKey(inst, name)]: val });
-// шрифты перед любым текстом
-await figma.loadFontAsync({family:'Inter', style:'Regular'});
-await figma.loadFontAsync({family:'Inter', style:'Semi Bold'});
-await figma.loadFontAsync({family:'Inter', style:'Bold'});
-```
+Эти хелперы уже есть в `prelude.js`: V, bindFill, bindStroke, bindNum (поля `paddingLeft`, `itemSpacing`, `topLeftRadius` …), style, propKey, setProp, загрузка шрифтов Inter Regular, Semi Bold, Bold.
 
 ## Текст со стилем и цветом
 
-```js
-const mkText = async (name, chars, hash, colorVar) => {   // colorVar: переменная цвета, например await V('1:41') для text/secondary (по умолчанию text/primary)
-  const t = figma.createText(); t.name = name; t.characters = chars;
-  await style(t, hash); bindFill(t, colorVar || await V('1:40')); return t;
-};
-```
+`mkText(name, chars, textStyleId, colorVar?)` лежит в `prelude.js`. Пример серого текста: `await mkText('sub', 'подпись', 'S:c869f6819c6a89f1efadc800c60c043e51dac393,', await V('1:41'))`.
 
 ## Карточка-панель (контейнер без компонента)
 
@@ -83,58 +66,20 @@ dark.setExplicitVariableModeForCollection(theme, '1:2');
 
 ## TabBar с подписями и иконками под продукт
 
-```js
-// шрифты Inter Regular и Semi Bold загружены заранее
-const mkTabBar = async (parent, active /* 0..3 */, tabs /* [{label, iconId}] x4 */) => {
-  const set = await figma.getNodeByIdAsync('4:91');
-  const names = ['Home', 'Search', 'Messages', 'Profile'];   // служебные имена = вкладки 1..4
-  const inst = set.children.find(c => c.name === 'Active=' + names[active]).createInstance();
-  parent.appendChild(inst); inst.layoutSizingHorizontal = 'FILL';
-  for (let i = 0; i < 4; i++) {
-    const tab = inst.findOne(n => n.name === 'tab-' + names[i]);
-    tab.findOne(n => n.name === 'label').characters = tabs[i].label;
-    tab.findOne(n => n.name === 'icon').swapComponent(await figma.getNodeByIdAsync(tabs[i].iconId));
-  }
-  return inst;
-};
-```
+`mkTabBar(parent, active, [{label, iconId} x4])` лежит в `prelude.js`.
 
 ## mkSpring, mkRow, setProgress
 
+`mkSpring(parent)` (пружина), `mkRow(parent, { title, subtitle, value, avatar, lead, tag, tagV, chevron, sw })` (ListRow одной строкой) лежат в `prelude.js`. Остался один хелпер, его в прологе нет:
+
 ```js
-const mkSpring = parent => {   // пустой кадр без заливки, раздвигает контент (кнопки вниз, EmptyState по центру)
-  const s = figma.createAutoLayout(); s.name = 'spring'; s.fills = [];
-  parent.appendChild(s); s.layoutSizingVertical = 'FILL'; s.layoutSizingHorizontal = 'FILL'; return s;
-};
-// ListRow одной строкой. Нужные Show-флаги включаются сами. Шрифты Regular/Semi Bold загрузи заранее.
-// o: { title, subtitle, value, avatar:'АБ', lead:'50:40' (id компонента иконки), tag:'Закрыт', tagV:'3:140' (вариант Tag), chevron, sw:true|'on' }
-const mkRow = async (parent, o = {}) => {
-  const r = (await figma.getNodeByIdAsync('14:23')).createInstance(); parent.appendChild(r); r.layoutSizingHorizontal = 'FILL';
-  const p = { 'Show avatar#14:3': !!o.avatar, 'Show lead#50:0': !!o.lead, 'Show subtitle#14:4': o.subtitle != null, 'Show value#14:5': o.value != null,
-              'Show tag#18:0': !!o.tag, 'Show chevron#18:1': !!o.chevron, 'Show switch#18:2': !!o.sw, 'Title#14:0': o.title };
-  if (o.subtitle != null) p['Subtitle#14:1'] = o.subtitle;
-  if (o.value != null) p['Value#14:2'] = o.value;
-  if (o.lead) p['Lead icon#50:1'] = o.lead;
-  if (o.sw === 'on') p['Switch#18:3'] = '18:35';
-  r.setProperties(p);
-  if (o.avatar) r.findOne(n => n.name === 'initials').characters = o.avatar;
-  if (o.tag) { const t = r.findOne(n => n.name === 'tag'); t.swapComponent(await figma.getNodeByIdAsync(o.tagV || '3:138')); t.findOne(n => n.name === 'label').characters = o.tag; }
-  return r;
-};
 // ProgressBar: доля 0..1 (после этого слой fill нужно искать заново)
 const setProgress = (inst, share) => { inst.paddingRight = inst.width * (1 - share); };
 ```
 
 ## Header одной строкой
 
-```js
-const mkHeader = async (parent, title, { back = true, actionIconId = null } = {}) => {
-  const h = (await figma.getNodeByIdAsync('4:17')).createInstance(); parent.appendChild(h); h.layoutSizingHorizontal = 'FILL';
-  setProp(h, 'Title', title); setProp(h, 'Show back', back); setProp(h, 'Show action', !!actionIconId);   // действие включено по умолчанию: выключай явно
-  if (actionIconId) h.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByIdAsync(actionIconId));
-  return h;
-};
-```
+`mkHeader(parent, title, { back, actionIconId })` лежит в `prelude.js`; действие у Header включено по умолчанию, хелпер выключает его сам.
 
 ## Мелкие рецепты
 
@@ -229,19 +174,7 @@ PlanCard: вариант Default 50:841; свойства `Title`, `Price`, `Per
 
 ## mkPanel (панель-контейнер одной строкой)
 
-```js
-// rows = true: внутри лежат ListRow (padding и gap space/0). Иначе padding space/16, gap space/8.
-// Панель с обводкой добавляет к высоте 2 px (N ListRow = 56*N + 2).
-const mkPanel = async (parent, { rows = false } = {}) => {
-  const c = figma.createAutoLayout('VERTICAL'); c.name = 'panel';
-  bindFill(c, await V('1:48')); bindStroke(c, await V('1:50'));
-  for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(c, f, await V('1:78'));
-  const pad = await V(rows ? '18:2' : '1:70'), gap = await V(rows ? '18:2' : '1:68');
-  for (const f of ['paddingLeft','paddingRight','paddingTop','paddingBottom']) bindNum(c, f, pad);
-  bindNum(c, 'itemSpacing', gap);
-  parent.appendChild(c); c.layoutSizingHorizontal = 'FILL'; return c;
-};
-```
+`mkPanel(parent, { rows })` лежит в `prelude.js` (rows = true: внутри ListRow, padding и gap space/0). Панель с обводкой добавляет к высоте 2 px (N ListRow = 56·N + 2).
 
 Колонка шагов статуса: `const col = figma.createAutoLayout('VERTICAL'); col.fills = []; bindNum(col, 'itemSpacing', await V('18:2'));` затем `(await figma.getNodeByIdAsync('82:41')).createInstance()` для Done, `82:50` для Current, `82:57` для Todo, каждый `layoutSizingHorizontal = 'FILL'`, свойства через `propKey(i, 'Title')`, `propKey(i, 'Subtitle')`, `propKey(i, 'Show line')`; у последнего шага `Show line=false`.
 
@@ -256,53 +189,9 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 
 ## Аудит после сборки (правило 11)
 
-Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми. `budget` (суммарная высота детей больше высоты кадра, формат `id:нужно>есть`) значит, что контент не влезает: сократи, а не растягивай. `wrapped` смотрит только текст внутри экземпляров (перенос в Stepper, ListRow, Tag обычно дефект); `placeholders` может дать ложное срабатывание, если реальное значение совпало с дефолтом (инициалы «АБ»): тогда проверь глазами и пропусти. `modes` не массив, а объект: у Light `{}`, у Dark `{"VariableCollectionId:1:39": "1:2"}`. `clipped` ловит контент, вышедший за свой контейнер (например за content под TabBar); `unboundNums` ловит отступы, зазоры и радиусы без привязки к Spacing/Radius (правило 2). `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48). Само число `total` зависит от экрана, пугаться его величины не надо: сверяй, что у Light и его Dark-клона оно ОДИНАКОВО. `detached` ловит рамки с именем компонента (отсоединили экземпляр), ожидай `[]`. `primaryCount` считает видимые Primary и CTA: ожидай не больше 1 (если нужны CTA и Primary сразу, объясни почему). Аудит не проверяет контраст, а зоны касания проверяет только у Button и Chip (Switch и иконки Header попадают под касание всей строки или шапки).
+Запускай на корневом кадре экрана и на Dark-клоне. Ожидай все массивы пустыми. `budget` (суммарная высота детей больше высоты кадра, формат `id:нужно>есть`) значит, что контент не влезает: сократи, а не растягивай. `wrapped` смотрит только текст внутри экземпляров (перенос в Stepper, ListRow, Tag обычно дефект); `placeholders` может дать ложное срабатывание, если реальное значение совпало с дефолтом (инициалы «АБ»): тогда проверь глазами и пропусти. `modes` не массив, а объект: у Light `{}`, у Dark `{"VariableCollectionId:1:39": "1:2"}`. `clipped` ловит контент, вышедший за свой контейнер (например за content под TabBar); `unboundNums` ловит отступы, зазоры и радиусы без привязки к Spacing/Radius (правило 2). `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48). Само число `total` зависит от экрана, пугаться его величины не надо: сверяй, что у Light и его Dark-клона оно ОДИНАКОВО. `detached` ловит рамки с именем компонента (отсоединили экземпляр), ожидай `[]`. `primaryCount` считает видимые Primary и CTA: ожидай не больше 1 (если нужны CTA и Primary сразу, объясни почему). Аудит не проверяет контраст, а зоны касания проверяет только у Button и Chip (Switch и иконки Header попадают под касание всей строки или шапки).
 
-```js
-const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
-const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [], wrapped = [], budget = [];
-const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'Название', 'Описание', '0 ₸', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час', 'Вариант ответа', 'Вариант 1', 'Вариант 2', 'Вариант 3', 'Выберите', 'Значение'];   // если реальный текст экрана совпал со списком (например, поле «Название»), это ложное срабатывание   // забытые дефолтные тексты компонентов системы (реальные defaultValue; список один для любого домена, доменные плейсхолдеры проверяй глазами); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
-const unboundNums = [], clipped = [], detached = []; let primaryCount = 0;
-const vis = n => { for (let p = n; p && p !== root.parent; p = p.parent) if (p.visible === false) return false; return true; };   // узел и все его предки видимы
-const inInst = n => { for (let p = n.parent; p && p !== root.parent; p = p.parent) if (p.type === 'INSTANCE') return true; return false; };   // текст внутри экземпляра компонента
-const COMP = ['Button','Input','Tag','Avatar','TutorCard','ListingCard','Header','ListRow','TabBar','Switch','Divider','Chip','SectionHeader','EmptyState','ProgressBar','Option','PlanCard','StepRow','Stepper','SegmentedControl','Checkbox'];
-const all = root.findAll(() => true);
-const bound = p => p.boundVariables && p.boundVariables.color;
-const rb = root.absoluteBoundingBox;
-for (const n of all) {
-  const b = n.absoluteBoundingBox;
-  if (n !== root && n.visible !== false && b && (b.x < rb.x - 0.5 || b.y < rb.y - 0.5 || b.x + b.width > rb.x + rb.width + 0.5 || b.y + b.height > rb.y + rb.height + 0.5)) overflow.push(n.id);
-  if (n.type === 'TEXT') {
-    if (!n.textStyleId) textNoStyle.push(n.id);
-    if (n.textAutoResize === 'NONE') fixedText.push(n.id);
-    if (vis(n) && inInst(n) && n.fontSize <= 20 && n.height > (n.lineHeight && n.lineHeight.unit === 'PIXELS' ? n.lineHeight.value : n.fontSize * 1.3) * 1.5) wrapped.push(n.id);   // текст в 2+ строки: проверь, нужен ли перенос (в Stepper, ListRow, Tag фиксированной высоты это дефект)
-    if (DEFAULTS.includes(n.characters) && vis(n)) placeholders.push(n.id);   // скрытые слои (Show … = false) не считаем
-  }
-  if ('fills' in n && Array.isArray(n.fills) && n.type !== 'INSTANCE' && n.fills.some(f => f.type === 'SOLID' && f.visible !== false) && !n.fills.every(bound)) unboundFills.push(n.id);
-  if ('strokes' in n && n.type !== 'INSTANCE' && n.strokes.some(s => s.type === 'SOLID') && !n.strokes.every(bound)) unboundStrokes.push(n.id);
-  if (n.type === 'INSTANCE' && (n.name.startsWith('Button') || n.name.startsWith('Chip')) && n.height < 44) small.push(n.id);
-  if (n.type === 'FRAME' && n.layoutMode === 'VERTICAL' && n.primaryAxisSizingMode === 'FIXED') {   // бюджет высоты: дети не влезают в кадр фиксированной высоты (794 > 788)
-    const ch = n.children.filter(c => c.visible !== false && c.layoutPositioning !== 'ABSOLUTE');
-    const need = ch.reduce((a, c) => a + c.height, 0) + n.itemSpacing * Math.max(ch.length - 1, 0) + n.paddingTop + n.paddingBottom;
-    if (need > n.height + 0.5) budget.push(n.id + ':' + Math.round(need) + '>' + Math.round(n.height));
-  }
-  if (n.type === 'INSTANCE' && n.variantProperties && ['Primary','CTA'].includes(n.variantProperties.Type) && vis(n)) primaryCount++;   // правило 6: одна главная кнопка на экран
-  if (n.type === 'FRAME' && n !== root && COMP.some(c => n.name === c || n.name.startsWith(c + ' '))) detached.push(n.id);   // отсоединённый компонент (рамка с именем компонента)
-  if (n.type === 'FRAME' && n !== root && n.layoutMode !== 'NONE' && b) {   // контент вышел за границы контейнера (clipsContent режет молча)
-    for (const ch of n.children) { const cb = ch.absoluteBoundingBox; if (ch.visible !== false && cb && (cb.x < b.x - 0.5 || cb.y < b.y - 0.5 || cb.x + cb.width > b.x + b.width + 0.5 || cb.y + cb.height > b.y + b.height + 0.5)) clipped.push(ch.id); }
-  }
-  if (n.type !== 'INSTANCE' && n !== root && 'boundVariables' in n) {   // правило 2: отступы и радиусы привязаны к переменным
-    const bv = n.boundVariables || {};
-    if ('layoutMode' in n && n.layoutMode !== 'NONE') for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom']) if (n[k] > 0 && !bv[k]) unboundNums.push(n.id + ':' + k);
-    if ('layoutMode' in n && n.layoutMode !== 'NONE' && n.primaryAxisAlignItems !== 'SPACE_BETWEEN' && n.itemSpacing > 0 && !bv.itemSpacing) unboundNums.push(n.id + ':itemSpacing');
-    if ('topLeftRadius' in n && n.topLeftRadius > 0 && !bv.topLeftRadius) unboundNums.push(n.id + ':radius');
-  }
-  if ('layoutMode' in n && n.layoutMode !== 'NONE' && n.type !== 'INSTANCE') {
-    for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[k] % 4 !== 0) offScale.push(n.id + ':' + k);
-  }
-}
-return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, clipped, unboundNums, placeholders, wrapped, budget, detached, primaryCount, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
-```
+Код аудита лежит в `references/audit.js` (функция `audit(rootId)`): вставь файл в отдельный вызов use_figma и замени `ID_ЭКРАНА`. Текст внутри пузыря ChatBubble на `wrapped` не проверяется (перенос там штатный). В списке забытых дефолтов нет обычных подписей полей («Название», «Описание»): проверяй такие подписи глазами.
 
 Для контраста в Dark проверь скриншотом при масштабе 1 (а не 0.5): особенно инициалы в аватарах и серый текст.
 
