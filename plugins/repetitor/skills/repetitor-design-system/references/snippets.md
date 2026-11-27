@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.15.0)
+# Сниппеты для use_figma (v1.16.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -147,7 +147,7 @@ setProp(es, 'Icon', '1:141');   // id иконки Calendar
 ## Плитка статистики и карточка проекта (без компонента)
 
 Хелперы те же (`createAutoLayout`, `bindFill`, `bindStroke`, `bindNum`, привязка текста и стиля из раздела «Текст со стилем и цветом»). Структура проверена на экранах раунда 9.
-- StatTile: card (VERTICAL, padding space/16, gap space/4, radius/16, fill surface/card, рамка border/default); внутри число Heading/H1 с цветом text/link, подпись Caption text/secondary. Две плитки в ряд: HORIZONTAL, gap space/8, обе FILL.
+- StatTile: `mkPanel(parent, { gap: '1:67' })` (VERTICAL, padding space/16, gap space/4, radius/16, fill surface/card, рамка border/default); внутри число Heading/H1 с цветом text/link, подпись Caption text/secondary. Две плитки в ряд: HORIZONTAL, gap space/8, обе FILL.
 - ProjectCard: card как выше (gap space/12); сверху ряд: иконка (Folder) в круге 32 accent/subtle, название Label/M (FILL), счётчик Caption text/secondary; снизу ProgressBar. Сначала `layoutSizingHorizontal='FILL'` у ProgressBar, потом `setProgress` (ширина считается от `inst.width`).
 - Строка задачи: HORIZONTAL, gap space/12, counterAxisAlignItems CENTER, высота 56; Checkbox, текст Body/M FILL (выполнено: цвет text/disabled), справа Tag или время Caption.
 

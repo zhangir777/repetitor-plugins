@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.15.0)
+# Figma: ключи и ID (v1.16.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -112,10 +112,10 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 Свойства: `Price#44:0`, `Title#44:3`, `Address#44:6` (TEXT); `Show tag#44:9`, `Show favorite#44:12` (BOOLEAN, true); `Favorite#44:15` INSTANCE_SWAP (по умолчанию Heart 24:638; для «добавлено» передай `44:59`). Слои: `photo` (внутри `photo-icon`), `price-row` (`price`, `icon-favorite`), `title`, `address`, `tag` (Tag Neutral, подпись `tag > label`). Фото-заглушка: настоящее фото кладут заливкой слоя `photo`.
 
 ### SegmentedControl (set 60:57, key `8f258174d55c9adc2c6b1ade5e306e46dbb240d0`)
-Переключатель 2-3 режимов, 358×40, фон surface/muted, активный сегмент surface/card с рамкой border/default. Варианты `Active=1|2|3` (ID 60:36, 60:43, 60:50). Свойства: `Label 1#60:0`, `Label 2#60:4`, `Label 3#60:8` (TEXT), `Show 3#60:12` (BOOLEAN; false = два сегмента). Растягивать FILL. Смена активного: `inst.setProperties({ Active: '2' })`.
+Переключатель 2-3 режимов, 358×40, фон surface/muted, активный сегмент surface/card с рамкой border/default. Варианты `Active=1|2|3` (ID 60:36, 60:43, 60:50). Свойства: `Label 1#60:0`, `Label 2#60:4`, `Label 3#60:8` (TEXT), `Show 3#60:12` (BOOLEAN; false = два сегмента). Растягивать FILL. Смена активного: `inst.setProperties({ Active: '2' })`. Какой вариант инстанцировать: 2 сегмента = 60:36 (`Active=1`, `Show 3=false`), 3 сегмента = 60:43 (`Active=2`) или 60:50 (`Active=3`); для другого активного сегмента меняй `Active`.
 
 ### Stepper (set 60:78, key `ecbd4686c57315185b1cf944c2871a5aae193831`)
-Счётчик «− N +», 358×56: подпись слева, кнопки 44 справа. `State=Default` (60:58) / `State=Min` (60:68, минус неактивен). Свойства `Title#60:16`, `Value#60:19` (TEXT). Значение меняет экран сам, состояние Min ставит при значении на нижней границе (`inst.setProperties({ State: 'Min' })`).
+Счётчик «− N +», 358×56: подпись слева, кнопки 44 справа. `State=Default` (60:58) / `State=Min` (60:68, минус неактивен). Свойства `Title#60:16`, `Value#60:19` (TEXT). Значение (слой `value`, hug с минимальной шириной 32) может быть длиннее одной цифры («22,5 °C» растягивает кнопки, подпись слева сжимается). Для температуры, процентов и единиц так и пиши: одной строкой, без переноса. Значение меняет экран сам, состояние Min ставит при значении на нижней границе (`inst.setProperties({ State: 'Min' })`).
 
 ### StepRow (set 82:64, key `29b7b6e9bc103b4367e89027310bb531a9ad95f1`)
 Шаг статуса или процесса с соединительной линией, 358×64: слева круг 24 и вертикальная линия, справа Title и Subtitle. Варианты `State=Done` (82:41, key `70fb23ea7692845cae9c06ec854eb7155d186ea2`: круг accent/default с галочкой, линия accent/default), `State=Current` (82:50, key `287de7483a66603c3d0aa5e4060bce118df0837a`: круг accent/subtle с рамкой accent/default, подпись text/link), `State=Todo` (82:57, key `46829db7e51b5ab15d762ee732aa57eff343b9d6`: пустой круг с рамкой border/strong, текст text/disabled, линия border/default). Свойства `Title#82:0`, `Subtitle#82:4` (TEXT), `Show line#82:8` (BOOLEAN; false у последнего шага). Ставить колонкой без зазора (gap space/0), каждая FILL: линии соединяются. Подпись в Subtitle задавай всегда (пустую строку замени пробелом).

@@ -1,4 +1,4 @@
-// Пролог для каждого вызова use_figma (v1.15.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Пролог для каждого вызова use_figma (v1.16.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
 // Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
@@ -40,12 +40,12 @@ const mkParagraph = async (parent, chars, { hash = 'f11b85b6f3ae996da89c9c76db0b
   const t = await mkText('paragraph', chars, hash, color); parent.appendChild(t); t.textAutoResize = 'HEIGHT'; t.layoutSizingHorizontal = 'FILL'; return t;
 };
 const mkSpring = parent => { const s = figma.createAutoLayout(); s.name = 'spring'; s.fills = []; parent.appendChild(s); s.layoutSizingVertical = 'FILL'; s.layoutSizingHorizontal = 'FILL'; return s; };
-// Панель-контейнер. rows = true: внутри ListRow (padding и gap space/0), иначе padding space/16 и gap space/8. Обводка добавляет 2 px к высоте.
-const mkPanel = async (parent, { rows = false } = {}) => {
+// Панель-контейнер. rows = true: внутри ListRow (padding и gap space/0), иначе padding space/16 и gap space/8 (gap: '1:67' даёт space/4 для плитки статистики). Обводка добавляет 2 px к высоте.
+const mkPanel = async (parent, { rows = false, gap: gapId } = {}) => {
   const c = figma.createAutoLayout('VERTICAL'); c.name = 'panel';
   bindFill(c, await V('1:48')); bindStroke(c, await V('1:50'));
   for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(c, f, await V('1:78'));
-  const pad = await V(rows ? '18:2' : '1:70'), gap = await V(rows ? '18:2' : '1:68');
+  const pad = await V(rows ? '18:2' : '1:70'), gap = await V(gapId || (rows ? '18:2' : '1:68'));
   for (const f of ['paddingLeft','paddingRight','paddingTop','paddingBottom']) bindNum(c, f, pad);
   bindNum(c, 'itemSpacing', gap);
   parent.appendChild(c); c.layoutSizingHorizontal = 'FILL'; return c;
