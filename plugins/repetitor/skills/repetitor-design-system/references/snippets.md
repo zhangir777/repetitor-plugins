@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.9.0)
+# Сниппеты для use_figma (v1.10.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -204,6 +204,27 @@ setProp(es, 'Icon', '1:141');   // id иконки Calendar
 - ProjectCard: card как выше (gap space/12); сверху ряд: иконка (Folder) в круге 32 accent/subtle, название Label/M (FILL), счётчик Caption text/secondary; снизу ProgressBar. Сначала `layoutSizingHorizontal='FILL'` у ProgressBar, потом `setProgress` (ширина считается от `inst.width`).
 - Строка задачи: HORIZONTAL, gap space/12, counterAxisAlignItems CENTER, высота 56; Checkbox, текст Body/M FILL (выполнено: цвет text/disabled), справа Tag или время Caption.
 
+## Экземпляры наборов и текст в Input
+
+```js
+// SegmentedControl: инстанцируй ВАРИАНТ (60:36 / 60:43 / 60:50), не набор 60:57
+const seg = (await figma.getNodeByIdAsync('60:36')).createInstance(); parent.appendChild(seg); seg.layoutSizingHorizontal = 'FILL';
+seg.setProperties({ [propKey(seg,'Label 1')]: 'Туда-обратно', [propKey(seg,'Label 2')]: 'В одну сторону', [propKey(seg,'Show 3')]: false });
+seg.setProperties({ Active: '2' });
+// Stepper: вариант 60:58; State=Min ставь на нижней границе
+const st = (await figma.getNodeByIdAsync('60:58')).createInstance(); st.setProperties({ [propKey(st,'Title')]: 'Взрослые', [propKey(st,'Value')]: '2' });
+// Input: значение и подсказка это слои, а не свойства; ищи по имени слоя внутри экземпляра
+const val = inp.findOne(n => n.type === 'TEXT' && n.name === 'value'); await figma.loadFontAsync(val.fontName); val.characters = 'Алматы';
+```
+
+PlanCard: вариант Default 50:841; свойства `Title`, `Price`, `Period`, `Show badge` ищи через `propKey`.
+
+## Обложка, строка загрузки, мини-плеер
+
+- Обложка: `figma.createFrame()` 56×56 (или 358×340), заливка surface/muted, radius/12 (крупная radius/16), внутри экземпляр `Content/Image` по центру (auto-layout CENTER/CENTER).
+- Строка загрузки: панель-контейнер (VERTICAL, padding space/16 по бокам и space/12 сверху и снизу, gap space/8), внутри ряд (обложка 40, тексты FILL, Download или Tag) и ProgressBar. FILL у ProgressBar до `setProgress`.
+- Мини-плеер: панель 358×64 над TabBar (см. таблицу в SKILL.md); в экране он стоит между content и TabBar, content короче на 72.
+
 ## Красная подпись у Text-кнопки («Выйти», «Удалить»)
 
 Деструктивного варианта кнопки нет. Допустимое исключение: перекрась подпись переменной `text/error` (`VariableID:1:46`).
@@ -220,7 +241,7 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 ```js
 const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
 const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [];
-const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'Название', 'Описание', '0 ₸', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час', 'Вариант ответа', 'Вариант 1', 'Вариант 2', 'Вариант 3', 'Выберите'];   // если реальный текст экрана совпал со списком (например, поле «Название»), это ложное срабатывание   // забытые дефолтные тексты компонентов системы (реальные defaultValue; список один для любого домена, доменные плейсхолдеры проверяй глазами); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
+const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'Название', 'Описание', '0 ₸', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час', 'Вариант ответа', 'Вариант 1', 'Вариант 2', 'Вариант 3', 'Выберите', 'Значение'];   // если реальный текст экрана совпал со списком (например, поле «Название»), это ложное срабатывание   // забытые дефолтные тексты компонентов системы (реальные defaultValue; список один для любого домена, доменные плейсхолдеры проверяй глазами); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
 const unboundNums = [], clipped = [], detached = []; let primaryCount = 0;
 const vis = n => { for (let p = n; p && p !== root.parent; p = p.parent) if (p.visible === false) return false; return true; };   // узел и все его предки видимы
 const COMP = ['Button','Input','Tag','Avatar','TutorCard','ListingCard','Header','ListRow','TabBar','Switch','Divider','Chip','SectionHeader','EmptyState','ProgressBar','Option','PlanCard'];

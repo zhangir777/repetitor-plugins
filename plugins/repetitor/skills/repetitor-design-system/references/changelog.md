@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.0 — 2026-11-27
+- Раунд 10 (подкасты «Эфир», 7,5/10): +7 иконок (Play, Pause, Skip Forward, Skip Back, Download, Headphones, Mic), всего 65.
+- SegmentedControl: активный сегмент accent/subtle с рамкой accent/default и подписью text/link (в Dark прежний surface/card был темнее контейнера и читался как выключенный).
+- keys.md: пояснение «set или вариант», что инстанцировать. snippets.md: примеры SegmentedControl, Stepper, PlanCard, текст слоя value в Input; рецепты обложки, строки загрузки, мини-плеера; DEFAULTS +«Значение». SKILL.md: строки для обложки, плеера, мини-плеера, раздел про Dark у SegmentedControl, обновлён «Чего нет».
+
 ## 1.9.0 — 2026-11-27
 - Раунд 9 (трекер задач «Дела», 8/10): новый компонент Checkbox (круг 24, Off/On). +4 иконки (Folder, Bar Chart, Repeat, Flag), всего 58. Исправлены описания иконок Plane, Swap Vertical, Minus (были скопированы от Close Circle).
 - SKILL.md: строка Checkbox, стиль подписи рядом с Input (Body/S), порядок «FILL, потом setProgress» и ширина 324 в карточке с рамкой, раздел «Куда вести Настройки», обновлён «Чего нет».

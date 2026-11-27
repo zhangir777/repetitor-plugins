@@ -1,8 +1,10 @@
-# Figma: ключи и ID (v1.9.0)
+# Figma: ключи и ID (v1.10.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
 URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
+
+> Где указано «set NN:NN», это набор вариантов (COMPONENT_SET): у него нет `createInstance`. Инстанцируй вариант (ID в тексте раздела: `getNodeByIdAsync(<ID варианта>)` → `createInstance()`), затем меняй вариант через `setProperties`. Имя свойства ищи через `propKey(inst, 'Label 1')`.
 
 Как использовать:
 - В этом же файле: `figma.getNodeByIdAsync('<id>')` и `createInstance()` (id из колонки ID).
