@@ -1,5 +1,5 @@
-// Пролог для каждого вызова use_figma (v1.18.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
-// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, TAG, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
+// Пролог для каждого вызова use_figma (v1.19.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
 const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
@@ -33,6 +33,23 @@ const mkIconButton = async (parent, { icon, label, tone = 'default', size = 56 }
   if (label) col.appendChild(await mkText('label', label, '1084f84be16124808abaf3281bd8102cd8518cd7', await V(tone === 'danger' ? '1:59' : '1:41')));
   return col;
 };
+// mkDish(parent, { title, desc, price, btn }): карточка блюда или товара: панель-строка, фото-заглушка 88, название, описание, цена и Button Secondary M. Возвращает панель.
+const mkDish = async (parent, { title, desc, price, btn = 'Добавить' } = {}) => {
+  const p = await mkPanel(parent, { dir: 'HORIZONTAL' });
+  const ph = figma.createAutoLayout('VERTICAL'); ph.name = 'photo'; ph.resize(88, 88); ph.primaryAxisSizingMode = 'FIXED'; ph.counterAxisSizingMode = 'FIXED';
+  ph.primaryAxisAlignItems = 'CENTER'; ph.counterAxisAlignItems = 'CENTER'; bindFill(ph, await V('1:49'));
+  for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(ph, f, await V('1:77'));
+  p.appendChild(ph); ph.appendChild((await figma.getNodeByIdAsync('30:920')).createInstance());
+  const col = figma.createAutoLayout('VERTICAL'); col.name = 'info'; col.fills = []; bindNum(col, 'itemSpacing', await V('1:67'));
+  p.appendChild(col); col.layoutSizingHorizontal = 'FILL';
+  col.appendChild(await mkText('title', title, 'b9d13252941f9b32b2e283de3f3229d3fe75929f'));
+  if (desc) { const d = await mkText('desc', desc, '1084f84be16124808abaf3281bd8102cd8518cd7', await V('1:41')); col.appendChild(d); d.textAutoResize = 'HEIGHT'; d.layoutSizingHorizontal = 'FILL'; }
+  const row = figma.createAutoLayout('HORIZONTAL'); row.name = 'buy'; row.fills = []; row.counterAxisAlignItems = 'CENTER'; row.primaryAxisAlignItems = 'SPACE_BETWEEN';
+  col.appendChild(row); row.layoutSizingHorizontal = 'FILL';
+  row.appendChild(await mkText('price', price, 'b9d13252941f9b32b2e283de3f3229d3fe75929f'));
+  const b = (await figma.getNodeByIdAsync('2:137')).children.find(c => c.name === 'Type=Secondary, State=Default, Size=M').createInstance(); row.appendChild(b); setProp(b, 'Label', btn);
+  return p;
+};
 // mkTabBar(parent, active 0..3, [{label, iconId} x4]): нижняя навигация с подписями и иконками под продукт
 const mkTabBar = async (parent, active /* 0..3 */, tabs /* [{label, iconId}] x4 */) => {
   const set = await figma.getNodeByIdAsync('4:91');
@@ -59,8 +76,8 @@ const mkParagraph = async (parent, chars, { hash = 'f11b85b6f3ae996da89c9c76db0b
 };
 const mkSpring = parent => { const s = figma.createAutoLayout(); s.name = 'spring'; s.fills = []; parent.appendChild(s); s.layoutSizingVertical = 'FILL'; s.layoutSizingHorizontal = 'FILL'; return s; };
 // Панель-контейнер. rows = true: внутри ListRow (padding и gap space/0), иначе padding space/16 и gap space/8 (gap: '1:67' даёт space/4 для плитки статистики). Обводка добавляет 2 px к высоте.
-const mkPanel = async (parent, { rows = false, gap: gapId } = {}) => {
-  const c = figma.createAutoLayout('VERTICAL'); c.name = 'panel';
+const mkPanel = async (parent, { rows = false, gap: gapId, dir = 'VERTICAL' } = {}) => {   // dir: 'HORIZONTAL' для карточки с фото слева (НЕ меняй layoutMode после создания: сбросятся layoutSizing)
+  const c = figma.createAutoLayout(dir); c.name = 'panel';
   bindFill(c, await V('1:48')); bindStroke(c, await V('1:50'));
   for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(c, f, await V('1:78'));
   const pad = await V(rows ? '18:2' : '1:70'), gap = await V(gapId || (rows ? '18:2' : '1:68'));
@@ -83,7 +100,7 @@ const mkRow = async (parent, o = {}) => {
   if (o.tag) { const t = r.findOne(n => n.name === 'tag'); t.swapComponent(await figma.getNodeByIdAsync(TAG[o.tagV] || o.tagV || '3:138')); t.findOne(n => n.name === 'label').characters = o.tag; }
   return r;
 };
-// mkRows(parent, [o, ...]): панель из ListRow с Divider между строками (o как в mkRow). Высота = 56·N + (N-1) + 2.
+// mkRows(parent, [o, ...]): панель из ListRow с Divider между строками (o как в mkRow). Высота = 56·N + (N-1) + 2. Возвращает панель (на FRAME нельзя навесить свои поля); строки: panel.children.filter(n => n.name === 'ListRow').
 const mkRows = async (parent, list) => {
   const p = await mkPanel(parent, { rows: true }), div = await figma.getNodeByIdAsync('18:38');
   for (let i = 0; i < list.length; i++) { if (i) { const d = div.createInstance(); p.appendChild(d); d.layoutSizingHorizontal = 'FILL'; } await mkRow(p, list[i]); }
