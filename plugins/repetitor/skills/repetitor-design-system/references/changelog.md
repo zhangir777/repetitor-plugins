@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0 — 2026-11-27
+- Раунд 9 (трекер задач «Дела», 8/10): новый компонент Checkbox (круг 24, Off/On). +4 иконки (Folder, Bar Chart, Repeat, Flag), всего 58. Исправлены описания иконок Plane, Swap Vertical, Minus (были скопированы от Close Circle).
+- SKILL.md: строка Checkbox, стиль подписи рядом с Input (Body/S), порядок «FILL, потом setProgress» и ширина 324 в карточке с рамкой, раздел «Куда вести Настройки», обновлён «Чего нет».
+- keys.md: Checkbox. icons.md: 4 иконки и подбор. snippets.md: рецепты StatTile, ProjectCard, строка задачи; пометка о ложном срабатывании placeholders.
+
 ## 1.8.0 — 2026-11-27
 - Раунд 8 (авиабилеты «Рейс», оценка 8/10): новые компоненты SegmentedControl (2-3 сегмента), Stepper («− N +»), вариант Input `Type=Select` (поле с шевроном для списков и дат). +3 иконки (Plane, Swap Vertical, Minus), всего 54.
 - SKILL.md: строки таблицы для Select/SegmentedControl/Stepper, критерий CTA и Primary для промежуточных шагов, экран без главной кнопки, высоты Input (100/76/48) в бюджете, образец потока поиск-результаты-детали-оплата, крупное значение в ListRow, обновлён раздел «Чего нет».

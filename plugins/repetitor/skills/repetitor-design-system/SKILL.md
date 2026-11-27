@@ -1,19 +1,19 @@
 ---
 name: repetitor-design-system
-description: "v1.8.0 — Design system «Репетитор рядом» (поиск репетиторов и AI-репетиторов: синий акцент, оранжевая кнопка записи, Inter, Light/Dark). Use when building, editing or reviewing screens, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, tutor list, tutor profile, booking, listings and catalog cards (квартиры, товары, блюда, объявления), empty state, chips, buttons, inputs, tags, cards, header, tab bar. Подходит и для других мобильных продуктов (банк, еда, отели, клиники), если их собирают в этом Figma-файле. Also use when the user says «по дизайн-системе», «собери экран», «проверь макет», «Репетитор рядом»."
+description: "v1.9.0 — Design system «Репетитор рядом» (поиск репетиторов и AI-репетиторов: синий акцент, оранжевая кнопка записи, Inter, Light/Dark). Use when building, editing or reviewing screens, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, tutor list, tutor profile, booking, listings and catalog cards (квартиры, товары, блюда, объявления), empty state, chips, buttons, inputs, tags, cards, header, tab bar. Подходит и для других мобильных продуктов (банк, еда, отели, клиники), если их собирают в этом Figma-файле. Also use when the user says «по дизайн-системе», «собери экран», «проверь макет», «Репетитор рядом»."
 ---
 
-# Репетитор рядом: система дизайна v1.8.0
+# Репетитор рядом: система дизайна v1.9.0
 
 Продукт: мобильное приложение для поиска репетиторов и AI-репетиторов. Характер: спокойный синий, один оранжевый акцент для записи и оплаты, шрифт Inter (кириллица и казахские буквы Ә Ң Ұ Ө І работают).
 
-Файл Figma: `udpcHLKVTTYt66l2tiW2AU` (https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU). Все ID и ключи лежат в `references/`. Версия плагина в `description` выше. В начале ответа можно коротко сказать «Работаю по системе v1.8.0».
+Файл Figma: `udpcHLKVTTYt66l2tiW2AU` (https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU). Все ID и ключи лежат в `references/`. Версия плагина в `description` выше. В начале ответа можно коротко сказать «Работаю по системе v1.9.0».
 
 ## Когда читать справочники
 
 - `references/keys.md`: ID и ключи компонентов, имена свойств, ID экранов-образцов. Читай перед любой сборкой экрана.
 - `references/tokens.md`: переменные (цвет, отступы, радиусы, размеры), текстовые стили, их ID. Читай, когда привязываешь цвет, отступ или стиль.
-- `references/icons.md`: 54 иконки и правила подбора.
+- `references/icons.md`: 58 иконок и правила подбора.
 - `references/snippets.md`: готовый код для use_figma: привязка переменных, экземпляры, переопределение текста, тёмная тема, аудит после сборки.
 - `references/changelog.md`: что менялось по версиям.
 
@@ -66,11 +66,12 @@ description: "v1.8.0 — Design system «Репетитор рядом» (пои
 | Статус «готово», «доставлено», «оплачено» | Tag Success |
 | Положительная сумма («+420 000 ₸»), успех в тексте | Цвет текста `text/success`; предупреждение `text/warning`; отрицательная сумма обычным `text/primary` или `text/error` для ошибки |
 | Заголовок секции с действием («Последние операции» · «Все») | SectionHeader (FILL; свойства Title, Action, Show action) |
-| Прогресс (день, курс, шаг формы) | ProgressBar (358×8, FILL); заполнение через `inst.paddingRight = inst.width * (1 - доля)` (см. `setProgress` в `snippets.md`) |
+| Задача с отметкой «выполнено» | Checkbox (круг 24, `State=Off/On`) слева в строке-контейнере (auto-layout: Checkbox, текст FILL, справа Tag или время). Не Lead icon ListRow: слот там 32 в синем круге. Состояние переключает экран: `inst.setProperties({ State: 'On' })` |
+| Прогресс (день, курс, шаг формы) | ProgressBar (358×8, FILL); сначала `layoutSizingHorizontal='FILL'` и только потом заполнение (внутри карточки с рамкой и padding 16 ширина станет 324, не 358): заполнение через `inst.paddingRight = inst.width * (1 - доля)` (см. `setProgress` в `snippets.md`) |
 | Вариант ответа квиза, выбор одного из списка | Option (`State=Default/Selected/Correct/Wrong`, свойство `Label`, FILL), колонка с gap space/8 |
 | Тариф, план подписки | PlanCard (`State=Default/Selected`, `Title`, `Price`, `Period`, `Show badge`; текст бейджа через `badge`.`setProperties`) |
 | Серия дней, статистика («7 дней», «80%») | крупная цифра Heading/H1 (цвет `text/link` допустим для акцента) + Caption `text/secondary`; иконка Flame или Trophy рядом |
-| Выбор из списка, гости, даты | Input с значением в `value` («2 гостя», «20–22 дек»), подпись над полем через `Label`; либо панель из ListRow `Show value` + `Show chevron` с подписью Label/M над ней. Иконку в Input включить нельзя (кроме глаза у Password и лупы у Search) |
+| Выбор из списка, гости, даты | Input с значением в `value` («2 гостя», «20–22 дек»), подпись над полем через `Label` (внутри Input она Body/S + text/primary; такую же подпись ставь над SegmentedControl и Stepper рядом с Input, а Label/M оставь для подписей групп и панелей); либо панель из ListRow `Show value` + `Show chevron` с подписью Label/M над ней. Иконку в Input включить нельзя (кроме глаза у Password и лупы у Search) |
 | Слот времени, дата, фильтр-чип с касанием | Chip (State Default | Selected | Disabled, высота 44, подпись `Label`), ряд auto-layout с `layoutWrap='WRAP'`, gap space/8 |
 | Метка-фильтр без касания (только показать) | Tag (Neutral, выбранный Primary); высота Tag 28, правило 9 к нему не применяется |
 | Фото объекта внутри своей панели (не в ListingCard) | Заглушка: surface/muted, radius/16, внутри иконка `Content/Image` 24 по центру; размеры как в ListingCard: широкое фото 358×200, миниатюра 88×88 (radius/12). Скажи пользователю, что настоящего фото нет |
@@ -161,7 +162,11 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 
 Крупное значение в ListRow (сумма): слою `value` внутри экземпляра примени стиль Heading/H3 (`setTextStyleIdAsync`), цвет оставь привязанным.
 
-## Чего в системе нет (v1.8.0)
+## Куда вести «Настройки»
+
+Настройки не вкладка TabBar. Открывай их из корневого экрана «Профиль» строкой ListRow с шевроном или иконкой Settings в Header (`swapComponent` на Settings). Сам экран настроек: Header «назад», без TabBar.
+
+## Чего в системе нет (v1.9.0)
 
 Не рисуй такое самодельно. Порядок действий, когда нужного компонента нет:
 1. Подбери ближайший из системы (чекбокс: Switch в ListRow; выпадающий список: ListRow со значением и шевроном; модалка: отдельный экран с Header).
@@ -170,16 +175,16 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 
 Список отсутствующего:
 
-- Чекбоксов, радио, слайдеров (переключатель есть: Switch; выбор одного из списка = Option; выпадающий список = Input Select; количество = Stepper). Иконки внутри Input (кроме глаза, лупы и шеврона у Select).
+- Радио, слайдеров (чекбокс есть: Checkbox; переключатель есть: Switch; выбор одного из списка = Option; выпадающий список = Input Select; количество = Stepper). Иконки внутри Input (кроме глаза, лупы и шеврона у Select).
 - Модальных окон, bottom sheet, тостов, снэкбаров.
 - Календаря и выбора времени (поле даты = Input Select с датой текстом; сам календарь не нарисован).
 - Чата (сообщения, пузыри), компонентов ReviewCard, Rating (собирают рецептами выше), скелетонов. Header с двумя действиями справа (поделиться + избранное): есть одно; второе кладут иконкой в строку содержимого. Телефонной маски и календаря нет.
-- Карточки баланса, визуала банковской карты, цифровой клавиатуры, статус-бара, круглого индикатора прогресса (есть только линейный ProgressBar), плитки статистики (цифра H1 + Caption собирают рецептом), состояния Locked у ListRow (замена: Lead icon Lock + Tag).
-- Иконка действия справа в Header по умолчанию Bell; меняется через `swapComponent` на любую из 54. Слева вместо стрелки «назад» можно поставить Close (×): `hdr.findOne(n => n.name === 'icon-back').swapComponent(<Close 1:120>)` (имя слоя остаётся `icon-back`), для экрана, который закрывают, а не покидают назад.
+- Карточки баланса, визуала банковской карты, цифровой клавиатуры, статус-бара, круглого индикатора прогресса (есть только линейный ProgressBar), плитки статистики и карточки проекта (рецепты в `snippets.md`), столбчатой диаграммы (замена: ряд горизонтальных ProgressBar с подписями), состояния Locked у ListRow (замена: Lead icon Lock + Tag).
+- Иконка действия справа в Header по умолчанию Bell; меняется через `swapComponent` на любую из 58. Слева вместо стрелки «назад» можно поставить Close (×): `hdr.findOne(n => n.name === 'icon-back').swapComponent(<Close 1:120>)` (имя слоя остаётся `icon-back`), для экрана, который закрывают, а не покидают назад.
 - Отдельного стиля для сверхкрупных цифр: бери Heading/H1.
 - Фото-аватара (есть только круг с инициалами, фото кладут заливкой поверх).
 - Десктопной раскладки и режима Platform: система только мобильная (390 px). Макеты шириной 1440 не собирай. Ответь пользователю: «Десктопа в системе нет, нужна новая версия с режимом Platform и десктоп-компонентами». Size=M у кнопки есть только для демо.
-- Иконок вне списка из 54 (`icons.md`).
+- Иконок вне списка из 58 (`icons.md`).
 - Анимаций и готового прототипа.
 
 ## Если правила конфликтуют

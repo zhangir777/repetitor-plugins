@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.8.0)
+# Figma: ключи и ID (v1.9.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -114,6 +114,9 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 
 ### Stepper (set 60:78, key `ecbd4686c57315185b1cf944c2871a5aae193831`)
 Счётчик «− N +», 358×56: подпись слева, кнопки 44 справа. `State=Default` (60:58) / `State=Min` (60:68, минус неактивен). Свойства `Title#60:16`, `Value#60:19` (TEXT). Значение меняет экран сам, состояние Min ставит при значении на нижней границе (`inst.setProperties({ State: 'Min' })`).
+
+### Checkbox (set 69:79, key `c67ff1d9fb2da66c60e993870e5c12676e523f90`)
+Круглый чекбокс 24×24. `State=Off` (69:75, key `21e688ad33ed77ae426a871753e8a04ef555bfa6`: заливка surface/card, рамка border/strong), `State=On` (69:76, key `69882e7561144d24c25008d7f9fa6e4e275f5151`: заливка accent/default, белая галочка). Свойств нет, переключай `inst.setProperties({ State: 'On' })`. Зона касания 44 достигается отступами строки-контейнера.
 
 ### ProgressBar (component 50:809, key `5140c9be5a84b5d1b299ba931456bcaec9c824ac`)
 Линейный индикатор 358×8: трек surface/muted, заливка accent/default, radius/full. Auto-layout, заливка = слой `fill` (FILL), по умолчанию 50%. Долю задают правым отступом самого экземпляра: `inst.paddingRight = inst.width * (1 - доля)` (размер слоя `fill` в экземпляре не меняется, это ограничение API). После смены отступа заново найди `fill`, старая ссылка может устареть. 0% даёт 1 px заливки.
