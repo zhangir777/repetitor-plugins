@@ -1,8 +1,10 @@
-# Сниппеты для use_figma (v1.11.0)
+# Сниппеты для use_figma (v1.12.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
 ## Хелперы
+
+Все хелперы ниже одним блоком: `references/prelude.js` (вставляй в начало каждого вызова целиком).
 
 ```js
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id); // можно '1:48' или 'VariableID:1:48'
@@ -210,7 +212,7 @@ setProp(es, 'Icon', '1:141');   // id иконки Calendar
 // SegmentedControl: инстанцируй ВАРИАНТ (60:36 / 60:43 / 60:50), не набор 60:57
 const seg = (await figma.getNodeByIdAsync('60:36')).createInstance(); parent.appendChild(seg); seg.layoutSizingHorizontal = 'FILL';
 seg.setProperties({ [propKey(seg,'Label 1')]: 'Туда-обратно', [propKey(seg,'Label 2')]: 'В одну сторону', [propKey(seg,'Show 3')]: false });
-seg.setProperties({ Active: '2' });
+seg.setProperties({ Active: '2' });   // второе состояние («Прошедшие») показывай вторым экраном или вторым кадром, не клонируй компонент
 // Stepper: вариант 60:58; State=Min ставь на нижней границе
 const st = (await figma.getNodeByIdAsync('60:58')).createInstance(); st.setProperties({ [propKey(st,'Title')]: 'Взрослые', [propKey(st,'Value')]: '2' });
 // Input: значение и подсказка это слои, а не свойства; ищи по имени слоя внутри экземпляра
@@ -254,14 +256,15 @@ lbl.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,
 
 ## Аудит после сборки (правило 11)
 
-Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми. `modes` не массив, а объект: у Light `{}`, у Dark `{"VariableCollectionId:1:39": "1:2"}`. `clipped` ловит контент, вышедший за свой контейнер (например за content под TabBar); `unboundNums` ловит отступы, зазоры и радиусы без привязки к Spacing/Radius (правило 2). `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48). Само число `total` зависит от экрана, пугаться его величины не надо: сверяй, что у Light и его Dark-клона оно ОДИНАКОВО. `detached` ловит рамки с именем компонента (отсоединили экземпляр), ожидай `[]`. `primaryCount` считает видимые Primary и CTA: ожидай не больше 1 (если нужны CTA и Primary сразу, объясни почему). Аудит не проверяет контраст, а зоны касания проверяет только у Button и Chip (Switch и иконки Header попадают под касание всей строки или шапки).
+Запусти на корневом кадре экрана (и на Dark-клоне). Ожидай все массивы пустыми. `budget` (суммарная высота детей больше высоты кадра, формат `id:нужно>есть`) значит, что контент не влезает: сократи, а не растягивай. `wrapped` смотрит только текст внутри экземпляров (перенос в Stepper, ListRow, Tag обычно дефект); `placeholders` может дать ложное срабатывание, если реальное значение совпало с дефолтом (инициалы «АБ»): тогда проверь глазами и пропусти. `modes` не массив, а объект: у Light `{}`, у Dark `{"VariableCollectionId:1:39": "1:2"}`. `clipped` ловит контент, вышедший за свой контейнер (например за content под TabBar); `unboundNums` ловит отступы, зазоры и радиусы без привязки к Spacing/Radius (правило 2). `findAll` обходит и вложенные экземпляры, поэтому у Light и Dark-клона число узлов одинаковое. Запускай аудит ОТДЕЛЬНЫМ вызовом после клонирования: в том же скрипте вложенные экземпляры могут ещё не подгрузиться и дать заниженное число узлов (23 вместо 48). Само число `total` зависит от экрана, пугаться его величины не надо: сверяй, что у Light и его Dark-клона оно ОДИНАКОВО. `detached` ловит рамки с именем компонента (отсоединили экземпляр), ожидай `[]`. `primaryCount` считает видимые Primary и CTA: ожидай не больше 1 (если нужны CTA и Primary сразу, объясни почему). Аудит не проверяет контраст, а зоны касания проверяет только у Button и Chip (Switch и иконки Header попадают под касание всей строки или шапки).
 
 ```js
 const root = await figma.getNodeByIdAsync('ID_ЭКРАНА');
-const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [], wrapped = [];
+const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [], wrapped = [], budget = [];
 const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'Название', 'Описание', '0 ₸', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час', 'Вариант ответа', 'Вариант 1', 'Вариант 2', 'Вариант 3', 'Выберите', 'Значение'];   // если реальный текст экрана совпал со списком (например, поле «Название»), это ложное срабатывание   // забытые дефолтные тексты компонентов системы (реальные defaultValue; список один для любого домена, доменные плейсхолдеры проверяй глазами); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
 const unboundNums = [], clipped = [], detached = []; let primaryCount = 0;
 const vis = n => { for (let p = n; p && p !== root.parent; p = p.parent) if (p.visible === false) return false; return true; };   // узел и все его предки видимы
+const inInst = n => { for (let p = n.parent; p && p !== root.parent; p = p.parent) if (p.type === 'INSTANCE') return true; return false; };   // текст внутри экземпляра компонента
 const COMP = ['Button','Input','Tag','Avatar','TutorCard','ListingCard','Header','ListRow','TabBar','Switch','Divider','Chip','SectionHeader','EmptyState','ProgressBar','Option','PlanCard','StepRow','Stepper','SegmentedControl','Checkbox'];
 const all = root.findAll(() => true);
 const bound = p => p.boundVariables && p.boundVariables.color;
@@ -272,12 +275,17 @@ for (const n of all) {
   if (n.type === 'TEXT') {
     if (!n.textStyleId) textNoStyle.push(n.id);
     if (n.textAutoResize === 'NONE') fixedText.push(n.id);
-    if (vis(n) && n.fontSize <= 20 && n.height > (n.lineHeight && n.lineHeight.unit === 'PIXELS' ? n.lineHeight.value : n.fontSize * 1.3) * 1.5 && n.getRangeFontName) wrapped.push(n.id);   // текст в 2+ строки: проверь, нужен ли перенос (в Stepper, ListRow, Tag фиксированной высоты это дефект)
+    if (vis(n) && inInst(n) && n.fontSize <= 20 && n.height > (n.lineHeight && n.lineHeight.unit === 'PIXELS' ? n.lineHeight.value : n.fontSize * 1.3) * 1.5) wrapped.push(n.id);   // текст в 2+ строки: проверь, нужен ли перенос (в Stepper, ListRow, Tag фиксированной высоты это дефект)
     if (DEFAULTS.includes(n.characters) && vis(n)) placeholders.push(n.id);   // скрытые слои (Show … = false) не считаем
   }
   if ('fills' in n && Array.isArray(n.fills) && n.type !== 'INSTANCE' && n.fills.some(f => f.type === 'SOLID' && f.visible !== false) && !n.fills.every(bound)) unboundFills.push(n.id);
   if ('strokes' in n && n.type !== 'INSTANCE' && n.strokes.some(s => s.type === 'SOLID') && !n.strokes.every(bound)) unboundStrokes.push(n.id);
   if (n.type === 'INSTANCE' && (n.name.startsWith('Button') || n.name.startsWith('Chip')) && n.height < 44) small.push(n.id);
+  if (n.type === 'FRAME' && n.layoutMode === 'VERTICAL' && n.primaryAxisSizingMode === 'FIXED') {   // бюджет высоты: дети не влезают в кадр фиксированной высоты (794 > 788)
+    const ch = n.children.filter(c => c.visible !== false && c.layoutPositioning !== 'ABSOLUTE');
+    const need = ch.reduce((a, c) => a + c.height, 0) + n.itemSpacing * Math.max(ch.length - 1, 0) + n.paddingTop + n.paddingBottom;
+    if (need > n.height + 0.5) budget.push(n.id + ':' + Math.round(need) + '>' + Math.round(n.height));
+  }
   if (n.type === 'INSTANCE' && n.variantProperties && ['Primary','CTA'].includes(n.variantProperties.Type) && vis(n)) primaryCount++;   // правило 6: одна главная кнопка на экран
   if (n.type === 'FRAME' && n !== root && COMP.some(c => n.name === c || n.name.startsWith(c + ' '))) detached.push(n.id);   // отсоединённый компонент (рамка с именем компонента)
   if (n.type === 'FRAME' && n !== root && n.layoutMode !== 'NONE' && b) {   // контент вышел за границы контейнера (clipsContent режет молча)
@@ -293,7 +301,7 @@ for (const n of all) {
     for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[k] % 4 !== 0) offScale.push(n.id + ':' + k);
   }
 }
-return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, clipped, unboundNums, placeholders, wrapped, detached, primaryCount, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
+return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, clipped, unboundNums, placeholders, wrapped, budget, detached, primaryCount, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
 ```
 
 Для контраста в Dark проверь скриншотом при масштабе 1 (а не 0.5): особенно инициалы в аватарах и серый текст.

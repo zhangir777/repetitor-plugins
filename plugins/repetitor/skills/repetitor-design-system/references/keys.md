@@ -1,10 +1,10 @@
-# Figma: ключи и ID (v1.11.0)
+# Figma: ключи и ID (v1.12.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
 URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 
-> Где указано «set NN:NN», это набор вариантов (COMPONENT_SET): у него нет `createInstance`. Инстанцируй вариант (ID в тексте раздела: `getNodeByIdAsync(<ID варианта>)` → `createInstance()`), затем меняй вариант через `setProperties`. Имя свойства ищи через `propKey(inst, 'Label 1')`.
+> Где указано «set NN:NN», это набор вариантов (COMPONENT_SET): у него нет `createInstance`. Инстанцируй вариант (ID в тексте раздела: `getNodeByIdAsync(<ID варианта>)` → `createInstance()`), затем меняй вариант через `setProperties`. Имя свойства ищи через `propKey(inst, 'Label 1')`. Коллекция Theme это не узел: `figma.variables.getVariableCollectionByIdAsync('VariableCollectionId:1:39')`, а не `getNodeByIdAsync`. Готовый пролог для каждого вызова use_figma: `references/prelude.js`.
 
 Как использовать:
 - В этом же файле: `figma.getNodeByIdAsync('<id>')` и `createInstance()` (id из колонки ID).
@@ -119,6 +119,9 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 
 ### StepRow (set 82:64, key `29b7b6e9bc103b4367e89027310bb531a9ad95f1`)
 Шаг статуса или процесса с соединительной линией, 358×64: слева круг 24 и вертикальная линия, справа Title и Subtitle. Варианты `State=Done` (82:41, key `70fb23ea7692845cae9c06ec854eb7155d186ea2`: круг accent/default с галочкой, линия accent/default), `State=Current` (82:50, key `287de7483a66603c3d0aa5e4060bce118df0837a`: круг accent/subtle с рамкой accent/default, подпись text/link), `State=Todo` (82:57, key `46829db7e51b5ab15d762ee732aa57eff343b9d6`: пустой круг с рамкой border/strong, текст text/disabled, линия border/default). Свойства `Title#82:0`, `Subtitle#82:4` (TEXT), `Show line#82:8` (BOOLEAN; false у последнего шага). Ставить колонкой без зазора (gap space/0), каждая FILL: линии соединяются. Подпись в Subtitle задавай всегда (пустую строку замени пробелом).
+
+### ChatBubble (set 90:50, key `bf14c7b1e23d94b3e38157caeead39364803a942`)
+Пузырь сообщения, 358 в ширину, высота HUG. `Direction=In` (90:42, key `ca985386f1e83cd0b077c42071d4bf188d032495`: слева, surface/muted, текст text/primary) | `Direction=Out` (90:46, key `c141fa73c2cd6c675219241bb507710fda8457a0`: справа, accent/default, текст text/on-accent). Пузырь hug с радиусом 16, текст переносится на 246 px. Свойства `Text#90:0`, `Time#90:3` (TEXT), `Show time#90:6` (BOOLEAN). Колонка auto-layout с gap space/8, каждый экземпляр FILL по ширине (высота сама растёт).
 
 ### Checkbox (set 69:79, key `c67ff1d9fb2da66c60e993870e5c12676e523f90`)
 Круглый чекбокс 24×24. `State=Off` (69:75, key `21e688ad33ed77ae426a871753e8a04ef555bfa6`: заливка surface/card, рамка border/strong), `State=On` (69:76, key `69882e7561144d24c25008d7f9fa6e4e275f5151`: заливка accent/default, белая галочка). Свойств нет, переключай `inst.setProperties({ State: 'On' })`. Зона касания 44 достигается отступами строки-контейнера.

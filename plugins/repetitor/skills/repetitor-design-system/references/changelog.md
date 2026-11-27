@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0 — 2026-11-27
+- Раунд 12 («Сходка», события и чат, 8/10): новый компонент ChatBubble (Direction=In/Out, Text, Time, Show time), текст переносится на 246 px, высота HUG; проверен в Light и Dark.
+- Новый файл references/prelude.js: готовый пролог (хелперы, mkPanel, mkRow, шрифты) для вставки в каждый вызов; проверен выполнением.
+- Аудит: проверка `budget` (дети не влезают в кадр фиксированной высоты), `wrapped` только для текста внутри экземпляров, пояснение про ложные срабатывания `placeholders`.
+- SKILL.md: строки для чата и события (рецепты на ListRow и ChatBubble), список отсутствующего обновлён. keys.md: ChatBubble, коллекция Theme через getVariableCollectionByIdAsync. snippets.md: пример второго состояния SegmentedControl.
+
 ## 1.11.0 — 2026-11-27
 - Раунд 11 (доставка «Курьер», 7/10): новый компонент StepRow (шаг статуса с линией, Done/Current/Todo, Title/Subtitle/Show line); проверен в Light и Dark.
 - SKILL.md: Select со значением только State=Filled, бюджет высоты учитывает обводку панели (+2 px), ограничение Stepper внутри панели, уточнено правило CTA и Primary для корзины, обновлён список отсутствующего (радио-маркер, TextArea, карта, StoreCard, Banner, позиция корзины).
