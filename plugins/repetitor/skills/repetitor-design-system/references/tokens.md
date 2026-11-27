@@ -1,4 +1,4 @@
-# Токены (v1.0.0)
+# Токены (v1.1.0)
 
 Коллекции: Primitives (`VariableCollectionId:1:2`, скрыта, scopes `[]`) → Theme (`VariableCollectionId:1:39`, режимы Light `1:1`, Dark `1:2`) + Spacing, Radius, Size.
 В экранах и компонентах привязывают только **Theme, Spacing, Radius, Size**. Primitives напрямую не использовать.

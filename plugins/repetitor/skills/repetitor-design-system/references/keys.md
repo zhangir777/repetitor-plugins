@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.0.0)
+# Figma: ключи и ID (v1.1.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -24,7 +24,8 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 | Tag & Avatar | 1:102 |
 | Cards & Navigation | 1:103 |
 | Key screens | 1:105 |
-| Archive / sandbox | 1:106 / 1:107 |
+| Archive | 1:106 |
+| sandbox (пустая, для тестов) | 1:107 |
 
 ## Компоненты
 
@@ -70,13 +71,16 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 
 ### TutorCard (component 4:2, key `2f12061ab532d234b5577a575d81bb380d889310`)
 Ширина 358. Свойства: `Name#4:0`, `Subject#4:1`, `Rating#4:2`, `Price#4:3` (TEXT), `Show tag#4:4` BOOLEAN.
-Внутри вложенные экземпляры `avatar` (Size M) и `tag` (Neutral). Подпись тега меняют так: `inst.findOne(n=>n.name==='tag').findOne(n=>n.name==='label').characters = '...'`. Инициалы: слой `initials`.
+Универсальная карточка «аватар + название + подзаголовок + рейтинг + цена + тег»: подходит для репетитора, ресторана, курса, товара. `Rating` это одна строка целиком (по умолчанию «4.9 · 120 отзывов»), правь её полностью. Внутри вложенные экземпляры `avatar` (Size M) и `tag` (Neutral). Подпись тега меняют так: `inst.findOne(n=>n.name==='tag').findOne(n=>n.name==='label').characters = '...'`. Инициалы: слой `initials`.
 
 ### Header (component 4:17, key `b596c1c238dd3b1a498f477ab2af80b39fc4cefd`)
-390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа по 40 px.
+390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа по 40 px. Слои `icon-back` (Arrow Left) и `icon-action` (по умолчанию Bell). Иконку меняют: `inst.findOne(n=>n.name==='icon-action').swapComponent(iconComponent)`.
+
+### ListRow (component 14:23, key `46373a43e1552f3a093b2e8fd80968d1633d98e0`)
+Новое в 1.1.0. Строка списка 358×56: аватар S, название, описание, значение справа. Свойства: `Title#14:0`, `Subtitle#14:1`, `Value#14:2` (TEXT), `Show avatar#14:3`, `Show subtitle#14:4`, `Show value#14:5` (BOOLEAN). Инициалы: слой `initials` внутри `avatar`. Брать для строк заказа, корзины, итогов («Доставка 500 ₸», `Show avatar=false`), настроек. Растягивать `layoutSizingHorizontal='FILL'`.
 
 ### TabBar (set 4:91, key `78ef66b33fef5233ad2f0b0d353427cd1c3c0214`)
-390×64. Вариант `Active=<X>`:
+390×64. Вариант `Active=<X>`. Всегда 4 вкладки. Подписи и иконки можно переопределить: слои `tab-Home|Search|Messages|Profile` > `label` (TEXT, `.characters`) и `icon` (`swapComponent`).
 
 | Active | ID | key |
 |---|---|---|
