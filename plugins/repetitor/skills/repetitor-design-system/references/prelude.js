@@ -1,5 +1,5 @@
-// Пролог для каждого вызова use_figma (v1.16.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
-// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
+// Пролог для каждого вызова use_figma (v1.17.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, TAG, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
 const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
@@ -14,6 +14,24 @@ await figma.loadFontAsync({family:'Inter', style:'Bold'});
 const mkText = async (name, chars, hash, colorVar) => {   // colorVar: переменная цвета, например await V('1:41') для text/secondary (по умолчанию text/primary)
   const t = figma.createText(); t.name = name; t.characters = chars;
   await style(t, hash); bindFill(t, colorVar || await V('1:40')); return t;
+};
+// TAG: ID вариантов Tag для ListRow (tagV) и swapComponent: TAG.Primary, TAG.Success, TAG.Warning, TAG.Error, TAG.Neutral. Других ID нет, не угадывай по соседним.
+const TAG = { Neutral: '3:138', Primary: '3:140', Success: '3:142', Warning: '3:144', Error: '3:146' };
+// mkIconButton(parent, { icon: ID компонента-иконки, label, tone }): круглая кнопка 56 с иконкой и подписью Caption под ней (звонок, плеер, быстрые действия).
+// tone: 'default' (surface/muted, иконка text/primary) | 'accent' (accent/default, иконка text/on-accent) | 'danger' (status/error-bg, рамка и иконка status/error: завершить, удалить). Касание 56 ≥ 44.
+const mkIconButton = async (parent, { icon, label, tone = 'default', size = 56 } = {}) => {
+  const col = figma.createAutoLayout('VERTICAL'); col.name = 'icon-button'; col.fills = []; col.counterAxisAlignItems = 'CENTER';
+  bindNum(col, 'itemSpacing', await V('1:67')); parent.appendChild(col);
+  const c = figma.createAutoLayout('HORIZONTAL'); c.name = 'circle'; c.resize(size, size);
+  c.primaryAxisSizingMode = 'FIXED'; c.counterAxisSizingMode = 'FIXED'; c.primaryAxisAlignItems = 'CENTER'; c.counterAxisAlignItems = 'CENTER';
+  bindFill(c, await V(tone === 'accent' ? '1:52' : tone === 'danger' ? '1:60' : '1:49'));
+  if (tone === 'danger') bindStroke(c, await V('1:59'));
+  for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(c, f, await V('1:79'));
+  col.appendChild(c);
+  const ic = (await figma.getNodeByIdAsync(icon)).createInstance(); c.appendChild(ic);
+  if (tone !== 'default') { const g = ic.children[0]; g.strokes = [figma.variables.setBoundVariableForPaint(g.strokes[0], 'color', await V(tone === 'accent' ? '1:43' : '1:59'))]; }
+  if (label) col.appendChild(await mkText('label', label, '1084f84be16124808abaf3281bd8102cd8518cd7', await V(tone === 'danger' ? '1:59' : '1:41')));
+  return col;
 };
 // mkTabBar(parent, active 0..3, [{label, iconId} x4]): нижняя навигация с подписями и иконками под продукт
 const mkTabBar = async (parent, active /* 0..3 */, tabs /* [{label, iconId}] x4 */) => {
@@ -50,7 +68,7 @@ const mkPanel = async (parent, { rows = false, gap: gapId } = {}) => {
   bindNum(c, 'itemSpacing', gap);
   parent.appendChild(c); c.layoutSizingHorizontal = 'FILL'; return c;
 };
-// ListRow одной строкой. o: { title, subtitle, value, avatar:'АБ', lead:'50:40', tag:'Закрыт', tagV:'3:140', chevron, sw:true|'on' }
+// ListRow одной строкой. o: { title, subtitle, value, avatar:'АБ', lead:'50:40', tag:'Закрыт', tagV:'Primary' (имя из TAG или ID), chevron, sw:true|'on' }
 const mkRow = async (parent, o = {}) => {
   const r = (await figma.getNodeByIdAsync('14:23')).createInstance(); parent.appendChild(r); r.layoutSizingHorizontal = 'FILL';
   const p = { 'Show avatar#14:3': !!o.avatar, 'Show lead#50:0': !!o.lead, 'Show subtitle#14:4': o.subtitle != null, 'Show value#14:5': o.value != null,
@@ -61,7 +79,7 @@ const mkRow = async (parent, o = {}) => {
   if (o.sw === 'on') p['Switch#18:3'] = '18:35';
   r.setProperties(p);
   if (o.avatar) r.findOne(n => n.name === 'initials').characters = o.avatar;
-  if (o.tag) { const t = r.findOne(n => n.name === 'tag'); t.swapComponent(await figma.getNodeByIdAsync(o.tagV || '3:138')); t.findOne(n => n.name === 'label').characters = o.tag; }
+  if (o.tag) { const t = r.findOne(n => n.name === 'tag'); t.swapComponent(await figma.getNodeByIdAsync(TAG[o.tagV] || o.tagV || '3:138')); t.findOne(n => n.name === 'label').characters = o.tag; }
   return r;
 };
 // mkRows(parent, [o, ...]): панель из ListRow с Divider между строками (o как в mkRow). Высота = 56·N + (N-1) + 2.

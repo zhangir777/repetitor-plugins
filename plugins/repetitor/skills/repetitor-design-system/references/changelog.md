@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.17.0 — 2026-11-28
+- Раунд 17 («Телемедицина», 8,5/10): prelude.js: `mkIconButton` (круг 56 с иконкой и подписью, tone default | accent | danger) и `TAG` (имена вариантов Tag, `tagV: 'Success'` в mkRow). Иконка Phone Off, всего 74.
+- audit.js: «Введите текст» в списке забытых плейсхолдеров. SKILL.md: строка для звонка и видеоконсультации, красная круглая кнопка, пометка про цвет звезды и Header на корневой вкладке. snippets.md: дата и время через Chip. icons.md: подпись у Medical Cross.
+
 ## 1.16.0 — 2026-11-28
 - Раунд 16 («Умный дом», 8/10): Stepper: значение растёт по ширине (hug, минимум 32), «22,5 °C» больше не переносится. +7 иконок (Lightbulb, Thermometer, Power, Bolt, Droplet, Camera, Tv), всего 73; Spinner не для питания и бойлера.
 - prelude.js: mkPanel принимает `gap` (space/4 для плитки статистики). SKILL.md: лимит ListRow с тегом и шевроном (~16 знаков). keys.md: какой вариант SegmentedControl брать для 2 и 3 сегментов.

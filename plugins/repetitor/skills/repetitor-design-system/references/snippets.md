@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.16.0)
+# Сниппеты для use_figma (v1.17.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -180,7 +180,7 @@ PlanCard: вариант Default 50:841; свойства `Title`, `Price`, `Per
 
 ## Красная подпись у Text-кнопки («Выйти», «Удалить»)
 
-Деструктивного варианта кнопки нет. Допустимое исключение: перекрась подпись переменной `text/error` (`VariableID:1:46`).
+Деструктивного варианта кнопки нет. Допустимое исключение: перекрась подпись переменной `text/error` (`VariableID:1:46`). Круглая красная кнопка («Завершить», «Удалить») = `mkIconButton` с `tone: 'danger'`.
 
 ```js
 const lbl = btn.findOne(n => n.name === 'label');
@@ -213,3 +213,7 @@ await mkParagraph(content, 'Текст абзаца…');                      /
 ```
 
 Элементы статьи (отдельных компонентов нет): заголовок Heading/H2 `mkText` + `textAutoResize='HEIGHT'` + FILL; byline: ряд HORIZONTAL gap space/8 (Avatar S, колонка из имени Label/M и даты Caption text/secondary); обложка: заглушка 358×200 surface/muted с иконкой Image; цитата: ряд из полосы шириной 4 accent/default и текста Body/M; подзаголовок внутри текста Heading/H3. Блок «Читайте также»: NewsCard `Layout=Row`. TabBar на экран статьи не ставят (это деталь, а не вкладка).
+
+## Дата и время записи через Chip
+
+Календаря и TimePicker нет. Дату и время собирай из Chip: заголовок SectionHeader «Дата», `mkWrap` и в нём Chip на ближайшие 5-7 дней (подпись «Пн 2», выбранный `State=Selected`, занятые `State=Disabled`); ниже SectionHeader «Время», второй `mkWrap` с Chip слотов («10:00», «10:30»). Chip 44 в высоту, в 358 помещается три-четыре в ряд, ряд сам переносится. Выбранным делай по одному Chip в каждом ряду; оплату и способ выбирай через Option (`State=Selected`), радио-маркера нет.
