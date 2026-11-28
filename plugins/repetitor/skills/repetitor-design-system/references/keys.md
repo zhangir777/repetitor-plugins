@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.23.0)
+# Figma: ключи и ID (v1.24.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -184,7 +184,7 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 |---|---|---|---|
 | RatingStars | 142:9144 | e215ea0f0de630647aa38538bc45d7d1aeccd286 | `Stars=0..5` |
 | Rating | 142:9145 | 3100c454803425a5d972f0c22f636c53297f0b16 | `Value`, `Count` (звезда, оценка, число отзывов в строку) |
-| StatTile | 142:9150 | fe301a96a46b7f1e1c6ef9d787bd493b2151a9e7 | 175 (две в ряд, FILL): `Label`, `Value`, `Trend`, `Show trend` |
+| StatTile | 142:9150 | fe301a96a46b7f1e1c6ef9d787bd493b2151a9e7 | 175 (две в ряд, FILL): `Label`, `Value`, `Trend`, `Show trend`, `Show icon` + `Icon` (иконка справа сверху, подпись не длиннее ~16 знаков) |
 | RadioRow | 142:9167 | 72b1f7b3c86dde83a8711837ed99db8e70ec7dc7 | `State=Off/On` (настоящий радио-кружок), `Label`, `Subtitle`, `Show subtitle` |
 | Tabs | 142:9189 | 36b803ced4d66d037f755dfc396f50c8787f6026 | `Active=1..3`, `Label 1..3`, `Show 3` (вкладки с подчёркиванием, не SegmentedControl) |
 | ReviewCard | 142:9190 | 84759006211925b9d5683ea856aabd7fdb032e25 | `Name`, `Date`, `Text`; звёзды = вложенный RatingStars (меняй `Stars`), инициалы в слое `initials` |
@@ -203,11 +203,12 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | AvatarStack | 145:104 | 28d0ce1cac9ab9a0c6ddb6f2dc1b0295431c3222 | три Avatar S и «+N»: `More` |
 | Tooltip | 145:113 | bacdbfba259af9f1714bc257e156b0e592709caa | `Text` (без стрелки) |
 | SkeletonLine / SkeletonBlock / SkeletonCircle | 145:115 / 145:116 / 145:117 | 730a18de14ee00a5117e983853fe34b96ca639e6 / c8360d576fc9f1058843007d152fa37eaff9e64c / b1ed214b1ae558fae4d78b937653bf19197cc074 | заглушка загрузки |
-| ProgressRing | 145:137 | 14e02cb2e46bda5c97ea29cb470d0b08bb8e15b2 | `Value=0/25/50/75/100` |
-| Slider | 145:158 | 24d554258b09a7b80905f0eb034b512ab2a590a0 | `Value=0/25/50/75/100` |
+| ProgressRing | 145:137 | 14e02cb2e46bda5c97ea29cb470d0b08bb8e15b2 | 64×64, любое значение и размер через `setRing(ring, pct, size)` (prelude.js); подпись обновляется сама |
+| Slider | 145:158 | 24d554258b09a7b80905f0eb034b512ab2a590a0 | любая ширина (FILL в контейнере), значение через `setSlider(sl, ширина, процент)` (prelude.js, работает через layoutGrow слоёв `fill` и `rest`); подписи и значения рядом собирай текстом |
 | DayCell | 146:72 | dad659f77ae9d7c61debdcd0fe537c2a659defa6 | `State=Default/Today/Selected/Disabled` |
-| CalendarMonth | 146:73 | bea7b6ddc1bfd68e681f9e10d69e8402b21c3db4 | 358, 42 ячейки DayCell `day-1..42` по позиции, `Month`, `Show 6th week`; любой месяц через `setCalendar` (prelude.js) |
+| CalendarMonth | 146:73 | bea7b6ddc1bfd68e681f9e10d69e8402b21c3db4 | 358, 42 ячейки DayCell `day-1..42` по позиции, `Month`, `Show 6th week`; любой месяц через `setCalendar` (prelude.js); DayCell State: `Default/Today/Selected/Disabled/RangeStart/RangeMid/RangeEnd` |
 | WeekStrip | 156:15249 | 03b9fe25744d70ba29682eeda821c87ecc44490f | 358×64, 7 колонок `col-N` (подпись `wd` + DayCell `day-N`), для записи «на неделю» |
+| CourseCard | 158:15505 | 0fcc57347bcf298845b2333aaef484058a6addc8 | 358×266, обложка-заглушка 120, `Title`, `Meta` («12 уроков · 3 ч»), `Progress label`, `Show progress` (ProgressBar `bar` внутри); для курса, программы, урока |
 | LogoBlock | 156:15244 | 6b6c08d14639121e44b4e11205644dd44fe9c3f9 | 358×220, `Mark` (буква в круге accent), `Name`, `Tagline`; для входа и онбординга |
 | Key | 146:171 | 9176919ca91097227f2c8981142c6f4eb520755d | `Type=Digit/Back/Empty` |
 | Keypad | 146:172 | 630eb0bbd5ecfa0d73a49b6fcd8a2686ea49edaf | 358, 3×4 из Key (PIN, код, сумма) |
@@ -265,10 +266,21 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 - TabBar: булевы `Badge Home/Search/Messages/Profile` (по умолчанию выключены). Число: `tab.findOne(n => n.name === 'badge')` внутри `tab-Messages`, свойство `Count`.
 - ProfileHeader теперь с AvatarXL (инициалы 36 px). Инициалы меняй `texts: { initials: 'ГБ' }` в `mkExt`; то же для SpecialistCard и AvatarStack (`initials` по порядку массивом).
 - Dialog: подписи двух кнопок `texts: { label: ['Удалить', 'Отмена'] }` (первая подпись у Primary, вторая у Secondary).
-- ProgressRing: значение дискретное (0/25/50/75/100); произвольную подпись ставь `texts: { label: '62%' }`. Slider: подпись значения собирай отдельным текстом рядом.
 - BarChart: высота столбца `bar.resize(bar.width, h)` у слоя `bar` в `col-N` (максимум 120, минимума нет; без resize остаётся дефолт).
 - ProductCard: бейдж скидки теперь `status/error-bg` с текстом `status/error` (читается в Light и Dark).
 - MessageInput: текст в `input`, меняй `msg.findOne(n => n.name === 'value').characters`.
+
+Заметки v1.24.0 (раунд 25):
+- Высоты (px): TutorCard 146, ProfileHeader 236, AchievementTile 142, ProgressRing 64 (масштабируется), TimerText 223×20, ActionRow 326×20 (было 100: исправлено), CourseCard 266, Banner 88 по умолчанию, PriceBlock 186×36.
+- Диапазон дат: `setCalendar(cal, { year, month, range: [20, 22] })` ставит RangeStart, RangeMid, RangeEnd (середина серой полосой). Заезд и выезд подписывай над календарём отдельно.
+- ProgressRing: `setRing(ring, 62, 120)`: процент, размер (при размере от 96 подпись Heading/H2). Для результата теста или цели дня бери размер 96–140.
+- Slider: растягивается; в панель с padding ставь `slider.layoutSizingHorizontal = 'FILL'` и вызывай `setSlider(sl, sl.width, процент)`. Размер вложенных кадров в экземпляре менять нельзя (resize не сработает): так же не пытайся ресайзить `fill` в ProgressBar, у него только готовые варианты.
+- ListRow: `mkRow(parent, { title, subtitle, time: '12:40', badge: 3 })` включает правую колонку (время и счётчик). Цвет круга иконки по смыслу (ошибка, успех, предупреждение): `setLeadTone(row, 'error' | 'success' | 'warning')`.
+- Пружина (`mkSpring`) тоже считается в бюджет высоты: +itemSpacing контейнера (16). Если аудит `budget` ругается на 16 px, убери пружину или сократи контент.
+- Экран без главной кнопки допустим (дашборд, лента, профиль): `primaryCount` 0 нормально; больше одной Primary нельзя.
+- PriceBlock: `Show old price` по умолчанию включён, выключай, если скидки нет.
+- Header: одно действие справа. Закладка и «поделиться» вместе: оставь в Header закладку (swap на Bookmark Filled), а «поделиться» ставь рядом с заголовком статьи IconButton.
+- Нет в системе (используй ближайшее и скажи об этом): галерея-карусель фото, поле карты (номер, срок, CVC), Apple/Google Pay, Range-слайдер цены, тайл устройства умного дома, циферблат термостата, Option с иконкой или второй строкой, Chip с иконкой, ввод звёзд рейтинга, компонент цитаты и byline статьи, мини-плеер, scrubber с временем.
 
 ## Экраны-образцы (страница Key screens, 390×844)
 

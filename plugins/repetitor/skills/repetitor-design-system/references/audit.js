@@ -1,4 +1,4 @@
-// Аудит экрана (v1.23.0). Вставь файл в вызов use_figma ОТДЕЛЬНЫМ вызовом после сборки или клонирования (вложенные экземпляры должны успеть загрузиться),
+// Аудит экрана (v1.24.0). Вставь файл в вызов use_figma ОТДЕЛЬНЫМ вызовом после сборки или клонирования (вложенные экземпляры должны успеть загрузиться),
 // замени ID и верни результат. Ожидай все массивы пустыми, см. пояснения в snippets.md (раздел «Аудит после сборки»).
 const audit = async rootId => {
   const root = await figma.getNodeByIdAsync(rootId);
@@ -18,7 +18,7 @@ const audit = async rootId => {
     if (n.type === 'TEXT') {
       if (!n.textStyleId) textNoStyle.push(n.id);
       if (n.textAutoResize === 'NONE') fixedText.push(n.id);
-      if (vis(n) && inInst(n) && n.fontSize <= 20 && n.parent.name !== 'bubble' && !/^(body|text|desc)/i.test(n.name) && n.height > (n.lineHeight && n.lineHeight.unit === 'PIXELS' ? n.lineHeight.value : n.fontSize * 1.3) * 1.5) wrapped.push(n.id);   // текст в 2+ строки: проверь, нужен ли перенос (в Stepper, ListRow, Tag фиксированной высоты это дефект)
+      if (vis(n) && inInst(n) && n.fontSize <= 20 && n.parent.name !== 'bubble' && !/^(body|text|desc|title)/i.test(n.name) && n.height > (n.lineHeight && n.lineHeight.unit === 'PIXELS' ? n.lineHeight.value : n.fontSize * 1.3) * 1.5) wrapped.push(n.id);   // текст в 2+ строки: проверь, нужен ли перенос (в Stepper, ListRow, Tag фиксированной высоты это дефект)
       if (DEFAULTS.includes(n.characters) && vis(n)) placeholders.push(n.id);
       if (DOMAIN.includes(n.characters) && vis(n)) placeholdersDomain.push(n.id);   // скрытые слои (Show … = false) не считаем
     }

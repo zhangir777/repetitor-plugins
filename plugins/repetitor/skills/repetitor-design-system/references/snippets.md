@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.23.0)
+# Сниппеты для use_figma (v1.24.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -251,4 +251,22 @@ const tb = tabBar.findOne(n => n.name === 'tab-Messages').findOne(n => n.name ==
 
 // Логотип на экране входа
 await mkExt(content, 'LogoBlock', { props: { Name: 'Здоровье+', Tagline: 'Аптека и запись к врачу', Mark: 'З' } });
+```
+
+## Диапазон дат, кольцо, слайдер (v1.24.0)
+
+```js
+const cal = await mkExt(content, 'CalendarMonth');
+setCalendar(cal, { year: 2026, month: 12, range: [10, 14], today: 3, disabledBefore: 3 });
+
+const ring = await mkExt(content, 'ProgressRing', { v: 'Value=0' });   // подойдёт любой вариант
+await setRing(ring, 62, 120);
+
+const sl = await mkExt(content, 'Slider', { fill: true });
+setSlider(sl, sl.width, 70);                                          // ширина после FILL, процент 0..100
+
+const row = await mkRow(panel, { title: 'Неверно: вопрос 4', subtitle: 'Ваш ответ: 12', lead: 'Close Circle', time: '1/2' });
+await setLeadTone(row, 'error');
+
+await mkExt(content, 'CourseCard', { props: { Title: 'Алгебра 8 класс', Meta: '24 урока · 12 ч', 'Progress label': 'Пройдено 40%' } });
 ```

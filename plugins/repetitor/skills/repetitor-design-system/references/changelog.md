@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.24.0 — 2026-11-28
+- Раунд 25 (отели, образование, умный дом, новости; оценки 8/8/8/8): CourseCard (новый), иконки Sun, Moon, Snowflake, Shield, Unlock, Sort, List, Gauge, Rotate CW/CCW, Bookmark Plus, Eye Off (всего 91).
+- Исправления: ActionRow высотой 20 вместо 100; Slider растягивается и принимает значение (`setSlider`); ProgressRing любой процент и размер (`setRing`); DayCell состояния RangeStart, RangeMid, RangeEnd; StatTile `Show icon` + `Icon`.
+- prelude.js: `setRing`, `setSlider`, `setLeadTone`, `mkRow` с `time` и `badge`, `setCalendar({ range })`, EXT с CourseCard, MessageInput, NewsCard. audit.js: заголовки NewsCard не считаются переносом.
+- Документация: высоты компонентов, пружина в бюджете высоты, экран без Primary допустим, список того, чего в системе нет (галерея, поле карты, тайл устройства и др.).
+
 ## 1.23.0 — 2026-11-28
 - Раунд 24 (доставка еды, фитнес, мессенджер, аптека; оценки 8/8/8/8): исправлен бейдж скидки ProductCard (нечитаем в Light), ProfileHeader с AvatarXL (инициалы 36 px вместо 14).
 - Новые свойства: ListRow `Show meta`, `Time`, `Show badge` (время и счётчик справа); TabBar `Badge Home/Search/Messages/Profile`; CalendarMonth на любой месяц (42 ячейки, `Show 6th week`).
