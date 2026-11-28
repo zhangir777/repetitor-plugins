@@ -21,7 +21,7 @@
 
 1. `git clone https://github.com/zhangir777/repetitor-plugins` (или открой файлы по ссылке).
 2. Прочитай `plugins/repetitor/skills/repetitor-design-system/SKILL.md`, затем `references/keys.md`, `tokens.md`, `icons.md`, `snippets.md`. Код `references/prelude.js` и `references/audit.js` вставляй целиком в каждый вызов `use_figma`.
-3. Работай в файле Figma `udpcHLKVTTYt66l2tiW2AU` (страница sandbox). ID компонентов и переменных из справочников действуют только в этом файле, библиотека не опубликована. Нужен доступ на редактирование.
+3. Работай в файле Figma `udpcHLKVTTYt66l2tiW2AU` (страница sandbox). ID компонентов и переменных из справочников действуют в этом файле (библиотека опубликована в команду, Primitives скрыт). Нужен доступ на редактирование.
 4. Собирай экраны только из компонентов и переменных системы, в конце запускай аудит.
 
 ## Обновление
@@ -44,7 +44,7 @@ plugins/repetitor/skills/repetitor-design-system/
   SKILL.md
   references/keys.md       ID и ключи компонентов (в том числе расширенные)
   references/tokens.md     переменные и текстовые стили
-  references/icons.md      99 иконок
+  references/icons.md      113 иконок
   references/changelog.md  история версий
 ```
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.26.0 — 2026-11-28
+- Раунд 26 (банк, доставка, билеты, каршеринг; оценки 7–8): 14 иконок (Cart, Route, Bike, Timer, Battery Charging, Key, Fuel, Id Card, Coffee, Utensils, Receipt, Percent, Navigate, Music; всего 113).
+- Новые компоненты: GroupHeader, SliderField, TicketCard (QR-заглушка). Новые свойства: Tag `Show icon` + `Icon`, Stepper `Subtitle` + `Show subtitle`, ListingCard `Meta` + `Show meta`, Countdown `Show days` и разделители «:», SummaryRow `Type=Discount`.
+- Исправления: ProgressBar теперь через слои `fill`/`rest` (`setBar` в prelude.js, padding-приём убран), Header и Option: расстояния привязаны к переменным space.
+- Документация: счётчики иконок, второе действие Header, ChipIcon в таблице выбора, TabBar по номеру вкладки. Библиотека опубликована.
+
 ## 1.25.0 — 2026-11-28
 - Header: второе действие (`Show action 2`). Option: иконка слева и пояснение (`Show icon`, `Icon`, `Show description`, `Description`).
 - 8 иконок: Tag, Gift, Briefcase, Truck, Compass, Ticket, Plug, Fan (всего 99).

@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.25.0)
+# Сниппеты для use_figma (v1.26.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -70,12 +70,7 @@ dark.setExplicitVariableModeForCollection(theme, '1:2');
 
 ## mkSpring, mkRow, setProgress
 
-`mkSpring(parent)` (пружина), `mkRow(parent, { title, subtitle, value, avatar, lead, tag, tagV, chevron, sw })` (ListRow одной строкой) лежат в `prelude.js`. Остался один хелпер, его в прологе нет:
-
-```js
-// ProgressBar: доля 0..1 (после этого слой fill нужно искать заново). Заливка считается от ширины экземпляра: сначала поставь FILL, потом setProgress; после смены ширины пересчитай
-const setProgress = (inst, share) => { inst.paddingRight = inst.width * (1 - share); };
-```
+`mkSpring(parent)` (пружина), `mkRow(parent, { title, subtitle, value, avatar, lead, tag, tagV, chevron, sw })` (ListRow одной строкой) лежат в `prelude.js`. `setBar(bar, pct)` (ProgressBar, 0..100) и `setProgress(bar, share 0..1)` тоже в `prelude.js`: заливка идёт через layoutGrow слоёв `fill` и `rest`, ширина экземпляра не важна.
 
 ## Header одной строкой
 
@@ -265,7 +260,7 @@ await setRing(ring, 62, 120);
 const sl = await mkExt(content, 'Slider', { fill: true });
 setSlider(sl, sl.width, 70);                                          // ширина после FILL, процент 0..100
 
-const row = await mkRow(panel, { title: 'Неверно: вопрос 4', subtitle: 'Ваш ответ: 12', lead: 'Close Circle', time: '1/2' });
+const row = await mkRow(panel, { title: 'Неверно: вопрос 4', subtitle: 'Ваш ответ: 12', lead: '50:80' /* Close Circle: нужен ID иконки */, time: '1/2' });
 await setLeadTone(row, 'error');
 
 await mkExt(content, 'CourseCard', { props: { Title: 'Алгебра 8 класс', Meta: '24 урока · 12 ч', 'Progress label': 'Пройдено 40%' } });

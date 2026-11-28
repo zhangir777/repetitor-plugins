@@ -1,13 +1,13 @@
 ---
 name: repetitor-design-system
-description: "v1.25.0 — Design system «Репетитор рядом» (поиск репетиторов и AI-репетиторов: синий акцент, оранжевая кнопка записи, Inter, Light/Dark). Use when building, editing or reviewing screens, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, tutor list, tutor profile, booking, listings and catalog cards (квартиры, товары, блюда, объявления), empty state, chips, buttons, inputs, tags, cards, header, tab bar. Подходит и для других мобильных продуктов (банк, еда, отели, клиники), если их собирают в этом Figma-файле. Also use when the user says «по дизайн-системе», «собери экран», «проверь макет», «Репетитор рядом»."
+description: "v1.26.0 — Design system «Репетитор рядом» (поиск репетиторов и AI-репетиторов: синий акцент, оранжевая кнопка записи, Inter, Light/Dark). Use when building, editing or reviewing screens, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, tutor list, tutor profile, booking, listings and catalog cards (квартиры, товары, блюда, объявления), empty state, chips, buttons, inputs, tags, cards, header, tab bar. Подходит и для других мобильных продуктов (банк, еда, отели, клиники), если их собирают в этом Figma-файле. Also use when the user says «по дизайн-системе», «собери экран», «проверь макет», «Репетитор рядом»."
 ---
 
-# Репетитор рядом: система дизайна v1.25.0
+# Репетитор рядом: система дизайна v1.26.0
 
 Продукт: мобильное приложение для поиска репетиторов и AI-репетиторов. Характер: спокойный синий, один оранжевый акцент для записи и оплаты, шрифт Inter (кириллица и казахские буквы Ә Ң Ұ Ө І работают).
 
-Файл Figma: `udpcHLKVTTYt66l2tiW2AU` (https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU). Все ID и ключи лежат в `references/`. Версия плагина в `description` выше. В начале ответа можно коротко сказать «Работаю по системе v1.25.0».
+Файл Figma: `udpcHLKVTTYt66l2tiW2AU` (https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU). Все ID и ключи лежат в `references/`. Версия плагина в `description` выше. В начале ответа можно коротко сказать «Работаю по системе v1.26.0».
 
 ## Быстрый старт
 
@@ -22,7 +22,7 @@ description: "v1.25.0 — Design system «Репетитор рядом» (по�
 
 - `references/keys.md`: ID и ключи компонентов, имена свойств, ID экранов-образцов. Читай перед любой сборкой экрана.
 - `references/tokens.md`: переменные (цвет, отступы, радиусы, размеры), текстовые стили, их ID. Читай, когда привязываешь цвет, отступ или стиль.
-- `references/icons.md`: 99 иконок и правила подбора.
+- `references/icons.md`: 113 иконок и правила подбора.
 - `references/snippets.md`: готовый код для use_figma: привязка переменных, экземпляры, переопределение текста, тёмная тема, аудит после сборки.
 - `references/prelude.js`: готовый пролог (V, bindFill, bindStroke, bindNum, style, propKey, setProp, mkText, mkParagraph, mkHeader, mkTabBar, mkSpring, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkExt, EXT, шрифты) для вставки в начало каждого вызова use_figma.
 - `references/audit.js`: аудит экрана одной функцией `audit(rootId)` (отдельный вызов use_figma после сборки и после клонирования в Dark).
@@ -95,7 +95,7 @@ description: "v1.25.0 — Design system «Репетитор рядом» (по�
 | Плеер (пауза, перемотка, скорость) | Ряд по центру на иконках Play / Pause / Skip Back / Skip Forward (круг 56 accent/default с иконкой text/on-accent для главной кнопки, остальные иконки text/primary); время Caption, прогресс ProgressBar |
 | Мини-плеер над TabBar | Панель 358×64 над TabBar (surface/card, рамка border/default, radius/16): обложка 40, название Label/M + Caption, справа Play/Pause. Бюджет высоты content уменьшай на 72 |
 | Задача с отметкой «выполнено» | Checkbox (круг 24, `State=Off/On`) слева в строке-контейнере (auto-layout: Checkbox, текст FILL, справа Tag или время). Не Lead icon ListRow: слот там 32 в синем круге. Состояние переключает экран: `inst.setProperties({ State: 'On' })` |
-| Прогресс (день, курс, шаг формы) | ProgressBar (358×8, FILL); сначала `layoutSizingHorizontal='FILL'` и только потом заполнение (внутри карточки с рамкой и padding 16 ширина станет 324, не 358): заполнение через `inst.paddingRight = inst.width * (1 - доля)` (см. `setProgress` в `snippets.md`) |
+| Прогресс (день, курс, шаг формы) | ProgressBar (358×8, FILL); сначала `layoutSizingHorizontal='FILL'` и только потом заполнение (внутри карточки с рамкой и padding 16 ширина станет 324, не 358): долю ставь `setBar(bar, процент)` из `prelude.js` (слои `fill`/`rest`, layoutGrow); padding не используй |
 | Вариант ответа квиза, выбор одного из списка | Option (`State=Default/Selected/Correct/Wrong`, свойство `Label`, FILL), колонка с gap space/8 |
 | Тариф, план подписки | PlanCard (`State=Default/Selected`, `Title`, `Price`, `Period`, `Show badge`; текст бейджа через `badge`.`setProperties`) |
 | Серия дней, статистика («7 дней», «80%») | крупная цифра Heading/H1 (цвет `text/link` допустим для акцента) + Caption `text/secondary`; иконка Flame или Trophy рядом |
@@ -146,7 +146,12 @@ description: "v1.25.0 — Design system «Репетитор рядом» (по�
 | Видео | `VideoPlayer` (заглушка) |
 | Цена со старой ценой | `PriceBlock` |
 | Крупный заголовок вкладки | `HeaderLarge` (вместо Header без «назад») |
-| Поиск с фильтрами, чип с иконкой | `SearchFilters`, `ChipIcon` |
+| Поиск с фильтрами | `SearchFilters` |
+| Чип с иконкой (фильтр с иконкой, категория) | `ChipIcon` (`State=Default/Selected`, иконка в слое `icon`) |
+| Билет, пропуск с QR | `TicketCard` (QR-заглушка, скажи, что код не настоящий) |
+| Заголовок группы в списке (день и сумма) | `GroupHeader` |
+| Ползунок с подписью и значением | `SliderField` |
+| Тег с иконкой | Tag, свойства `Show icon` + `Icon` |
 | Корзина, итог заказа, таймер | `CartRow` (количество `QtyControl`), `SummaryRow` (`Normal/Total`), `Countdown` |
 | Крупная сумма, PIN, повтор кода | `AmountDisplay`, `KeypadDecimal` (с запятой), `PinField` (точки), `TimerText` (мм:сс) |
 | Цветной тост | `ToastSuccess`, `ToastError` |
@@ -187,7 +192,7 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 
 Варианты TabBar называются `Active=Home|Search|Messages|Profile`: это просто вкладки 1, 2, 3, 4. Названия служебные. Подпись и иконку на вкладке ставь по своему продукту (например, вкладка 2 «Платежи»), слой `tab-Search` не переименовывай.
 
-Число вкладок всегда 4. Подписи и иконки меняй хелпером `mkTabBar` из `snippets.md`.
+Вкладка определяется номером, а не словом: `Active=Messages` значит третья вкладка (подпись ставь свою). Число вкладок всегда 4. Подписи и иконки меняй хелпером `mkTabBar` из `snippets.md`.
 
 Кнопки действий лежат внизу блока content: между текстом и кнопками вставь «пружину» (хелпер `mkSpring` в `snippets.md`: пустой кадр без заливки). В горизонтальной строке вместо пружины лучше `primaryAxisAlignItems='SPACE_BETWEEN'`.
 
@@ -236,7 +241,8 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 | Результаты | назад | есть | нет (только карточки/чипы) |
 | Детали и выбор тарифа | назад | нет | Primary «Продолжить» |
 | Данные и оплата | назад | нет | CTA «Оплатить» |
-| Статус, «Мои …» | нет | есть | нет или Primary |
+| «Мои …», вкладка-список заказов/записей | нет | есть | нет или Primary |
+| Статус одного заказа (отслеживание, оплата прошла) | назад | нет | Primary или Secondary |
 
 Два равных поля в ряд (дата + пассажиры): обычный `createAutoLayout('HORIZONTAL')` с gap space/8, обе FILL.
 
@@ -250,7 +256,7 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 
 Настройки не вкладка TabBar. Открывай их из корневого экрана «Профиль» строкой ListRow с шевроном или иконкой Settings в Header (`swapComponent` на Settings). Сам экран настроек: Header «назад», без TabBar.
 
-## Чего в системе нет (v1.25.0)
+## Чего в системе нет (v1.26.0)
 
 Не рисуй такое самодельно. Порядок действий, когда нужного компонента нет:
 1. Подбери ближайший из системы.
@@ -261,9 +267,9 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 
 - Десктопной раскладки и режима Platform: система только мобильная (390 px). Макеты шириной 1440 не собирай. Ответь пользователю: «Десктопа в системе нет, нужна новая версия с режимом Platform и десктоп-компонентами». Size=M у кнопки есть только для демо.
 - Настоящей карты, реального видео и графиков с данными (есть заглушки `MapPlaceholder`, `VideoPlayer`, `BarChart`), аудио-визуализации, вложений и реакций в чате, статус-бара и home indicator.
-- Фото-аватара (круг с инициалами, фото кладут заливкой), горизонтальной прокрутки (ряд чипов шире 358 обрезай `clipsContent`, показывай 3,5 чипа), иконок внутри Input (кроме глаза, лупы и шеврона у Select; для поиска с иконкой бери `SearchFilters`), второго действия справа в Header (кладут иконкой в строку содержимого), телефонной маски.
-- Иконок вне списка из 91 (`icons.md`), анимаций и прототипа, мини-плеера как компонента (рецепт в таблице выше).
-- Иконка действия справа в Header по умолчанию Bell; меняется через `swapComponent` на любую из 75. Слева вместо стрелки «назад» можно поставить Close (×): `hdr.findOne(n => n.name === 'icon-back').swapComponent(<Close 1:120>)` (имя слоя остаётся `icon-back`).
+- Фото-аватара (круг с инициалами, фото кладут заливкой), горизонтальной прокрутки (ряд чипов шире 358 обрезай `clipsContent`, показывай 3,5 чипа), иконок внутри Input (кроме глаза, лупы и шеврона у Select; для поиска с иконкой бери `SearchFilters`), телефонной маски.
+- Иконок вне списка из 113 (`icons.md`), анимаций и прототипа, мини-плеера как компонента (рецепт в таблице выше).
+- Иконка действия справа в Header по умолчанию Bell; меняется через `swapComponent` на любую из 113. Слева вместо стрелки «назад» можно поставить Close (×): `hdr.findOne(n => n.name === 'icon-back').swapComponent(<Close 1:120>)` (имя слоя остаётся `icon-back`).
 - Отдельного стиля для сверхкрупных цифр: бери Heading/H1.
 - Расширенные компоненты (`mkExt`) стоят на странице Extended (140:2) этого же файла: в другой файл они не переносятся, ID работают только здесь.
 

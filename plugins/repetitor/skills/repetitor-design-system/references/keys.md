@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.25.0)
+# Figma: ключи и ID (v1.26.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -136,7 +136,7 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 Круглый чекбокс 24×24. `State=Off` (69:75, key `21e688ad33ed77ae426a871753e8a04ef555bfa6`: заливка surface/card, рамка border/strong), `State=On` (69:76, key `69882e7561144d24c25008d7f9fa6e4e275f5151`: заливка accent/default, белая галочка). Свойств нет, переключай `inst.setProperties({ State: 'On' })`. Зона касания 44 достигается отступами строки-контейнера.
 
 ### ProgressBar (component 50:809, key `5140c9be5a84b5d1b299ba931456bcaec9c824ac`)
-Линейный индикатор 358×8: трек surface/muted, заливка accent/default, radius/full. Auto-layout, заливка = слой `fill` (FILL), по умолчанию 50%. Долю задают правым отступом самого экземпляра: `inst.paddingRight = inst.width * (1 - доля)` (размер слоя `fill` в экземпляре не меняется, это ограничение API). После смены отступа заново найди `fill`, старая ссылка может устареть. 0% даёт 1 px заливки.
+Линейный индикатор 358×8: трек surface/muted, заливка accent/default, radius/full. Auto-layout, заливка = слой `fill` (FILL), по умолчанию 50%. Доля: `setBar(bar, pct)` из prelude.js (слои `fill` и `rest`, layoutGrow = pct и 100−pct; старый padding-приём не используется). Размер слоёв в экземпляре не меняется (ограничение API), layoutGrow меняется.
 
 ### Option (set 50:823, key `75ab09798247d251c9331a556eb6751c4037589e`)
 Вариант ответа квиза или выбор одного из списка. 358×56, radius/12, подпись Body/M. Свойства: `Label#50:2` TEXT, `Show icon#161:1` BOOLEAN + `Icon#161:6` INSTANCE_SWAP (иконка слева), `Show description#161:11` BOOLEAN + `Description#161:16` TEXT (вторая строка Caption); при пояснении высота растёт до ~64. Для плана, способа оплаты, периодичности. Варианты `State=<S>`:
@@ -226,8 +226,8 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | HeaderLarge | 148:192 | c80893d5713dbe8135790132c408ce87465f7c03 | H1 + подпись + действие: `Title`, `Subtitle`, `Show subtitle`, `Show action` |
 | SearchFilters | 148:198 | 47c77b44484e5017c3d4924b5c15da5375d06e00 | поле поиска + кнопка фильтров, `Placeholder` |
 | ChipIcon | 148:214 | 46597795d5b5644046527b168de890ecb6eddefb | `State=Default/Selected`, иконка в слое `icon` |
-| SummaryRow | 148:221 | 346f764229442150c95fe43b6507610f9c801519 | `Type=Normal/Total`, `Label`, `Value` (подпись задавай явно) |
-| Countdown | 148:222 | 3699c0e08e72fff31c10f9cb4c651f0cdad1d698 | три ячейки чч:мин:сек, числа в слоях `value` |
+| SummaryRow | 148:221 | 346f764229442150c95fe43b6507610f9c801519 | `Type=Normal/Total/Discount` (Discount: значение text/success, для скидки и промокода), `Label`, `Value` (подпись задавай явно) |
+| Countdown | 148:222 | 3699c0e08e72fff31c10f9cb4c651f0cdad1d698 | ячейки чч:мин:сек с разделителями «:», числа в слоях `value`; `Show days` (BOOLEAN, ключ `Show days#164:0`) добавляет ячейку «дн» слева, тогда в `texts.value` четыре значения |
 | CartRow | 148:234 | c0c2ce0efd0530afa315bd4c9a4904aa03224600 | фото 64, `Title`, `Price`, слой `qty` = QtyControl |
 | QtyControl | 148:397 | 6dc1ce6c2ba12bfbeef1395280bc2c5c8b35673f | компактный − 1 +, `Value` |
 | AmountDisplay | 151:2450 | 7e2e4e491247b98643417d7248af303160936978 | крупная сумма (Display) по центру: `Label`, `Amount`, `Hint`, `Show hint` (перевод, пополнение, оплата) |
@@ -248,6 +248,9 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | PhotoPlaceholder | 153:187 | 3acbf63918a50d9664a5e33197a4002a9793a16b | заглушка фото 175×175 с иконкой Image (resize свободно) |
 | ProductCard | 153:220 | 318c63b98c86dd502a1673fa03fe5e6d9bb64559 | `Layout=Grid` (175, две в ряд) / `Row` (358, фото 96): `Title`, `Subtitle`, `Price`, `Old price`, `Discount`, `Show old price`, `Show discount`, `Show favorite`; избранное: swap `icon-favorite` на 44:59 |
 | PromoRow | 153:223 | b765a7d9c74fa23f7597421c250a173faec60bc6 | поле «Промокод» + кнопка «Применить» (`Placeholder`) |
+| GroupHeader | 164:18629 | 46e0c07de8c0f6edc614a5bcbc571b7d36628d16 | заголовок группы списка 358×36: `Title` («Сегодня»), `Sum` («−1 240 ₸»), `Show sum` |
+| SliderField | 164:18632 | 3019f167dd30b23b477ce81edecbf298b5560bed | подпись + значение + Slider (слой `slider`, значение `setSlider(sl, sl.width, pct)`): `Label`, `Value` |
+| TicketCard | 164:18641 | 13d6ff2f78a7778502130f7375789076ea17c0e6 | билет/пропуск 358×326 с QR-заглушкой 160 (слой `qr`, это не настоящий код, скажи об этом): `Title`, `Subtitle`, `Date`, `Code` |
 
 Заметки: цвет иконки внутри компонента (звезда, сердце) меняй как обычно (перекрась и обводку, и заливку; у Star Filled есть и то и другое). Свойство текста у набора перекрывает тексты вариантов: для SummaryRow `Total` подпись и сумму ставь явно после создания. Stepper (60:78) 358 шириной в строку корзины не годится: для неё QtyControl.
 
@@ -270,6 +273,11 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 - ProductCard: бейдж скидки теперь `status/error-bg` с текстом `status/error` (читается в Light и Dark).
 - MessageInput: текст в `input`, меняй `msg.findOne(n => n.name === 'value').characters`.
 
+Заметки v1.26.0 (раунд 26):
+- Новые свойства: Tag `Show icon` + `Icon` (иконка слева, цвет по варианту); Stepper `Subtitle` + `Show subtitle`; ListingCard `Meta` + `Show meta` (рейтинг, время доставки; слой `meta` под `address`); Option: расстояние между подписью и описанием привязано к space/4.
+- ProgressBar: доля через `setBar` (fill/rest), см. описание компонента. Header: gap слотов привязан к переменным space.
+- Новые компоненты: GroupHeader, SliderField, TicketCard (QR-заглушка). 14 иконок (всего 113). SummaryRow `Type=Discount`, Countdown `Show days`.
+
 Заметки v1.25.0: Header со вторым действием (закладка + «поделиться»), Option с иконкой и пояснением, 8 новых иконок, Primitives скрыт от публикации, у всех переменных и компонентов есть описания. Контраст пар текст/фон проверен (все ≥ 4.5:1, кроме status/error на status/error-bg 4.4: для текста бери text/error).
 
 Заметки v1.24.0 (раунд 25):
@@ -281,8 +289,8 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 - Пружина (`mkSpring`) тоже считается в бюджет высоты: +itemSpacing контейнера (16). Если аудит `budget` ругается на 16 px, убери пружину или сократи контент.
 - Экран без главной кнопки допустим (дашборд, лента, профиль): `primaryCount` 0 нормально; больше одной Primary нельзя.
 - PriceBlock: `Show old price` по умолчанию включён, выключай, если скидки нет.
-- Header: одно действие справа. Закладка и «поделиться» вместе: оставь в Header закладку (swap на Bookmark Filled), а «поделиться» ставь рядом с заголовком статьи IconButton.
-- Нет в системе (используй ближайшее и скажи об этом): галерея-карусель фото, поле карты (номер, срок, CVC), Apple/Google Pay, Range-слайдер цены, тайл устройства умного дома, циферблат термостата, Chip с иконкой, ввод звёзд рейтинга, компонент цитаты и byline статьи, мини-плеер, scrubber с временем.
+- Header: с v1.25.0 два действия справа (`Show action 2`, `Show action 2#161:0`); закладка и «поделиться» вместе ставятся в Header.
+- Нет в системе (используй ближайшее и скажи об этом): галерея-карусель фото, поле карты (номер, срок, CVC), Apple/Google Pay, Range-слайдер цены, тайл устройства умного дома, циферблат термостата, ввод звёзд рейтинга, компонент цитаты и byline статьи, мини-плеер, scrubber с временем.
 
 ## Экраны-образцы (страница Key screens, 390×844)
 
