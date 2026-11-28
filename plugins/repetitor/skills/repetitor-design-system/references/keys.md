@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.28.0)
+# Figma: ключи и ID (v1.29.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -257,6 +257,12 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | ExerciseRow | 172:270 | 92eb2897e32b8bb6b9153d69bb2e32bda780dc6c | 358×66: номер в круге, `Index`, `Title`, `Detail`, `Value`, `Show value` (тренировка, чек-лист, шаги рецепта) |
 | BigTimer | 172:277 | d72a644a5029e1a26db774eb4b1c46ea6679229d | 358×80: время Display 48 по центру, `Time`, `Label`, `Show label` (таймер отдыха, обратный отсчёт) |
 | BottomBar | 172:280 | 1e178c4f5465c5cf9a60556eedebf01caed4cf8f | 390×81: нижняя панель с кнопкой Primary L (слой `btn-primary`, для записи и оплаты замени на CTA); ставь вместо TabBar на экранах вакансии, события, оформления |
+| TrackRow | 179:212 | c1f1b5474b907dcdb4c6213b904e5456b495e821 | 358×70: обложка 44, `title`, `artist`, `duration`, меню «…»; `Title`, `Artist`, `Duration`, `Show duration`, `Show more` |
+| MiniPlayer | 179:223 | 289fe4f02d11e64f24a28af63d60749598af87d2 | 358×70 над TabBar: обложка, `Title`, `Artist`, Pause и Next (слои `btn-play`, `btn-next`, иконка меняется swapComponent) |
+| PlayerControls | 179:236 | 51c525e5825df81609e80c1ca9a972c344cdd831 | 358×64: лайк, назад, Play 64 (accent), вперёд, очередь; слои `btn-like`, `btn-prev`, `btn-play`, `btn-next`, `btn-queue` |
+| RideCard | 179:252 | 71f82dca2f845dedabbeb8cfdf59e31f3028c988 | 358×70 тариф/вариант: иконка, `Title`, `Detail`, `Price`, `Selected` (accent-рамка) |
+| ReceiptRow | 179:261 | 4edcc25a90e985165934ba74dd055cacec6462f8 | 358×90 история поездок и заказов: `Date`, `Route`, `Status`, `Price` |
+| StoryItem | 179:267 | 5a9c9b4fc9adbfe20fe44f4f8e07832fd17d0490 | 72×92 кольцо accent 64 с инициалами: `Name`, `Initials`, `Seen` (серое кольцо). Ряд из 5 собирай в кадре `scroll stories`
 
 Заметки: цвет иконки внутри компонента (звезда, сердце) меняй как обычно (перекрась и обводку, и заливку; у Star Filled есть и то и другое). Свойство текста у набора перекрывает тексты вариантов: для SummaryRow `Total` подпись и сумму ставь явно после создания. Stepper (60:78) 358 шириной в строку корзины не годится: для неё QtyControl.
 
@@ -336,3 +342,13 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Booking | 5:226 | 6:213 |
 
 Тёмная версия = клон экрана + `frame.setExplicitVariableModeForCollection(themeCollection, '1:2')`.
+
+Заметки v1.29.0 (раунд 29):
+- Новые компоненты: TrackRow, MiniPlayer, PlayerControls, RideCard, ReceiptRow, StoryItem (таблица выше, `mkExt` знает их имена). Иконки Shuffle (`Actions/Shuffle`) и Disc (`Content/Disc`).
+- ListRow имеет свойства `Show meta`, `Show badge`, `Time`; PostCard уже содержит ActionRow, второй не добавляй.
+- Scrim поставлен как ABSOLUTE: кладёшь в экран и растягиваешь; чипы: в 358 влезают 4, пятый переноси или делай ряд `scroll chips`.
+- Подписи вкладок TabBar задавай названиями разделов своего продукта (mkTabBar принимает label).
+- CTA и Primary: CTA только на экране, где спишутся деньги или создастся запись. Header + BottomBar занимают по высоте 707 из 844 (сверяй бюджет высоты перед сборкой).
+- SummaryRow Discount: текст `label` и `value` теперь привязан к свойствам Label и Value, меняй их через setProperties.
+- ProductCard Grid: зазор между двумя карточками 8. `mkHeader` не ставит `Show action 2`, включай свойство вручную.
+- `textClip` в audit.js проверяет подписи в экземплярах; внутри кадров `scroll…` переполнение теперь не считается ошибкой. `titleWrap`: title ListRow/CartRow/CommentRow в две строки.

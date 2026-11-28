@@ -1,13 +1,13 @@
 ---
 name: repetitor-design-system
-description: "v1.28.0 — Design system «Репетитор рядом» (поиск репетиторов и AI-репетиторов: синий акцент, оранжевая кнопка записи, Inter, Light/Dark). Use when building, editing or reviewing screens, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, tutor list, tutor profile, booking, listings and catalog cards (квартиры, товары, блюда, объявления), empty state, chips, buttons, inputs, tags, cards, header, tab bar. Подходит и для других мобильных продуктов (банк, еда, отели, клиники), если их собирают в этом Figma-файле. Also use when the user says «по дизайн-системе», «собери экран», «проверь макет», «Репетитор рядом»."
+description: "v1.29.0 — Design system «Репетитор рядом» (поиск репетиторов и AI-репетиторов: синий акцент, оранжевая кнопка записи, Inter, Light/Dark). Use when building, editing or reviewing screens, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, tutor list, tutor profile, booking, listings and catalog cards (квартиры, товары, блюда, объявления), empty state, chips, buttons, inputs, tags, cards, header, tab bar. Подходит и для других мобильных продуктов (банк, еда, отели, клиники), если их собирают в этом Figma-файле. Also use when the user says «по дизайн-системе», «собери экран», «проверь макет», «Репетитор рядом»."
 ---
 
-# Репетитор рядом: система дизайна v1.28.0
+# Репетитор рядом: система дизайна v1.29.0
 
 Продукт: мобильное приложение для поиска репетиторов и AI-репетиторов. Характер: спокойный синий, один оранжевый акцент для записи и оплаты, шрифт Inter (кириллица и казахские буквы Ә Ң Ұ Ө І работают).
 
-Файл Figma: `udpcHLKVTTYt66l2tiW2AU` (https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU). Все ID и ключи лежат в `references/`. Версия плагина в `description` выше. В начале ответа можно коротко сказать «Работаю по системе v1.28.0».
+Файл Figma: `udpcHLKVTTYt66l2tiW2AU` (https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU). Все ID и ключи лежат в `references/`. Версия плагина в `description` выше. В начале ответа можно коротко сказать «Работаю по системе v1.29.0».
 
 ## Быстрый старт
 
@@ -22,7 +22,7 @@ description: "v1.28.0 — Design system «Репетитор рядом» (по�
 
 - `references/keys.md`: ID и ключи компонентов, имена свойств, ID экранов-образцов. Читай перед любой сборкой экрана.
 - `references/tokens.md`: переменные (цвет, отступы, радиусы, размеры), текстовые стили, их ID. Читай, когда привязываешь цвет, отступ или стиль.
-- `references/icons.md`: 120 иконок и правила подбора.
+- `references/icons.md`: 122 иконки и правила подбора.
 - `references/snippets.md`: готовый код для use_figma: привязка переменных, экземпляры, переопределение текста, тёмная тема, аудит после сборки.
 - `references/prelude.js`: готовый пролог (V, bindFill, bindStroke, bindNum, style, propKey, setProp, mkText, mkParagraph, mkHeader, mkTabBar, mkSpring, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkExt, EXT, шрифты) для вставки в начало каждого вызова use_figma.
 - `references/audit.js`: аудит экрана одной функцией `audit(rootId)` (отдельный вызов use_figma после сборки и после клонирования в Dark).
@@ -95,6 +95,12 @@ description: "v1.28.0 — Design system «Репетитор рядом» (по�
 | Строка упражнения, шаг плана или рецепта | `ExerciseRow` (номер, название, подробности, значение) |
 | Крупный таймер на весь экран | `BigTimer` (Display 48); мелкий отсчёт ячейками чч:мм:сс это `Countdown` |
 | Цитата, выдержка из статьи или отзыва | `Quote` |
+| Трек, эпизод, файл в списке | `TrackRow` (обложка, название, исполнитель, длительность, меню) |
+| Мини-плеер над TabBar | `MiniPlayer` (обложка, название, пауза, следующий) |
+| Управление плеером на весь экран | `PlayerControls` (лайк, назад, Play, вперёд, очередь) |
+| Тариф или вариант с ценой и временем (такси, доставка) | `RideCard` (`Selected` = accent-рамка) |
+| История поездок, заказов, платежей | `ReceiptRow` (дата, маршрут, статус, сумма) |
+| Лента историй | `StoryItem` (кольцо, инициалы, имя), ряд в кадре `scroll stories` |
 | Закреплённая кнопка внизу экрана | `BottomBar` (Primary L; для записи и оплаты замени на CTA) |
 | Выбор даты, календарь | `CalendarMonth` + `setCalendar`; неделя = `WeekStrip`; время = Chip |
 | Сортировка, размер текста A−/A+ | Chip или SegmentedControl |
@@ -264,7 +270,7 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 
 Настройки не вкладка TabBar. Открывай их из корневого экрана «Профиль» строкой ListRow с шевроном или иконкой Settings в Header (`swapComponent` на Settings). Сам экран настроек: Header «назад», без TabBar.
 
-## Чего в системе нет (v1.28.0)
+## Чего в системе нет (v1.29.0)
 
 Не рисуй такое самодельно. Порядок действий, когда нужного компонента нет:
 1. Подбери ближайший из системы.
@@ -276,8 +282,8 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 - Десктопной раскладки и режима Platform: система только мобильная (390 px). Макеты шириной 1440 не собирай. Ответь пользователю: «Десктопа в системе нет, нужна новая версия с режимом Platform и десктоп-компонентами». Size=M у кнопки есть только для демо.
 - Настоящей карты, реального видео и графиков с данными (есть заглушки `MapPlaceholder`, `VideoPlayer`, `BarChart`), аудио-визуализации, вложений и реакций в чате, статус-бара и home indicator.
 - Фото-аватара (круг с инициалами, фото кладут заливкой), горизонтальной прокрутки (ряд чипов шире 358 обрезай `clipsContent`, показывай 3,5 чипа), иконок внутри Input (кроме глаза, лупы и шеврона у Select; для поиска с иконкой бери `SearchFilters`), телефонной маски.
-- Иконок вне списка из 120 (`icons.md`), анимаций и прототипа, мини-плеера как компонента (рецепт в таблице выше).
-- Иконка действия справа в Header по умолчанию Bell; меняется через `swapComponent` на любую из 120. Слева вместо стрелки «назад» можно поставить Close (×): `hdr.findOne(n => n.name === 'icon-back').swapComponent(<Close 1:120>)` (имя слоя остаётся `icon-back`).
+- Иконок вне списка из 122 (`icons.md`), анимаций и прототипа, карты с маршрутом, фото-карусели, выбора цвета (swatch), кнопок Apple Pay / Google Pay, шторки со слотом под любое содержимое, рейтинга внутри ProductCard, счётчика корзины в Header.
+- Иконка действия справа в Header по умолчанию Bell; меняется через `swapComponent` на любую из 122. Слева вместо стрелки «назад» можно поставить Close (×): `hdr.findOne(n => n.name === 'icon-back').swapComponent(<Close 1:120>)` (имя слоя остаётся `icon-back`).
 - Отдельного стиля для сверхкрупных цифр: бери Heading/H1 (крупный таймер = `BigTimer`, Display 48).
 - Настоящего QR-кода и фото (заглушки в TicketCard, EventCard, PhotoPlaceholder), удаляемого чипа навыка, счётчика фильтров, индикатора «сохранено» на NewsCard, компонента серии дней (streak: собери из 7 DayCell).
 - Расширенные компоненты (`mkExt`) стоят на странице Extended (140:2) этого же файла: в другой файл они не переносятся, ID работают только здесь.

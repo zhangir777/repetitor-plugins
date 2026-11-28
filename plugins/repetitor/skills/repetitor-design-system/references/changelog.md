@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.29.0 — 2026-11-28
+- Раунд 29 (музыка, такси, магазин, соцсеть; оценки 7, 7, 7, 7): 6 новых компонентов на странице Extended: TrackRow, MiniPlayer, PlayerControls, RideCard, ReceiptRow, StoryItem. Иконки Shuffle и Disc (122 всего).
+- Исправление: SummaryRow Discount не менял текст через свойства Label и Value, теперь привязан.
+- audit.js: внутри кадров `scroll…` переполнение не считается ошибкой; новый массив `titleWrap` (title строки ListRow/CartRow/CommentRow ушёл на две строки).
+- Документация: заметки раунда 29 в keys.md (свойства ListRow, PostCard с ActionRow, Scrim, правило CTA и Primary, бюджет высоты, ProductCard Grid), список «Чего в системе нет» дополнен.
+
 ## 1.28.0 — 2026-11-28
 - Раунд 28 (вакансии, новости, фитнес, события; оценки 8, 7, 7, 8): 6 новых компонентов на странице Extended (Quote, EventCard, JobCard, ExerciseRow, BigTimer, BottomBar), 2 иконки (Dumbbell, Footsteps; всего 120).
 - Исправление: 8 иконок (Wifi, Area, Heart Filled, Sun, Eye Off, Truck, Cart, Key) выходили за рабочую область 20×20, теперь вписаны.
