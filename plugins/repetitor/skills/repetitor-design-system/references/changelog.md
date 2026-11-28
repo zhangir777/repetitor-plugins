@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.23.0 — 2026-11-28
+- Раунд 24 (доставка еды, фитнес, мессенджер, аптека; оценки 8/8/8/8): исправлен бейдж скидки ProductCard (нечитаем в Light), ProfileHeader с AvatarXL (инициалы 36 px вместо 14).
+- Новые свойства: ListRow `Show meta`, `Time`, `Show badge` (время и счётчик справа); TabBar `Badge Home/Search/Messages/Profile`; CalendarMonth на любой месяц (42 ячейки, `Show 6th week`).
+- Новые компоненты: LogoBlock, WeekStrip. Новые иконки (категория Health): Pill, Syringe, Thermometer, Stethoscope, Pulse (всего 80).
+- prelude.js: `setCalendar`, `setWeek`, EXT с LogoBlock и WeekStrip. audit.js: доменные дефолты вынесены в `placeholdersDomain` (не ложное срабатывание).
+- Документация: высоты Banner и AmountDisplay, подписи Dialog и инициалы через `texts`, BarChart `bar.resize`, правила ListRow и TabBar с бейджем.
+
 ## 1.22.0 — 2026-11-28
 - Раунд 23 (маркетплейс, соцсеть, кошелёк, клиника): 19 новых компонентов на странице Extended: AmountDisplay, PinField, TimerText, KeypadDecimal, IconButton, ToastSuccess/ToastError, AvatarXL, CommentRow, ProfileHeader, Composer, SpecialistCard, CheckboxRow, InputPrefix, BottomSheetActions, ButtonDangerOutline, PhotoPlaceholder, ProductCard (Grid/Row), PromoRow.
 - Исправления: Scrim в Dark больше не белит экран (переменная overlay/scrim), ButtonDanger в Dark красный (button/danger, button/on-danger).

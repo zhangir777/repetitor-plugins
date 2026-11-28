@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.22.0)
+# Figma: ключи и ID (v1.23.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -206,7 +206,9 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | ProgressRing | 145:137 | 14e02cb2e46bda5c97ea29cb470d0b08bb8e15b2 | `Value=0/25/50/75/100` |
 | Slider | 145:158 | 24d554258b09a7b80905f0eb034b512ab2a590a0 | `Value=0/25/50/75/100` |
 | DayCell | 146:72 | dad659f77ae9d7c61debdcd0fe537c2a659defa6 | `State=Default/Today/Selected/Disabled` |
-| CalendarMonth | 146:73 | bea7b6ddc1bfd68e681f9e10d69e8402b21c3db4 | 358, 5 недель из DayCell `day-N` (меняй у них `State`), `Month` |
+| CalendarMonth | 146:73 | bea7b6ddc1bfd68e681f9e10d69e8402b21c3db4 | 358, 42 ячейки DayCell `day-1..42` по позиции, `Month`, `Show 6th week`; любой месяц через `setCalendar` (prelude.js) |
+| WeekStrip | 156:15249 | 03b9fe25744d70ba29682eeda821c87ecc44490f | 358×64, 7 колонок `col-N` (подпись `wd` + DayCell `day-N`), для записи «на неделю» |
+| LogoBlock | 156:15244 | 6b6c08d14639121e44b4e11205644dd44fe9c3f9 | 358×220, `Mark` (буква в круге accent), `Name`, `Tagline`; для входа и онбординга |
 | Key | 146:171 | 9176919ca91097227f2c8981142c6f4eb520755d | `Type=Digit/Back/Empty` |
 | Keypad | 146:172 | 630eb0bbd5ecfa0d73a49b6fcd8a2686ea49edaf | 358, 3×4 из Key (PIN, код, сумма) |
 | OtpCell | 146:207 | cbaa5efe540b821d1820c23f952ff7142c97ce3c | `State=Empty/Active/Filled`, цифра в слое `digit` |
@@ -250,13 +252,23 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 
 Заметки v1.22.0:
 - SummaryRow, Countdown, CartRow, ReviewCard, PostCard, CommentRow, SpecialistCard: подписи ставь через `props` (`{ Label: 'Товары', Value: '12 500 ₸' }`), иначе остаётся текст-заглушка; `mkExt` без props и texts у них выдаёт ошибку. Countdown: `texts: { value: ['00', '15', '42'] }` (массив по порядку слоёв).
-- Высоты (px): StatTile 114, ReviewCard 150 (174 при трёх строках), Accordion Closed 58 / Open 86–106, TextArea 164, Banner 68, RadioRow ~74 с подзаголовком (`Show subtitle=false` короче), Input 76 без подсказки, CalendarMonth 346, QtyControl 32, CartRow 90, BalanceCard 116, BankCard 200, ProductCard Grid 259 / Row 96, CommentRow 84, SpecialistCard 114, AmountDisplay 132, BottomSheetActions 264.
-- CalendarMonth: сетка зашита под апрель 2026 (30 дней, старт со среды). Для другого месяца меняй `characters` у слоёв `day-N` по календарю и скрывай лишние (`visible = false`); `Month` правит только подпись. TimePicker нет: слоты это Chip.
+- Высоты (px): StatTile 114, ReviewCard 150 (174 при трёх строках), Accordion Closed 58 / Open 86–106, TextArea 164, Banner 88 по умолчанию (68 с коротким Text), RadioRow ~74 с подзаголовком (`Show subtitle=false` короче), Input 76 без подсказки, CalendarMonth 346, QtyControl 32, CartRow 90, BalanceCard 116, BankCard 200, ProductCard Grid 259 / Row 96, CommentRow 84, SpecialistCard 114, AmountDisplay 132 (112 при `Show hint=false`), BottomSheetActions 264.
+- CalendarMonth: любой месяц через `setCalendar(cal, { year, month, selected, today, disabledBefore })`, он ставит подписи, State и `Show 6th week`; лишние ячейки невидимы (`opacity 0`). Высота 346 (5 недель) или 398 (6 недель). TimePicker нет: слоты это Chip.
 - CartRow уже с рамкой и отступами: ставь прямо в контент, не в панель. Название обрезается примерно на 18 символах, сокращай.
 - HeaderLarge без боковых полей: клади в контейнер с padding 16 и ставь FILL; слой действия называется `action`.
-- TabBar без счётчика: бейдж ставь поверх Badge-экземпляром `layoutPositioning='ABSOLUTE'` (см. snippets.md).
+- TabBar: бейдж включается свойствами `Badge Home`, `Badge Search`, `Badge Messages`, `Badge Profile`; число правь у слоя `badge` в нужной вкладке (см. «Заметки v1.23.0»).
 - ButtonDanger в Dark теперь красный (`button/danger`, `button/on-danger`), не бледно-розовый; Scrim использует `overlay/scrim` (всегда тёмный).
-- Иконок медицины, кроме Medical Cross, нет; StepIndicator без подписей шагов (подписи Caption рядом).
+- Иконки медицины с v1.23.0 в категории Health (Pill, Syringe, Thermometer, Stethoscope, Pulse) плюс Medical Cross; StepIndicator без подписей шагов (подписи Caption рядом).
+
+Заметки v1.23.0 (раунд 24):
+- ListRow: свойства `Show meta` (правая колонка: время `Time` Caption secondary и Badge), `Show badge`. Число бейджа: `row.findOne(n => n.name === 'badge').setProperties({ [propKey(bd, 'Count')]: '3' })`. Для чата ставь `Show value=false`, `Show meta=true`.
+- TabBar: булевы `Badge Home/Search/Messages/Profile` (по умолчанию выключены). Число: `tab.findOne(n => n.name === 'badge')` внутри `tab-Messages`, свойство `Count`.
+- ProfileHeader теперь с AvatarXL (инициалы 36 px). Инициалы меняй `texts: { initials: 'ГБ' }` в `mkExt`; то же для SpecialistCard и AvatarStack (`initials` по порядку массивом).
+- Dialog: подписи двух кнопок `texts: { label: ['Удалить', 'Отмена'] }` (первая подпись у Primary, вторая у Secondary).
+- ProgressRing: значение дискретное (0/25/50/75/100); произвольную подпись ставь `texts: { label: '62%' }`. Slider: подпись значения собирай отдельным текстом рядом.
+- BarChart: высота столбца `bar.resize(bar.width, h)` у слоя `bar` в `col-N` (максимум 120, минимума нет; без resize остаётся дефолт).
+- ProductCard: бейдж скидки теперь `status/error-bg` с текстом `status/error` (читается в Light и Dark).
+- MessageInput: текст в `input`, меняй `msg.findOne(n => n.name === 'value').characters`.
 
 ## Экраны-образцы (страница Key screens, 390×844)
 

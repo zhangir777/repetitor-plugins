@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.22.0)
+# Сниппеты для use_figma (v1.23.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -228,3 +228,27 @@ await mkParagraph(content, 'Текст абзаца…');                      /
 - В экземпляр нельзя добавлять детей (`appendChild` внутрь instance запрещён). Слот «положи строки в шторку» делай обёрткой-кадром: BottomSheet (ручка и заголовок) и своя панель под ним, или готовый `BottomSheetActions`.
 - Скриншоты качай в свою подпапку (`curl -o scratchpad/<имя-агента>/s1.png`), общие имена перезаписываются параллельными агентами.
 - Dialog над экраном с CTA: Primary в Dialog допустим, audit покажет `primaryCount` 2, это норма.
+
+## Календарь, бейджи, логотип (v1.23.0)
+
+```js
+// Календарь на любой месяц
+const cal = await mkExt(content, 'CalendarMonth');
+setCalendar(cal, { year: 2026, month: 11, selected: [14], today: 9, disabledBefore: 9 });   // ноябрь 2026: 6 недель, высота 398
+
+// Неделя для записи
+const wk = await mkExt(content, 'WeekStrip', { fill: true });
+setWeek(wk, [9, 10, 11, 12, 13, 14, 15], { selectedIdx: 3, todayIdx: 1 });
+
+// Строка чата: время и счётчик справа
+const row = await mkRow(panel, { title: 'Айгуль Н.', subtitle: 'Ты: увидимся завтра' });   // или экземпляр ListRow
+row.setProperties({ [propKey(row, 'Show meta')]: true, [propKey(row, 'Time')]: '12:40', [propKey(row, 'Show value')]: false });
+const bd = row.findOne(n => n.name === 'badge'); bd.setProperties({ [propKey(bd, 'Count')]: '3' });
+
+// Бейдж на вкладке TabBar
+tabBar.setProperties({ [propKey(tabBar, 'Badge Messages')]: true });
+const tb = tabBar.findOne(n => n.name === 'tab-Messages').findOne(n => n.name === 'badge'); tb.setProperties({ [propKey(tb, 'Count')]: '5' });
+
+// Логотип на экране входа
+await mkExt(content, 'LogoBlock', { props: { Name: 'Здоровье+', Tagline: 'Аптека и запись к врачу', Mark: 'З' } });
+```

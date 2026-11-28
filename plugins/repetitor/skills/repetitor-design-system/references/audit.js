@@ -1,9 +1,10 @@
-// Аудит экрана (v1.22.0). Вставь файл в вызов use_figma ОТДЕЛЬНЫМ вызовом после сборки или клонирования (вложенные экземпляры должны успеть загрузиться),
+// Аудит экрана (v1.23.0). Вставь файл в вызов use_figma ОТДЕЛЬНЫМ вызовом после сборки или клонирования (вложенные экземпляры должны успеть загрузиться),
 // замени ID и верни результат. Ожидай все массивы пустыми, см. пояснения в snippets.md (раздел «Аудит после сборки»).
 const audit = async rootId => {
   const root = await figma.getNodeByIdAsync(rootId);
   const unboundFills = [], unboundStrokes = [], textNoStyle = [], small = [], offScale = [], fixedText = [], overflow = [], placeholders = [], wrapped = [], budget = [];
-  const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', '180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час', 'Вариант ответа', 'Вариант 1', 'Вариант 2', 'Вариант 3', 'Выберите', 'Значение', 'Введите текст'];   // забытые дефолтные тексты компонентов системы (реальные defaultValue; список один для любого домена, доменные плейсхолдеры проверяй глазами); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
+  const DEFAULTS = ['Кнопка', 'Заголовок', 'Слот', 'Тег', 'Подпись', 'АБ', 'Пока ничего нет', 'Здесь появится содержимое', 'Вариант ответа', 'Вариант 1', 'Вариант 2', 'Вариант 3', 'Выберите', 'Значение', 'Введите текст'];   // забытые дефолтные тексты компонентов системы (реальные defaultValue; только общие заглушки; доменные дефолты ListingCard и TutorCard лежат в DOMAIN и попадают в placeholdersDomain: если у тебя другой домен и текст случайно совпал, это не ошибка); «Все» не входит: оно бывает осознанным. Плейсхолдеры Input Default проверь глазами
+  const DOMAIN = ['180 000 ₸ / мес', '2-комнатная, 54 м²', 'Алматы, ул. Абая 10', 'Айгерим Сериккызы', 'Математика, ЕНТ', '4.9 · 120 отзывов', 'от 5 000 ₸ / час'], placeholdersDomain = [];
   const unboundNums = [], clipped = [], detached = []; let primaryCount = 0;
   const vis = n => { for (let p = n; p && p !== root.parent; p = p.parent) if (p.visible === false) return false; return true; };   // узел и все его предки видимы
   const inInst = n => { for (let p = n.parent; p && p !== root.parent; p = p.parent) if (p.type === 'INSTANCE') return true; return false; };   // текст внутри экземпляра компонента
@@ -18,7 +19,8 @@ const audit = async rootId => {
       if (!n.textStyleId) textNoStyle.push(n.id);
       if (n.textAutoResize === 'NONE') fixedText.push(n.id);
       if (vis(n) && inInst(n) && n.fontSize <= 20 && n.parent.name !== 'bubble' && !/^(body|text|desc)/i.test(n.name) && n.height > (n.lineHeight && n.lineHeight.unit === 'PIXELS' ? n.lineHeight.value : n.fontSize * 1.3) * 1.5) wrapped.push(n.id);   // текст в 2+ строки: проверь, нужен ли перенос (в Stepper, ListRow, Tag фиксированной высоты это дефект)
-      if (DEFAULTS.includes(n.characters) && vis(n)) placeholders.push(n.id);   // скрытые слои (Show … = false) не считаем
+      if (DEFAULTS.includes(n.characters) && vis(n)) placeholders.push(n.id);
+      if (DOMAIN.includes(n.characters) && vis(n)) placeholdersDomain.push(n.id);   // скрытые слои (Show … = false) не считаем
     }
     if ('fills' in n && Array.isArray(n.fills) && n.type !== 'INSTANCE' && n.fills.some(f => f.type === 'SOLID' && f.visible !== false) && !n.fills.every(bound)) unboundFills.push(n.id);
     if ('strokes' in n && n.type !== 'INSTANCE' && n.strokes.some(s => s.type === 'SOLID') && !n.strokes.every(bound)) unboundStrokes.push(n.id);
@@ -43,6 +45,6 @@ const audit = async rootId => {
       for (const k of ['paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing']) if (n[k] % 4 !== 0) offScale.push(n.id + ':' + k);
     }
   }
-  return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, clipped, unboundNums, placeholders, wrapped, budget, detached, primaryCount, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
+  return { total: all.length, unboundFills, unboundStrokes, textNoStyle, small, offScale, fixedText, overflow, clipped, unboundNums, placeholders, placeholdersDomain, wrapped, budget, detached, primaryCount, modes: root.explicitVariableModes };   // modes у Dark-клона должен содержать режим '1:2' коллекции Theme   // overflow ловит кнопку, не влезшую в 844
 };
 return await audit('ID_ЭКРАНА');
