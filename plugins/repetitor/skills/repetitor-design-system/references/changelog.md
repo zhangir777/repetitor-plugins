@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.31.0 — 2026-11-28
+- Чистка системы по заданию (шаг 2: «15–30 компонентов, каждый стоит на экране»): оставлено 32 компонента (Button, ButtonDanger, Input, TextArea, Checkbox, Switch, SegmentedControl, Chip, Tag, Badge, Avatar, TutorCard, ListingCard, ReviewCard, RatingStars, Header, TabBar, ListRow, SectionHeader, Divider, EmptyState, ProgressBar, Option, StepRow, ChatBubble, MessageInput, BottomSheet, Dialog, Toast, CalendarMonth, DayCell, Scrim). Остальные 85 перенесены на страницу `_Archive: не в системе` с префиксом `_` и не публикуются; записи о них убраны из keys.md, SKILL.md и prelude.js.
+- Каждый оставшийся компонент на своей странице (шаг 3 задания), страницы Tag & Avatar, Cards & Navigation и Extended удалены.
+- Breaking: свойство кнопки `Type` переименовано в `Variant` (`Variant=Primary, State=Default, Size=L`); у Input `Type` остался. audit.js и prelude.js обновлены.
+
 ## 1.30.0 — 2026-11-28
 - Раунд 30 (банк, клиника, отели, онлайн-курсы; оценки 8, 8, 7, 8): 8 новых компонентов на странице Extended: LessonRow (State=Done/Current/Locked), CertificateRow, PayButton, AmenityItem, FilterButton, DateRange, PhotoCarousel, CardForm.
 - Документация: библиотека опубликована (keys.md), правило 11 ссылается на audit.js, ListingCard с рейтингом через Meta, заметки по BottomBar, Banner, SliderField, PromoRow, createInstance на COMPONENT_SET, бюджет высоты, mkTabBar, замер контраста Dark.

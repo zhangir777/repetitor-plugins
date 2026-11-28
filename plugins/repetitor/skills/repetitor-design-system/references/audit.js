@@ -1,4 +1,4 @@
-// Аудит экрана (v1.30.0). Вставь файл в вызов use_figma ОТДЕЛЬНЫМ вызовом после сборки или клонирования (вложенные экземпляры должны успеть загрузиться),
+// Аудит экрана (v1.31.0). Вставь файл в вызов use_figma ОТДЕЛЬНЫМ вызовом после сборки или клонирования (вложенные экземпляры должны успеть загрузиться),
 // замени ID и верни результат. Ожидай все массивы пустыми, см. пояснения в snippets.md (раздел «Аудит после сборки»).
 const audit = async rootId => {
   const root = await figma.getNodeByIdAsync(rootId);
@@ -33,7 +33,7 @@ const audit = async rootId => {
       const need = ch.reduce((a, c) => a + c.height, 0) + n.itemSpacing * Math.max(ch.length - 1, 0) + n.paddingTop + n.paddingBottom;
       if (need > n.height + 0.5) budget.push(n.id + ':' + Math.round(need) + '>' + Math.round(n.height));
     }
-    if (n.type === 'INSTANCE' && n.variantProperties && ['Primary','CTA'].includes(n.variantProperties.Type) && vis(n)) primaryCount++;   // правило 6: одна главная кнопка на экран
+    if (n.type === 'INSTANCE' && n.variantProperties && ['Primary','CTA'].includes(n.variantProperties.Variant) && vis(n)) primaryCount++;   // правило 6: одна главная кнопка на экран
     if (n.type === 'FRAME' && n !== root && COMP.some(c => n.name === c || n.name.startsWith(c + ' '))) detached.push(n.id);   // отсоединённый компонент (рамка с именем компонента)
     if (n.type === 'FRAME' && n !== root && n.layoutMode !== 'NONE' && b && !n.name.startsWith('scroll')) {   // кадр с именем «scroll…» (ряд чипов 3,5 штуки) обрезает намеренно и не проверяется; контент вышел за границы контейнера (clipsContent режет молча)
       for (const ch of n.children) { const cb = ch.absoluteBoundingBox; if (ch.visible !== false && ch.layoutPositioning !== 'ABSOLUTE' && cb && (cb.x < b.x - 0.5 || cb.y < b.y - 0.5 || cb.x + cb.width > b.x + b.width + 0.5 || cb.y + cb.height > b.y + b.height + 0.5)) clipped.push(ch.id); }
