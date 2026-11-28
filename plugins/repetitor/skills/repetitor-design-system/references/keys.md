@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.27.0)
+# Figma: ключи и ID (v1.28.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -251,6 +251,12 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | GroupHeader | 164:18629 | 46e0c07de8c0f6edc614a5bcbc571b7d36628d16 | заголовок группы списка 358×36: `Title` («Сегодня»), `Sum` («−1 240 ₸»), `Show sum` |
 | SliderField | 164:18632 | 3019f167dd30b23b477ce81edecbf298b5560bed | подпись + значение + Slider (слой `slider`, значение `setSlider(sl, sl.width, pct)`): `Label`, `Value` |
 | TicketCard | 164:18641 | 13d6ff2f78a7778502130f7375789076ea17c0e6 | билет/пропуск 358×326 с QR-заглушкой 160 (слой `qr`, это не настоящий код, скажи об этом): `Title`, `Subtitle`, `Date`, `Code` |
+| Quote | 172:243 | 367112633d64eecaa139f9dc67f3db3ffd9b23c1 | 358×44: цитата с акцентной полосой слева. `Text`, `Author`, `Show author` |
+| EventCard | 172:248 | 8defcbdfc51e46d3731a8d10902adeffc6769115 | 358×306: обложка 160 (заглушка с иконкой Ticket), `Title`, `Date`, `Place`, `Price` |
+| JobCard | 172:257 | 9ae1ae0f83e3f27845a1252026d9ff2cff2f8f7c | 358×126: инициалы компании, `Initials`, `Title`, `Company`, `Salary`, `Show tag` (слой `tag` = Tag Neutral, текст: `tag.setProperties({'Label#3:80': '…'})`) |
+| ExerciseRow | 172:270 | 92eb2897e32b8bb6b9153d69bb2e32bda780dc6c | 358×66: номер в круге, `Index`, `Title`, `Detail`, `Value`, `Show value` (тренировка, чек-лист, шаги рецепта) |
+| BigTimer | 172:277 | d72a644a5029e1a26db774eb4b1c46ea6679229d | 358×80: время Display 48 по центру, `Time`, `Label`, `Show label` (таймер отдыха, обратный отсчёт) |
+| BottomBar | 172:280 | 1e178c4f5465c5cf9a60556eedebf01caed4cf8f | 390×81: нижняя панель с кнопкой Primary L (слой `btn-primary`, для записи и оплаты замени на CTA); ставь вместо TabBar на экранах вакансии, события, оформления |
 
 Заметки: цвет иконки внутри компонента (звезда, сердце) меняй как обычно (перекрась и обводку, и заливку; у Star Filled есть и то и другое). Свойство текста у набора перекрывает тексты вариантов: для SummaryRow `Total` подпись и сумму ставь явно после создания. Stepper (60:78) 358 шириной в строку корзины не годится: для неё QtyControl.
 
@@ -272,6 +278,23 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 - BarChart: высота столбца `bar.resize(bar.width, h)` у слоя `bar` в `col-N` (максимум 120, минимума нет; без resize остаётся дефолт).
 - ProductCard: бейдж скидки теперь `status/error-bg` с текстом `status/error` (читается в Light и Dark).
 - MessageInput: текст в `input`, меняй `msg.findOne(n => n.name === 'value').characters`.
+
+Заметки v1.28.0 (раунд 28):
+- Новые компоненты: Quote, EventCard, JobCard, ExerciseRow, BigTimer, BottomBar (таблица выше, `mkExt` знает их имена). Иконки Dumbbell и Footsteps.
+- Календарь и выбор даты уже есть: `CalendarMonth` + `setCalendar`, `WeekStrip` + `setWeek`; ряд времени = Chip. Сборка собственного пикера не нужна. Select только показывает значение.
+- ID переменных и узлов выглядят одинаково (`1:40`). Переменную читай `figma.variables.getVariableByIdAsync('VariableID:1:40')`, а `getNodeByIdAsync` на ней падает с «unsupported type VARIABLE».
+- Упавший вызов `use_figma` откатывает все свои изменения: повтори его целиком после исправления.
+- Новый узел сначала `appendChild`, потом тексты и `layoutSizing*` (иначе «Cannot set … before appendChild»). Перед `await` не забывай `await` у `getNodeByIdAsync`.
+- Имена свойств смотри так: `Object.keys(inst.componentProperties)`; примеры: AchievementTile `Title`/`Caption`, Header `Show action 2`, SectionHeader `Show action` (по умолчанию включено: без действия выключи, иначе торчит «Все»).
+- `mkHeader` ставит одно действие; второе: `hdr` свойство `Show action 2` и `swapComponent` слоя `icon-action-2`.
+- RadioRow уже с рамкой и фоном: в панель со ListRow не клади (двойная рамка), ставь отдельным блоком.
+- ProgressRing в колонке центрируй обёрткой: `const w = frame(HORIZONTAL, fill=[]); w.primaryAxisAlignItems='CENTER'; w.appendChild(ring)`.
+- BarChart это заглушка: высоту столбца задаёт `resize`, но значения округляются; для данных с точностью нужен свой график, скажи об этом пользователю.
+- Статусы отклика, заказа, записи: Tag Neutral = отправлен, Primary = просмотрен или в работе, Warning = интервью или ожидание, Success = принят, Error = отказ.
+- Сортировка = Chip или SegmentedControl; размер текста A−/A+ = SegmentedControl из трёх Aa; сохранённое = иконка Bookmark Filled в Header, поверх NewsCard значок не ставят.
+- Цитата = Quote; ряд чипов шире 358: кадр с именем `scroll…` и `clipsContent` (audit.js такой кадр не ругает).
+- Для «Назад → Закрыть» см. SKILL.md «Чего в системе нет» (слой `icon-back`, `swapComponent` на Close 1:120).
+- audit.js принимает несколько ID: `const IDS = ['id1','id2']`; проверка `textClip` ловит подпись внутри экземпляра, которая вылезла за родителя (раньше такое видели только глазами).
 
 Заметки v1.27.0 (раунд 27: такси, короткое видео, зоо, ресторан; оценки 7–8):
 - VideoPlayer: фон теперь `overlay/scrim` (в Dark чёрный, а не белый), кнопка и время белые в обеих темах.
