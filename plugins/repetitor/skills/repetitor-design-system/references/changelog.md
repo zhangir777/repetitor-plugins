@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.31.1 — 2026-11-28
+- Проверка перед сдачей: audit.js по 8 экранам Key screens без ошибок; страница sandbox очищена, описания страниц компонентов исправлены, Read me перечисляет все 32 компонента.
+- Документация: из keys.md убраны устаревшие заметки про удалённые компоненты; число иконок исправлено на 123.
+
 ## 1.31.0 — 2026-11-28
 - Чистка системы по заданию (шаг 2: «15–30 компонентов, каждый стоит на экране»): оставлено 32 компонента (Button, ButtonDanger, Input, TextArea, Checkbox, Switch, SegmentedControl, Chip, Tag, Badge, Avatar, TutorCard, ListingCard, ReviewCard, RatingStars, Header, TabBar, ListRow, SectionHeader, Divider, EmptyState, ProgressBar, Option, StepRow, ChatBubble, MessageInput, BottomSheet, Dialog, Toast, CalendarMonth, DayCell, Scrim). Остальные 85 перенесены на страницу `_Archive: не в системе` с префиксом `_` и не публикуются; записи о них убраны из keys.md, SKILL.md и prelude.js.
 - Каждый оставшийся компонент на своей странице (шаг 3 задания), страницы Tag & Avatar, Cards & Navigation и Extended удалены.

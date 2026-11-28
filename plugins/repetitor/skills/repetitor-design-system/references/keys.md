@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.31.0)
+# Figma: ключи и ID (v1.31.1)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -196,73 +196,15 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | ButtonDanger | 146:249 | e9c4af1ae30ea49532eb7799ff6006fe2083b6df | `State=Default/Disabled`, `Size=L/M`, `Label` (красная, не главная кнопка экрана) |
 | ToastSuccess / ToastError | 151:2528 / 151:2533 | 0c0485a485b91f894d2234ce323f896a19a0f78c / ab768326c1204ad8dd7020304352e6df08920523 | Toast на фоне success / error (свойства как у Toast) |
 
-Заметки: цвет иконки внутри компонента (звезда, сердце) меняй как обычно (перекрась и обводку, и заливку; у Star Filled есть и то и другое). Свойство текста у набора перекрывает тексты вариантов: для SummaryRow `Total` подпись и сумму ставь явно после создания. Stepper (60:78) 358 шириной в строку корзины не годится: для неё QtyControl.
-
-Заметки v1.22.0:
-- SummaryRow, Countdown, CartRow, ReviewCard, PostCard, CommentRow, SpecialistCard: подписи ставь через `props` (`{ Label: 'Товары', Value: '12 500 ₸' }`), иначе остаётся текст-заглушка; `mkExt` без props и texts у них выдаёт ошибку. Countdown: `texts: { value: ['00', '15', '42'] }` (массив по порядку слоёв).
-- Высоты (px): StatTile 114, ReviewCard 150 (174 при трёх строках), Accordion Closed 58 / Open 86–106, TextArea 164, Banner 88 по умолчанию (68 с коротким Text), RadioRow ~74 с подзаголовком (`Show subtitle=false` короче), Input 76 без подсказки, CalendarMonth 346, QtyControl 32, CartRow 90, BalanceCard 116, BankCard 200, ProductCard Grid 259 / Row 96, CommentRow 84, SpecialistCard 114, AmountDisplay 132 (112 при `Show hint=false`), BottomSheetActions 264.
-- CalendarMonth: любой месяц через `setCalendar(cal, { year, month, selected, today, disabledBefore })`, он ставит подписи, State и `Show 6th week`; лишние ячейки невидимы (`opacity 0`). Высота 346 (5 недель) или 398 (6 недель). TimePicker нет: слоты это Chip.
-- CartRow уже с рамкой и отступами: ставь прямо в контент, не в панель. Название обрезается примерно на 18 символах, сокращай.
-- HeaderLarge без боковых полей: клади в контейнер с padding 16 и ставь FILL; слой действия называется `action`.
-- TabBar: бейдж включается свойствами `Badge Home`, `Badge Search`, `Badge Messages`, `Badge Profile`; число правь у слоя `badge` в нужной вкладке (см. «Заметки v1.23.0»).
-- ButtonDanger в Dark теперь красный (`button/danger`, `button/on-danger`), не бледно-розовый; Scrim использует `overlay/scrim` (всегда тёмный).
-- Иконки медицины с v1.23.0 в категории Health (Pill, Syringe, Thermometer, Stethoscope, Pulse) плюс Medical Cross; StepIndicator без подписей шагов (подписи Caption рядом).
-
-Заметки v1.23.0 (раунд 24):
-- ListRow: свойства `Show meta` (правая колонка: время `Time` Caption secondary и Badge), `Show badge`. Число бейджа: `row.findOne(n => n.name === 'badge').setProperties({ [propKey(bd, 'Count')]: '3' })`. Для чата ставь `Show value=false`, `Show meta=true`.
-- TabBar: булевы `Badge Home/Search/Messages/Profile` (по умолчанию выключены). Число: `tab.findOne(n => n.name === 'badge')` внутри `tab-Messages`, свойство `Count`.
-- ProfileHeader теперь с AvatarXL (инициалы 36 px). Инициалы меняй `texts: { initials: 'ГБ' }` в `mkExt`; то же для SpecialistCard и AvatarStack (`initials` по порядку массивом).
-- Dialog: подписи двух кнопок `texts: { label: ['Удалить', 'Отмена'] }` (первая подпись у Primary, вторая у Secondary).
-- BarChart: высота столбца `bar.resize(bar.width, h)` у слоя `bar` в `col-N` (максимум 120, минимума нет; без resize остаётся дефолт).
-- ProductCard: бейдж скидки теперь `status/error-bg` с текстом `status/error` (читается в Light и Dark).
-- MessageInput: текст в `input`, меняй `msg.findOne(n => n.name === 'value').characters`.
-
-Заметки v1.28.0 (раунд 28):
-- Новые компоненты: Quote, EventCard, JobCard, ExerciseRow, BigTimer, BottomBar (таблица выше, `mkExt` знает их имена). Иконки Dumbbell и Footsteps.
-- Календарь и выбор даты уже есть: `CalendarMonth` + `setCalendar`, `WeekStrip` + `setWeek`; ряд времени = Chip. Сборка собственного пикера не нужна. Select только показывает значение.
-- ID переменных и узлов выглядят одинаково (`1:40`). Переменную читай `figma.variables.getVariableByIdAsync('VariableID:1:40')`, а `getNodeByIdAsync` на ней падает с «unsupported type VARIABLE».
-- Упавший вызов `use_figma` откатывает все свои изменения: повтори его целиком после исправления.
-- Новый узел сначала `appendChild`, потом тексты и `layoutSizing*` (иначе «Cannot set … before appendChild»). Перед `await` не забывай `await` у `getNodeByIdAsync`.
-- Имена свойств смотри так: `Object.keys(inst.componentProperties)`; примеры: AchievementTile `Title`/`Caption`, Header `Show action 2`, SectionHeader `Show action` (по умолчанию включено: без действия выключи, иначе торчит «Все»).
-- `mkHeader` ставит одно действие; второе: `hdr` свойство `Show action 2` и `swapComponent` слоя `icon-action-2`.
-- RadioRow уже с рамкой и фоном: в панель со ListRow не клади (двойная рамка), ставь отдельным блоком.
-- ProgressRing в колонке центрируй обёрткой: `const w = frame(HORIZONTAL, fill=[]); w.primaryAxisAlignItems='CENTER'; w.appendChild(ring)`.
-- BarChart это заглушка: высоту столбца задаёт `resize`, но значения округляются; для данных с точностью нужен свой график, скажи об этом пользователю.
-- Статусы отклика, заказа, записи: Tag Neutral = отправлен, Primary = просмотрен или в работе, Warning = интервью или ожидание, Success = принят, Error = отказ.
-- Сортировка = Chip или SegmentedControl; размер текста A−/A+ = SegmentedControl из трёх Aa; сохранённое = иконка Bookmark Filled в Header, поверх NewsCard значок не ставят.
-- Цитата = Quote; ряд чипов шире 358: кадр с именем `scroll…` и `clipsContent` (audit.js такой кадр не ругает).
-- Для «Назад → Закрыть» см. SKILL.md «Чего в системе нет» (слой `icon-back`, `swapComponent` на Close 1:120).
-- audit.js принимает несколько ID: `const IDS = ['id1','id2']`; проверка `textClip` ловит подпись внутри экземпляра, которая вылезла за родителя (раньше такое видели только глазами).
-
-Заметки v1.27.0 (раунд 27: такси, короткое видео, зоо, ресторан; оценки 7–8):
-- VideoPlayer: фон теперь `overlay/scrim` (в Dark чёрный, а не белый), кнопка и время белые в обеих темах.
-- Имена свойств: ReviewCard `Name`, `Date`, `Text`; SpecialistCard `Name`, `Specialty`, `Rating`, `Price`; CommentRow `Name`, `Time`, `Text`, `Likes`. Инициалы аватара не свойство, а слой `initials` внутри (в `mkExt`: `texts: { initials: 'ДК' }`, иначе во всех строках останется «ИП» или «АБ»).
-- Ряд плиток одной высоты (StatTile и т. п.): ряду `layoutMode='HORIZONTAL'`, каждой плитке `layoutSizingHorizontal='FILL'` и `layoutSizingVertical='FILL'`, иначе высота HUG разная.
-- Значения StatTile держи до 6 символов («128K», «2,4M»): audit.js обрезку текста внутри экземпляров не ловит, смотри скриншот. Ряд чипов: сумма ширин ≤ 358 (4 длинных чипа не влезут: короткие подписи или `mkWrap`).
-- Нет отдельных компонентов, берёшь так: звёзды = RatingStars; вкладки разделов профиля = SegmentedControl; слоты времени = ряд Chip (`Selected`, `Disabled`); таймлайн = StepRow; шторка = панель + Scrim; «Откуда / Куда» = два Input + кнопка IconButton с Swap Vertical.
-- WeekStrip сам не заполнится: после вставки вызови `setWeek(strip, [9..15], { selectedIdx, todayIdx })`.
-- Своя тестовая страница: `const pg = figma.createPage(); pg.name = 'TEST-…'; await figma.setCurrentPageAsync(pg);`. Правило «собирай на sandbox» действует, если пользователь не назвал другую страницу.
-- Бюджет высоты: ProfileHeader 236 и сетка 2×3 по 150 забирают почти всё (788 без TabBar, 724 с ним): плитки видео 110, максимум 2 блюда или 3 тарифа рядом с картой.
-- 5 иконок: Paw, Banknote, Coin, Crown, Steering Wheel (всего 118).
-
-Заметки v1.26.0 (раунд 26):
-- Новые свойства: Tag `Show icon` + `Icon` (иконка слева, цвет по варианту); Stepper `Subtitle` + `Show subtitle`; ListingCard `Meta` + `Show meta` (рейтинг, время доставки; слой `meta` под `address`); Option: расстояние между подписью и описанием привязано к space/4.
-- ProgressBar: доля через `setBar` (fill/rest), см. описание компонента. Header: gap слотов привязан к переменным space.
-- Новые компоненты: GroupHeader, SliderField, TicketCard (QR-заглушка). 14 иконок (всего 113). SummaryRow `Type=Discount`, Countdown `Show days`.
-
-Заметки v1.25.0: Header со вторым действием (закладка + «поделиться»), Option с иконкой и пояснением, 8 новых иконок, Primitives скрыт от публикации, у всех переменных и компонентов есть описания. Контраст пар текст/фон проверен (все ≥ 4.5:1, кроме status/error на status/error-bg 4.4: для текста бери text/error).
-
-Заметки v1.24.0 (раунд 25):
-- Высоты (px): TutorCard 146, ProfileHeader 236, AchievementTile 142, ProgressRing 64 (масштабируется), TimerText 223×20, ActionRow 326×20 (было 100: исправлено), CourseCard 266, Banner 88 по умолчанию, PriceBlock 186×36.
-- Диапазон дат: `setCalendar(cal, { year, month, range: [20, 22] })` ставит RangeStart, RangeMid, RangeEnd (середина серой полосой). Заезд и выезд подписывай над календарём отдельно.
-- ProgressRing: `setRing(ring, 62, 120)`: процент, размер (при размере от 96 подпись Heading/H2). Для результата теста или цели дня бери размер 96–140.
-- Slider: растягивается; в панель с padding ставь `slider.layoutSizingHorizontal = 'FILL'` и вызывай `setSlider(sl, sl.width, процент)`. Размер вложенных кадров в экземпляре менять нельзя (resize не сработает): так же не пытайся ресайзить `fill` в ProgressBar, у него только готовые варианты.
-- ListRow: `mkRow(parent, { title, subtitle, time: '12:40', badge: 3 })` включает правую колонку (время и счётчик). Цвет круга иконки по смыслу (ошибка, успех, предупреждение): `setLeadTone(row, 'error' | 'success' | 'warning')`.
-- Пружина (`mkSpring`) тоже считается в бюджет высоты: +itemSpacing контейнера (16). Если аудит `budget` ругается на 16 px, убери пружину или сократи контент.
-- Экран без главной кнопки допустим (дашборд, лента, профиль): `primaryCount` 0 нормально; больше одной Primary нельзя.
-- PriceBlock: `Show old price` по умолчанию включён, выключай, если скидки нет.
-- Header: с v1.25.0 два действия справа (`Show action 2`, `Show action 2#161:0`); закладка и «поделиться» вместе ставятся в Header.
-- Нет в системе (используй ближайшее и скажи об этом): галерея-карусель фото, поле карты (номер, срок, CVC), Apple/Google Pay, Range-слайдер цены, тайл устройства умного дома, циферблат термостата, ввод звёзд рейтинга, компонент цитаты и byline статьи, мини-плеер, scrubber с временем.
+Заметки (актуальные):
+- Цвет иконки внутри компонента меняй как обычно: перекрась и обводку, и заливку.
+- Экран без главной кнопки допустим (`primaryCount` 0), больше одной Primary/CTA нельзя. CTA только там, где спишутся деньги или создастся запись.
+- Header: два действия справа (`Show action 2`), `mkHeader` второе не включает, включай свойством вручную.
+- `createInstance()` на COMPONENT_SET падает: бери `set.defaultVariant.createInstance()` или вариант из `set.children`.
+- `mkTabBar` всегда принимает ровно 4 вкладки; подписи это названия разделов продукта.
+- Чипы: в 358 влезают 4, пятый переноси или делай ряд в кадре `scroll chips`.
+- Бюджет высоты: Header 56 + Divider 1 + контент + gap, на экране 390×844.
+- Контраст Dark замерен: text/link на accent/subtle 5.53:1 (AA 4.5), токены не менять.
 
 ## Экраны-образцы (страница Key screens, 390×844)
 
@@ -274,27 +216,6 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Booking | 5:226 | 6:213 |
 
 Тёмная версия = клон экрана + `frame.setExplicitVariableModeForCollection(themeCollection, '1:2')`.
-
-Заметки v1.29.0 (раунд 29):
-- Новые компоненты: TrackRow, MiniPlayer, PlayerControls, RideCard, ReceiptRow, StoryItem (таблица выше, `mkExt` знает их имена). Иконки Shuffle (`Actions/Shuffle`) и Disc (`Content/Disc`).
-- ListRow имеет свойства `Show meta`, `Show badge`, `Time`; PostCard уже содержит ActionRow, второй не добавляй.
-- Scrim поставлен как ABSOLUTE: кладёшь в экран и растягиваешь; чипы: в 358 влезают 4, пятый переноси или делай ряд `scroll chips`.
-- Подписи вкладок TabBar задавай названиями разделов своего продукта (mkTabBar принимает label).
-- CTA и Primary: CTA только на экране, где спишутся деньги или создастся запись. Header + BottomBar занимают по высоте 707 из 844 (сверяй бюджет высоты перед сборкой).
-- SummaryRow Discount: текст `label` и `value` теперь привязан к свойствам Label и Value, меняй их через setProperties.
-- ProductCard Grid: зазор между двумя карточками 8. `mkHeader` не ставит `Show action 2`, включай свойство вручную.
-- `textClip` в audit.js проверяет подписи в экземплярах; внутри кадров `scroll…` переполнение теперь не считается ошибкой. `titleWrap`: title ListRow/CartRow/CommentRow в две строки.
-
-Заметки v1.31.0 (раунд 30):
-- Новые компоненты: LessonRow, CertificateRow, PayButton, AmenityItem, FilterButton, DateRange, PhotoCarousel, CardForm (таблица выше, `mkExt` знает их имена; у LessonRow вариант задавай `v: 'Done'`).
-- BottomBar не имеет своих свойств: кнопка это вложенный экземпляр в слое `btn-primary`: найди его `bar.findOne(n => n.name === 'btn-primary')` и меняй `Variant` на нём (`setProp(btn, 'Variant', 'CTA')`, `setProp` из prelude).
-- Banner: `Variant=Info/Success/Warning/Error`. SliderField: без `setSlider(sl, w, pct)` ползунок стоит на 0, всегда вызывай.
-- PromoRow: кнопка «Применить» это Primary; рядом с CTA оплаты это вторая синяя кнопка, audit покажет `primaryCount` 2: допустимо, если CTA главная на экране.
-- `createInstance()` на COMPONENT_SET падает: бери `set.defaultVariant.createInstance()` или вариант из `set.children` (`mkExt` делает это сам).
-- Бюджет высоты считай с gap между блоками и Divider (1 px): Header 56 + Divider + контент + BottomBar 81 + gap.
-- `mkTabBar` всегда принимает ровно 4 вкладки.
-- Контраст Dark замерен: text/link на accent/subtle 5.53:1 (норма AA 4.5): инициалы Avatar читаются, токены не менять.
-- Нет в системе после v1.31.0: настоящих фото и аватаров-фото (картинку клади заливкой), карты с маршрутом, выбора цвета (swatch), графика трат, пикера гостей с возрастом детей.
 
 Заметки v1.31.0 (чистка системы):
 - В системе оставлено 32 компонента. Остальные 85 (PlanCard, BottomBar, Slider, Keypad, TrackRow, LessonRow и др.) перенесены на страницу `_Archive: не в системе` с префиксом `_` и не опубликованы. Записи о них в таблицах удалены; блоки «Заметки v1.2x–v1.30» выше могут их упоминать: игнорируй такие строки.

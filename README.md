@@ -44,7 +44,7 @@ plugins/repetitor/skills/repetitor-design-system/
   SKILL.md
   references/keys.md       ID и ключи компонентов (в том числе расширенные)
   references/tokens.md     переменные и текстовые стили
-  references/icons.md      122 иконки
+  references/icons.md      123 иконки
   references/changelog.md  история версий
 ```
 
