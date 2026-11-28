@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.29.0)
+# Figma: ключи и ID (v1.30.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -8,7 +8,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 
 Как использовать:
 - В этом же файле: `figma.getNodeByIdAsync('<id>')` и `createInstance()` (id из колонки ID).
-- Библиотека пока не опубликована: работай в этом же файле (страница sandbox). Колонка key нужна для будущей публикации, `importComponentByKeyAsync` не проверялся.
+- Библиотека опубликована (последняя публикация = версия плагина); работай всё равно в этом же файле (страница sandbox), ID берёшь отсюда. Колонка key нужна для будущей публикации, `importComponentByKeyAsync` не проверялся.
 - Свойства задавай через `inst.setProperties({[ключ]: значение})`. Ключи с `#...` ищи так: `Object.keys(inst.componentProperties).find(k => k.startsWith('Label#'))`.
 
 ## Страницы
@@ -263,6 +263,14 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | RideCard | 179:252 | 71f82dca2f845dedabbeb8cfdf59e31f3028c988 | 358×70 тариф/вариант: иконка, `Title`, `Detail`, `Price`, `Selected` (accent-рамка) |
 | ReceiptRow | 179:261 | 4edcc25a90e985165934ba74dd055cacec6462f8 | 358×90 история поездок и заказов: `Date`, `Route`, `Status`, `Price` |
 | StoryItem | 179:267 | 5a9c9b4fc9adbfe20fe44f4f8e07832fd17d0490 | 72×92 кольцо accent 64 с инициалами: `Name`, `Initials`, `Seen` (серое кольцо). Ряд из 5 собирай в кадре `scroll stories`
+| LessonRow | 183:241 | 4ae52b2ffde93feb10230a3b8eab3733a5156dab | set ≈358×64: `State=Done/Current/Locked` (галочка / Play / замок), `Title`, `Meta`, `Duration`, `Show duration` |
+| CertificateRow | 183:242 | 5854be305ec2f4449a4f20f2369655fa1b5475bd | ≈358×70: иконка в подложке, `Title`, `Detail`, скачать справа (`Show download`) |
+| PayButton | 183:252 | 00343bc57b4043558f057c8984fd342879b3465d | 358×52 Apple Pay / Google Pay (чёрная в Light, светлая в Dark): `Label` |
+| AmenityItem | 183:254 | 873cdee74eaaa88f49f9ae02e6b2b60d0f147dca | 80×80 плитка-удобство: иконка 24 + `Label`; иконку меняй swapComponent слоя `icon` |
+| FilterButton | 183:259 | 8f50d1072f79b2b6dbffe60c301acc291444d152 | 48×48 кнопка фильтров со счётчиком: `Count`, `Show count` |
+| DateRange | 183:264 | cf48871961cda35fa9b049c077043c28b982c0d2 | ≈358×64 диапазон дат: `Start label`, `Start`, `End label`, `End` |
+| PhotoCarousel | 183:275 | 9718733e62ccbe360c6bda596d7e44363b822b38 | 358×220 заглушка фото с точками и счётчиком: `Counter`, `Show counter`, `Show dots` |
+| CardForm | 183:286 | ed0ae389617511610c5629511574366b64f72331 | 358×144: номер, срок, CVC: `Number`, `Expiry`, `CVC` |
 
 Заметки: цвет иконки внутри компонента (звезда, сердце) меняй как обычно (перекрась и обводку, и заливку; у Star Filled есть и то и другое). Свойство текста у набора перекрывает тексты вариантов: для SummaryRow `Total` подпись и сумму ставь явно после создания. Stepper (60:78) 358 шириной в строку корзины не годится: для неё QtyControl.
 
@@ -352,3 +360,14 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 - SummaryRow Discount: текст `label` и `value` теперь привязан к свойствам Label и Value, меняй их через setProperties.
 - ProductCard Grid: зазор между двумя карточками 8. `mkHeader` не ставит `Show action 2`, включай свойство вручную.
 - `textClip` в audit.js проверяет подписи в экземплярах; внутри кадров `scroll…` переполнение теперь не считается ошибкой. `titleWrap`: title ListRow/CartRow/CommentRow в две строки.
+
+Заметки v1.30.0 (раунд 30):
+- Новые компоненты: LessonRow, CertificateRow, PayButton, AmenityItem, FilterButton, DateRange, PhotoCarousel, CardForm (таблица выше, `mkExt` знает их имена; у LessonRow вариант задавай `v: 'Done'`).
+- BottomBar не имеет своих свойств: кнопка это вложенный экземпляр в слое `btn-primary`: найди его `bar.findOne(n => n.name === 'btn-primary')` и меняй `Type` на нём (`setProp(btn, 'Type', 'CTA')`, `setProp` из prelude).
+- Banner: `Variant=Info/Success/Warning/Error`. SliderField: без `setSlider(sl, w, pct)` ползунок стоит на 0, всегда вызывай.
+- PromoRow: кнопка «Применить» это Primary; рядом с CTA оплаты это вторая синяя кнопка, audit покажет `primaryCount` 2: допустимо, если CTA главная на экране.
+- `createInstance()` на COMPONENT_SET падает: бери `set.defaultVariant.createInstance()` или вариант из `set.children` (`mkExt` делает это сам).
+- Бюджет высоты считай с gap между блоками и Divider (1 px): Header 56 + Divider + контент + BottomBar 81 + gap.
+- `mkTabBar` всегда принимает ровно 4 вкладки.
+- Контраст Dark замерен: text/link на accent/subtle 5.53:1 (норма AA 4.5): инициалы Avatar читаются, токены не менять.
+- Нет в системе после v1.30.0: настоящих фото и аватаров-фото (картинку клади заливкой), карты с маршрутом, выбора цвета (swatch), графика трат, пикера гостей с возрастом детей.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.30.0 — 2026-11-28
+- Раунд 30 (банк, клиника, отели, онлайн-курсы; оценки 8, 8, 7, 8): 8 новых компонентов на странице Extended: LessonRow (State=Done/Current/Locked), CertificateRow, PayButton, AmenityItem, FilterButton, DateRange, PhotoCarousel, CardForm.
+- Документация: библиотека опубликована (keys.md), правило 11 ссылается на audit.js, ListingCard с рейтингом через Meta, заметки по BottomBar, Banner, SliderField, PromoRow, createInstance на COMPONENT_SET, бюджет высоты, mkTabBar, замер контраста Dark.
+
 ## 1.29.0 — 2026-11-28
 - Раунд 29 (музыка, такси, магазин, соцсеть; оценки 7, 7, 7, 7): 6 новых компонентов на странице Extended: TrackRow, MiniPlayer, PlayerControls, RideCard, ReceiptRow, StoryItem. Иконки Shuffle и Disc (122 всего).
 - Исправление: SummaryRow Discount не менял текст через свойства Label и Value, теперь привязан.
