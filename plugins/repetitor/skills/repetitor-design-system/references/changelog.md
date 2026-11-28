@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.22.0 — 2026-11-28
+- Раунд 23 (маркетплейс, соцсеть, кошелёк, клиника): 19 новых компонентов на странице Extended: AmountDisplay, PinField, TimerText, KeypadDecimal, IconButton, ToastSuccess/ToastError, AvatarXL, CommentRow, ProfileHeader, Composer, SpecialistCard, CheckboxRow, InputPrefix, BottomSheetActions, ButtonDangerOutline, PhotoPlaceholder, ProductCard (Grid/Row), PromoRow.
+- Исправления: Scrim в Dark больше не белит экран (переменная overlay/scrim), ButtonDanger в Dark красный (button/danger, button/on-danger).
+- prelude.js: propKey находит свойства и без `#`, mkExt даёт имя экземпляру, ошибка для компонентов без props/texts, Countdown принимает массив texts, в EXT 20 новых имён плюс SectionHeader.
+- audit.js: «0 ₸» убрано из заглушек, wrapped пропускает body/text/desc, clipped пропускает ABSOLUTE.
+- Документация: высоты расширенных компонентов, правило 6 для «Записаться» и Dialog, ограничения CalendarMonth, оверлеи и слоты, подпапка для скриншотов.
+
 ## 1.21.0 — 2026-11-28
 - Покрытие компонентов: страница Extended (140:2), 47 новых компонентов. Рейтинг и отзывы (RatingStars, Rating, ReviewCard), метрики (StatTile, BarChart, ProgressRing, Slider), формы (RadioRow, TextArea, Accordion, Tabs, SearchFilters, ChipIcon, OtpCell, Keypad, Key), сообщения (Banner, Toast, Tooltip, Dialog, Scrim, BottomSheet, Badge), деньги и заказ (BalanceCard, BankCard, PriceBlock, CartRow, QtyControl, SummaryRow, Countdown), календарь (DayCell, CalendarMonth), навигация (HeaderLarge, FAB, PageDots, StepIndicator, DividerLabel), соцсеть и медиа (PostCard, ActionRow, AvatarStack, VideoPlayer, MapPlaceholder, AchievementTile), загрузка (SkeletonLine, SkeletonBlock, SkeletonCircle), красная кнопка (ButtonDanger).
 - prelude.js: `mkExt` и карта `EXT`. keys.md: таблица «Расширенные компоненты». SKILL.md: быстрый старт, ~30 новых строк в таблице выбора, раздел «Чего в системе нет» сокращён.

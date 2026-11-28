@@ -42,7 +42,7 @@ https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU (Foundations, Components, Ke
 plugins/repetitor/.claude-plugin/plugin.json
 plugins/repetitor/skills/repetitor-design-system/
   SKILL.md
-  references/keys.md       ID и ключи компонентов (в том числе 47 расширенных)
+  references/keys.md       ID и ключи компонентов (в том числе расширенные)
   references/tokens.md     переменные и текстовые стили
   references/icons.md      75 иконок
   references/changelog.md  история версий

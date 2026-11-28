@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.21.0)
+# Figma: ключи и ID (v1.22.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -176,7 +176,7 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Messages | 4:57 | 28c8188a9853d83aa7adc698c497a076e6a3ade5 |
 | Profile | 4:74 | b16d6ecea2fb18ea2b09e29613d0f678f924164b |
 
-## Расширенные компоненты (страница Extended, 140:2, с v1.21.0)
+## Расширенные компоненты (страница Extended, 140:2, с v1.22.0)
 
 Берутся хелпером `mkExt(parent, 'Имя', { v, props, texts, fill })` из `prelude.js` (имена ниже = ключи карты `EXT`). Для набора вариантов `v` это имя варианта (например `'Stars=3'`). Текстовые свойства (`props`) правят подписи, `texts` правит слой по имени, если свойства нет. Все цвета, радиусы и отступы привязаны к переменным, Dark работает. Узлы импортируются только в файле `udpcHLKVTTYt66l2tiW2AU`.
 
@@ -227,8 +227,36 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Countdown | 148:222 | 3699c0e08e72fff31c10f9cb4c651f0cdad1d698 | три ячейки чч:мин:сек, числа в слоях `value` |
 | CartRow | 148:234 | c0c2ce0efd0530afa315bd4c9a4904aa03224600 | фото 64, `Title`, `Price`, слой `qty` = QtyControl |
 | QtyControl | 148:397 | 6dc1ce6c2ba12bfbeef1395280bc2c5c8b35673f | компактный − 1 +, `Value` |
+| AmountDisplay | 151:2450 | 7e2e4e491247b98643417d7248af303160936978 | крупная сумма (Display) по центру: `Label`, `Amount`, `Hint`, `Show hint` (перевод, пополнение, оплата) |
+| PinField | 151:2479 | 5fdb7ee0f537a310e24a8b9c073dbadd574cc134 | PIN точками `Filled=0..4` (цифры не показывает) |
+| TimerText | 151:2480 | 3560d86fdfa483dd948eb4074000c9206387ba6b | текстовый таймер мм:сс: `Label`, `Time` («Отправить повторно через 0:42»); Countdown это чч:мин:сек |
+| KeypadDecimal | 151:2483 | c245d3eedbbbf63b8e81978dfdc6c8de30ae480e | Keypad с запятой слева от нуля (ввод суммы) |
+| IconButton | 151:2527 | 1a90ce05691e7d90056d9f2cf2b10e597ec529d9 | круглая кнопка 56 с подписью: `Tone=Default/Accent/Danger`, `Label`, иконку меняй swapComponent у слоя `icon` |
+| ToastSuccess / ToastError | 151:2528 / 151:2533 | 0c0485a485b91f894d2234ce323f896a19a0f78c / ab768326c1204ad8dd7020304352e6df08920523 | Toast на фоне success / error (свойства как у Toast) |
+| AvatarXL | 152:161 | a5b00126eabd881b7ef19b30657635b58e15f2b6 | аватар 96: `Initials` (Avatar S/M/L: 32/48/64) |
+| CommentRow | 152:163 | f1b71e95f9b4b4ffd19cf3a4b1af282ec5c21f21 | комментарий 358: `Name`, `Time`, `Text`, `Likes`; слой `icon-like` меняй на Heart Filled 44:59 |
+| ProfileHeader | 152:177 | cc2f34c90a6d4afbe2a82e4493c6c46761a187c7 | аватар 96, имя, ник, тег: `Name`, `Handle`; подпись тега `tag > label` |
+| Composer | 152:184 | 543bd4a8e9f290a8ced0586915c0cbb8440f886c | поле «Что нового?» над лентой: `Placeholder` |
+| SpecialistCard | 152:191 | c50da4ee2a3961d9d7edbcaafe4523c1ed24c57b | врач, мастер, тренер: `Name`, `Specialty`, `Rating`, `Price` (TutorCard остаётся для репетитора) |
+| CheckboxRow | 152:213 | 60741f921b31e70d534f6ebf69e634688ad69b48 | чекбокс со строкой: `State=Off/On`, `Label` |
+| InputPrefix | 152:214 | 77f314360aa0620f1372cc4ed0cf443334e433b8 | поле с префиксом (+7, ₸): `Label`, `Prefix`, `Value` |
+| BottomSheetActions | 152:219 | 96007ed1dea8a5fd65d51d4a0714fe332236becb | шторка с тремя действиями: `Title`, `Action 1..3`, иконки в слоях `icon` (swapComponent) |
+| ButtonDangerOutline | 153:178 | a7c22d5f83f265165bcb40c2c0fed4a34fa1fe08 | красный контур `State=Default/Disabled`, `Size=L/M`, `Label` (рядом с CTA вместо ButtonDanger) |
+| PhotoPlaceholder | 153:187 | 3acbf63918a50d9664a5e33197a4002a9793a16b | заглушка фото 175×175 с иконкой Image (resize свободно) |
+| ProductCard | 153:220 | 318c63b98c86dd502a1673fa03fe5e6d9bb64559 | `Layout=Grid` (175, две в ряд) / `Row` (358, фото 96): `Title`, `Subtitle`, `Price`, `Old price`, `Discount`, `Show old price`, `Show discount`, `Show favorite`; избранное: swap `icon-favorite` на 44:59 |
+| PromoRow | 153:223 | b765a7d9c74fa23f7597421c250a173faec60bc6 | поле «Промокод» + кнопка «Применить» (`Placeholder`) |
 
 Заметки: цвет иконки внутри компонента (звезда, сердце) меняй как обычно (перекрась и обводку, и заливку; у Star Filled есть и то и другое). Свойство текста у набора перекрывает тексты вариантов: для SummaryRow `Total` подпись и сумму ставь явно после создания. Stepper (60:78) 358 шириной в строку корзины не годится: для неё QtyControl.
+
+Заметки v1.22.0:
+- SummaryRow, Countdown, CartRow, ReviewCard, PostCard, CommentRow, SpecialistCard: подписи ставь через `props` (`{ Label: 'Товары', Value: '12 500 ₸' }`), иначе остаётся текст-заглушка; `mkExt` без props и texts у них выдаёт ошибку. Countdown: `texts: { value: ['00', '15', '42'] }` (массив по порядку слоёв).
+- Высоты (px): StatTile 114, ReviewCard 150 (174 при трёх строках), Accordion Closed 58 / Open 86–106, TextArea 164, Banner 68, RadioRow ~74 с подзаголовком (`Show subtitle=false` короче), Input 76 без подсказки, CalendarMonth 346, QtyControl 32, CartRow 90, BalanceCard 116, BankCard 200, ProductCard Grid 259 / Row 96, CommentRow 84, SpecialistCard 114, AmountDisplay 132, BottomSheetActions 264.
+- CalendarMonth: сетка зашита под апрель 2026 (30 дней, старт со среды). Для другого месяца меняй `characters` у слоёв `day-N` по календарю и скрывай лишние (`visible = false`); `Month` правит только подпись. TimePicker нет: слоты это Chip.
+- CartRow уже с рамкой и отступами: ставь прямо в контент, не в панель. Название обрезается примерно на 18 символах, сокращай.
+- HeaderLarge без боковых полей: клади в контейнер с padding 16 и ставь FILL; слой действия называется `action`.
+- TabBar без счётчика: бейдж ставь поверх Badge-экземпляром `layoutPositioning='ABSOLUTE'` (см. snippets.md).
+- ButtonDanger в Dark теперь красный (`button/danger`, `button/on-danger`), не бледно-розовый; Scrim использует `overlay/scrim` (всегда тёмный).
+- Иконок медицины, кроме Medical Cross, нет; StepIndicator без подписей шагов (подписи Caption рядом).
 
 ## Экраны-образцы (страница Key screens, 390×844)
 
