@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.24.0)
+# Figma: ключи и ID (v1.25.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -76,7 +76,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 Универсальная карточка «аватар + название + подзаголовок + рейтинг + цена + тег»: подходит для репетитора, ресторана, курса, товара. `Rating` это одна строка целиком (по умолчанию «4.9 · 120 отзывов»), правь её полностью. Внутри вложенные экземпляры `avatar` (Size M) и `tag` (Neutral). Подпись тега меняют так: `inst.findOne(n=>n.name==='tag').findOne(n=>n.name==='label').characters = '...'`. Инициалы: слой `initials`.
 
 ### Header (component 4:17, key `b596c1c238dd3b1a498f477ab2af80b39fc4cefd`)
-390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN. Заголовок по центру, слоты слева и справа шириной 44 px (иконка 24 внутри; касание на всю высоту Header 56, высота самого слота в Figma 24). Слои `icon-back` (Arrow Left) и `icon-action` (по умолчанию Bell). Иконку меняют: `inst.findOne(n=>n.name==='icon-action').swapComponent(iconComponent)`.
+390×56. Свойства: `Title#4:5` TEXT, `Show back#4:6` BOOLEAN, `Show action#4:7` BOOLEAN, `Show action 2#161:0` BOOLEAN (второе действие слева от первого; слои `icon-action` и `icon-action-2`, иконки меняй `swapComponent`; при двух действиях заголовок смещается влево на 6 px). Заголовок по центру, слоты слева и справа шириной 44 px (иконка 24 внутри; касание на всю высоту Header 56, высота самого слота в Figma 24). Слои `icon-back` (Arrow Left) и `icon-action` (по умолчанию Bell). Иконку меняют: `inst.findOne(n=>n.name==='icon-action').swapComponent(iconComponent)`.
 
 ### ListRow (component 14:23, key `46373a43e1552f3a093b2e8fd80968d1633d98e0`)
 Строка списка 358×56 (высота фиксирована, длинный текст не переносится). Собственный padding 16/12 (по бокам 16, сверху и снизу 12), gap 12, без заливки. Слои по порядку: `avatar` (S), `texts` (`title`, `subtitle`), `tag`, `value`, `switch`, `chevron`.
@@ -139,7 +139,7 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 Линейный индикатор 358×8: трек surface/muted, заливка accent/default, radius/full. Auto-layout, заливка = слой `fill` (FILL), по умолчанию 50%. Долю задают правым отступом самого экземпляра: `inst.paddingRight = inst.width * (1 - доля)` (размер слоя `fill` в экземпляре не меняется, это ограничение API). После смены отступа заново найди `fill`, старая ссылка может устареть. 0% даёт 1 px заливки.
 
 ### Option (set 50:823, key `75ab09798247d251c9331a556eb6751c4037589e`)
-Вариант ответа квиза или выбор одного из списка. 358×56, radius/12, подпись Body/M. Свойство `Label#50:2` TEXT. Варианты `State=<S>`:
+Вариант ответа квиза или выбор одного из списка. 358×56, radius/12, подпись Body/M. Свойства: `Label#50:2` TEXT, `Show icon#161:1` BOOLEAN + `Icon#161:6` INSTANCE_SWAP (иконка слева), `Show description#161:11` BOOLEAN + `Description#161:16` TEXT (вторая строка Caption); при пояснении высота растёт до ~64. Для плана, способа оплаты, периодичности. Варианты `State=<S>`:
 
 | State | ID | key | Вид |
 |---|---|---|---|
@@ -270,6 +270,8 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 - ProductCard: бейдж скидки теперь `status/error-bg` с текстом `status/error` (читается в Light и Dark).
 - MessageInput: текст в `input`, меняй `msg.findOne(n => n.name === 'value').characters`.
 
+Заметки v1.25.0: Header со вторым действием (закладка + «поделиться»), Option с иконкой и пояснением, 8 новых иконок, Primitives скрыт от публикации, у всех переменных и компонентов есть описания. Контраст пар текст/фон проверен (все ≥ 4.5:1, кроме status/error на status/error-bg 4.4: для текста бери text/error).
+
 Заметки v1.24.0 (раунд 25):
 - Высоты (px): TutorCard 146, ProfileHeader 236, AchievementTile 142, ProgressRing 64 (масштабируется), TimerText 223×20, ActionRow 326×20 (было 100: исправлено), CourseCard 266, Banner 88 по умолчанию, PriceBlock 186×36.
 - Диапазон дат: `setCalendar(cal, { year, month, range: [20, 22] })` ставит RangeStart, RangeMid, RangeEnd (середина серой полосой). Заезд и выезд подписывай над календарём отдельно.
@@ -280,7 +282,7 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 - Экран без главной кнопки допустим (дашборд, лента, профиль): `primaryCount` 0 нормально; больше одной Primary нельзя.
 - PriceBlock: `Show old price` по умолчанию включён, выключай, если скидки нет.
 - Header: одно действие справа. Закладка и «поделиться» вместе: оставь в Header закладку (swap на Bookmark Filled), а «поделиться» ставь рядом с заголовком статьи IconButton.
-- Нет в системе (используй ближайшее и скажи об этом): галерея-карусель фото, поле карты (номер, срок, CVC), Apple/Google Pay, Range-слайдер цены, тайл устройства умного дома, циферблат термостата, Option с иконкой или второй строкой, Chip с иконкой, ввод звёзд рейтинга, компонент цитаты и byline статьи, мини-плеер, scrubber с временем.
+- Нет в системе (используй ближайшее и скажи об этом): галерея-карусель фото, поле карты (номер, срок, CVC), Apple/Google Pay, Range-слайдер цены, тайл устройства умного дома, циферблат термостата, Chip с иконкой, ввод звёзд рейтинга, компонент цитаты и byline статьи, мини-плеер, scrubber с временем.
 
 ## Экраны-образцы (страница Key screens, 390×844)
 

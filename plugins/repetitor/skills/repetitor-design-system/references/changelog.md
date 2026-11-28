@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.25.0 — 2026-11-28
+- Header: второе действие (`Show action 2`). Option: иконка слева и пояснение (`Show icon`, `Icon`, `Show description`, `Description`).
+- 8 иконок: Tag, Gift, Briefcase, Truck, Compass, Ticket, Plug, Fan (всего 99).
+- Соответствие заданию: Primitives скрыт от публикации, описания и области видимости (scopes) у всех переменных, описания у всех компонентов, проверка контраста Light/Dark.
+- Раунд 26 (банк, доставка, билеты, каршеринг) прерван лимитом запросов, переносится.
+
 ## 1.24.0 — 2026-11-28
 - Раунд 25 (отели, образование, умный дом, новости; оценки 8/8/8/8): CourseCard (новый), иконки Sun, Moon, Snowflake, Shield, Unlock, Sort, List, Gauge, Rotate CW/CCW, Bookmark Plus, Eye Off (всего 91).
 - Исправления: ActionRow высотой 20 вместо 100; Slider растягивается и принимает значение (`setSlider`); ProgressRing любой процент и размер (`setRing`); DayCell состояния RangeStart, RangeMid, RangeEnd; StatTile `Show icon` + `Icon`.

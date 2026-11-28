@@ -1,13 +1,13 @@
 ---
 name: repetitor-design-system
-description: "v1.24.0 — Design system «Репетитор рядом» (поиск репетиторов и AI-репетиторов: синий акцент, оранжевая кнопка записи, Inter, Light/Dark). Use when building, editing or reviewing screens, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, tutor list, tutor profile, booking, listings and catalog cards (квартиры, товары, блюда, объявления), empty state, chips, buttons, inputs, tags, cards, header, tab bar. Подходит и для других мобильных продуктов (банк, еда, отели, клиники), если их собирают в этом Figma-файле. Also use when the user says «по дизайн-системе», «собери экран», «проверь макет», «Репетитор рядом»."
+description: "v1.25.0 — Design system «Репетитор рядом» (поиск репетиторов и AI-репетиторов: синий акцент, оранжевая кнопка записи, Inter, Light/Dark). Use when building, editing or reviewing screens, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, tutor list, tutor profile, booking, listings and catalog cards (квартиры, товары, блюда, объявления), empty state, chips, buttons, inputs, tags, cards, header, tab bar. Подходит и для других мобильных продуктов (банк, еда, отели, клиники), если их собирают в этом Figma-файле. Also use when the user says «по дизайн-системе», «собери экран», «проверь макет», «Репетитор рядом»."
 ---
 
-# Репетитор рядом: система дизайна v1.24.0
+# Репетитор рядом: система дизайна v1.25.0
 
 Продукт: мобильное приложение для поиска репетиторов и AI-репетиторов. Характер: спокойный синий, один оранжевый акцент для записи и оплаты, шрифт Inter (кириллица и казахские буквы Ә Ң Ұ Ө І работают).
 
-Файл Figma: `udpcHLKVTTYt66l2tiW2AU` (https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU). Все ID и ключи лежат в `references/`. Версия плагина в `description` выше. В начале ответа можно коротко сказать «Работаю по системе v1.24.0».
+Файл Figma: `udpcHLKVTTYt66l2tiW2AU` (https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU). Все ID и ключи лежат в `references/`. Версия плагина в `description` выше. В начале ответа можно коротко сказать «Работаю по системе v1.25.0».
 
 ## Быстрый старт
 
@@ -22,7 +22,7 @@ description: "v1.24.0 — Design system «Репетитор рядом» (по�
 
 - `references/keys.md`: ID и ключи компонентов, имена свойств, ID экранов-образцов. Читай перед любой сборкой экрана.
 - `references/tokens.md`: переменные (цвет, отступы, радиусы, размеры), текстовые стили, их ID. Читай, когда привязываешь цвет, отступ или стиль.
-- `references/icons.md`: 91 иконка и правила подбора.
+- `references/icons.md`: 99 иконок и правила подбора.
 - `references/snippets.md`: готовый код для use_figma: привязка переменных, экземпляры, переопределение текста, тёмная тема, аудит после сборки.
 - `references/prelude.js`: готовый пролог (V, bindFill, bindStroke, bindNum, style, propKey, setProp, mkText, mkParagraph, mkHeader, mkTabBar, mkSpring, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkExt, EXT, шрифты) для вставки в начало каждого вызова use_figma.
 - `references/audit.js`: аудит экрана одной функцией `audit(rootId)` (отдельный вызов use_figma после сборки и после клонирования в Dark).
@@ -250,7 +250,7 @@ Screen 390×844, auto-layout VERTICAL, fill = surface/page
 
 Настройки не вкладка TabBar. Открывай их из корневого экрана «Профиль» строкой ListRow с шевроном или иконкой Settings в Header (`swapComponent` на Settings). Сам экран настроек: Header «назад», без TabBar.
 
-## Чего в системе нет (v1.24.0)
+## Чего в системе нет (v1.25.0)
 
 Не рисуй такое самодельно. Порядок действий, когда нужного компонента нет:
 1. Подбери ближайший из системы.
