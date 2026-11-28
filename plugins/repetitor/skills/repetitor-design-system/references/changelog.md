@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.27.0 — 2026-11-28
+- Раунд 27 (такси, короткое видео, зоо, ресторан; оценки 8, 7, 8, 8): 5 иконок (Paw, Banknote, Coin, Crown, Steering Wheel; всего 118).
+- Исправление: VideoPlayer в Dark был белым блоком (фон text/primary), теперь `overlay/scrim`.
+- Документация: имена свойств ReviewCard, SpecialistCard, CommentRow; инициалы = слой `initials`; ряд плиток одной высоты (FILL по высоте); замены отсутствующих компонентов (RatingStars, SegmentedControl, StepRow); WeekStrip + `setWeek`; своя тестовая страница; исключение mkDish из правила «только Size=L»; напоминание, что Swap Vertical, Car, Flag уже есть.
+
 ## 1.26.0 — 2026-11-28
 - Раунд 26 (банк, доставка, билеты, каршеринг; оценки 7–8): 14 иконок (Cart, Route, Bike, Timer, Battery Charging, Key, Fuel, Id Card, Coffee, Utensils, Receipt, Percent, Navigate, Music; всего 113).
 - Новые компоненты: GroupHeader, SliderField, TicketCard (QR-заглушка). Новые свойства: Tag `Show icon` + `Icon`, Stepper `Subtitle` + `Show subtitle`, ListingCard `Meta` + `Show meta`, Countdown `Show days` и разделители «:», SummaryRow `Type=Discount`.

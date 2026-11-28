@@ -1,4 +1,4 @@
-// Пролог для каждого вызова use_figma (v1.26.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Пролог для каждого вызова use_figma (v1.27.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
 // Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkSpring, mkExt (+ карта EXT: компоненты страницы Extended). Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };

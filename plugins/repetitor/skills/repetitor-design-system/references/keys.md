@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.26.0)
+# Figma: ключи и ID (v1.27.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -272,6 +272,17 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 - BarChart: высота столбца `bar.resize(bar.width, h)` у слоя `bar` в `col-N` (максимум 120, минимума нет; без resize остаётся дефолт).
 - ProductCard: бейдж скидки теперь `status/error-bg` с текстом `status/error` (читается в Light и Dark).
 - MessageInput: текст в `input`, меняй `msg.findOne(n => n.name === 'value').characters`.
+
+Заметки v1.27.0 (раунд 27: такси, короткое видео, зоо, ресторан; оценки 7–8):
+- VideoPlayer: фон теперь `overlay/scrim` (в Dark чёрный, а не белый), кнопка и время белые в обеих темах.
+- Имена свойств: ReviewCard `Name`, `Date`, `Text`; SpecialistCard `Name`, `Specialty`, `Rating`, `Price`; CommentRow `Name`, `Time`, `Text`, `Likes`. Инициалы аватара не свойство, а слой `initials` внутри (в `mkExt`: `texts: { initials: 'ДК' }`, иначе во всех строках останется «ИП» или «АБ»).
+- Ряд плиток одной высоты (StatTile и т. п.): ряду `layoutMode='HORIZONTAL'`, каждой плитке `layoutSizingHorizontal='FILL'` и `layoutSizingVertical='FILL'`, иначе высота HUG разная.
+- Значения StatTile держи до 6 символов («128K», «2,4M»): audit.js обрезку текста внутри экземпляров не ловит, смотри скриншот. Ряд чипов: сумма ширин ≤ 358 (4 длинных чипа не влезут: короткие подписи или `mkWrap`).
+- Нет отдельных компонентов, берёшь так: звёзды = RatingStars; вкладки разделов профиля = SegmentedControl; слоты времени = ряд Chip (`Selected`, `Disabled`); таймлайн = StepRow; шторка = панель + Scrim; «Откуда / Куда» = два Input + кнопка IconButton с Swap Vertical.
+- WeekStrip сам не заполнится: после вставки вызови `setWeek(strip, [9..15], { selectedIdx, todayIdx })`.
+- Своя тестовая страница: `const pg = figma.createPage(); pg.name = 'TEST-…'; await figma.setCurrentPageAsync(pg);`. Правило «собирай на sandbox» действует, если пользователь не назвал другую страницу.
+- Бюджет высоты: ProfileHeader 236 и сетка 2×3 по 150 забирают почти всё (788 без TabBar, 724 с ним): плитки видео 110, максимум 2 блюда или 3 тарифа рядом с картой.
+- 5 иконок: Paw, Banknote, Coin, Crown, Steering Wheel (всего 118).
 
 Заметки v1.26.0 (раунд 26):
 - Новые свойства: Tag `Show icon` + `Icon` (иконка слева, цвет по варианту); Stepper `Subtitle` + `Show subtitle`; ListingCard `Meta` + `Show meta` (рейтинг, время доставки; слой `meta` под `address`); Option: расстояние между подписью и описанием привязано к space/4.
