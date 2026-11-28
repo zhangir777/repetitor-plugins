@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.21.0 — 2026-11-28
+- Покрытие компонентов: страница Extended (140:2), 47 новых компонентов. Рейтинг и отзывы (RatingStars, Rating, ReviewCard), метрики (StatTile, BarChart, ProgressRing, Slider), формы (RadioRow, TextArea, Accordion, Tabs, SearchFilters, ChipIcon, OtpCell, Keypad, Key), сообщения (Banner, Toast, Tooltip, Dialog, Scrim, BottomSheet, Badge), деньги и заказ (BalanceCard, BankCard, PriceBlock, CartRow, QtyControl, SummaryRow, Countdown), календарь (DayCell, CalendarMonth), навигация (HeaderLarge, FAB, PageDots, StepIndicator, DividerLabel), соцсеть и медиа (PostCard, ActionRow, AvatarStack, VideoPlayer, MapPlaceholder, AchievementTile), загрузка (SkeletonLine, SkeletonBlock, SkeletonCircle), красная кнопка (ButtonDanger).
+- prelude.js: `mkExt` и карта `EXT`. keys.md: таблица «Расширенные компоненты». SKILL.md: быстрый старт, ~30 новых строк в таблице выбора, раздел «Чего в системе нет» сокращён.
+- Проверка «только ссылка на GitHub» (README) прошла: агент собрал 3 экрана из клона без установки.
+
 ## 1.20.0 — 2026-11-28
 - Раунд 20 («Фитнес-клуб», 8/10): иконка Star Filled (заливка и обводка text/warning), всего 75; рейтинг = Star Filled. SKILL.md: строка для расписания (дни и время Chip, фильтр SegmentedControl, у ListRow нет «выбрано»).
 - Отчёт агента частично повторял уже описанное (текст бейджа PlanCard, служебные имена TabBar, setProgress): оставлено как есть.

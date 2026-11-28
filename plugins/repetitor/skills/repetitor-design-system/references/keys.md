@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.20.0)
+# Figma: ключи и ID (v1.21.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -175,6 +175,60 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Search | 4:40 | 3fe6ecefb99730417c351de02ba295cf3fda1d2d |
 | Messages | 4:57 | 28c8188a9853d83aa7adc698c497a076e6a3ade5 |
 | Profile | 4:74 | b16d6ecea2fb18ea2b09e29613d0f678f924164b |
+
+## Расширенные компоненты (страница Extended, 140:2, с v1.21.0)
+
+Берутся хелпером `mkExt(parent, 'Имя', { v, props, texts, fill })` из `prelude.js` (имена ниже = ключи карты `EXT`). Для набора вариантов `v` это имя варианта (например `'Stars=3'`). Текстовые свойства (`props`) правят подписи, `texts` правит слой по имени, если свойства нет. Все цвета, радиусы и отступы привязаны к переменным, Dark работает. Узлы импортируются только в файле `udpcHLKVTTYt66l2tiW2AU`.
+
+| Имя | ID | key | Варианты и свойства |
+|---|---|---|---|
+| RatingStars | 142:9144 | e215ea0f0de630647aa38538bc45d7d1aeccd286 | `Stars=0..5` |
+| Rating | 142:9145 | 3100c454803425a5d972f0c22f636c53297f0b16 | `Value`, `Count` (звезда, оценка, число отзывов в строку) |
+| StatTile | 142:9150 | fe301a96a46b7f1e1c6ef9d787bd493b2151a9e7 | 175 (две в ряд, FILL): `Label`, `Value`, `Trend`, `Show trend` |
+| RadioRow | 142:9167 | 72b1f7b3c86dde83a8711837ed99db8e70ec7dc7 | `State=Off/On` (настоящий радио-кружок), `Label`, `Subtitle`, `Show subtitle` |
+| Tabs | 142:9189 | 36b803ced4d66d037f755dfc396f50c8787f6026 | `Active=1..3`, `Label 1..3`, `Show 3` (вкладки с подчёркиванием, не SegmentedControl) |
+| ReviewCard | 142:9190 | 84759006211925b9d5683ea856aabd7fdb032e25 | `Name`, `Date`, `Text`; звёзды = вложенный RatingStars (меняй `Stars`), инициалы в слое `initials` |
+| BalanceCard | 144:44 | c79e6d7376b517ea9618a2985ebdc020475445e5 | `Label`, `Amount`, `Subtitle`, `Show subtitle` |
+| BankCard | 144:48 | 2e98284146e7ed6a96f806316f0ecbbf0023075f | 358×200: `Brand`, `Number`, `Holder`, `Expires` |
+| Banner | 144:81 | 82f66ed6b8fe7fdccccc830024c6df134b4cb40d | `Variant=Info/Success/Warning/Error`, `Title`, `Text`, `Show text` |
+| Toast | 144:82 | 8586ef992dd315061e4a9909ff3a6ea28ac3fbee | `Text`, `Action`, `Show action`, `Show icon` |
+| Dialog | 144:87 | 409727b66576703d03c141696d6657743b45e788 | 326, кнопки-экземпляры `btn-confirm` и `btn-cancel` |
+| Scrim | 144:97 | 02583b24de1f0adb99943f9817fa9863273c5290 | 390×844, text/primary 50% (под Dialog и BottomSheet) |
+| BottomSheet | 144:98 | 9c560fb74e919ec86c7f345a74e0926c5f804740 | 390, слой `content`, кнопка `btn-primary`, `Title`, `Show button` |
+| Badge | 145:62 | 66e0d24245b3ec510677b552abaa12875ec6053e | `Tone=Accent/Error/Neutral`, текст в слое `count` |
+| FAB | 145:63 | 308b9a1488aca591599c7678e988b708f4e32b86 | оранжевая CTA 56, `Icon` (INSTANCE_SWAP, по умолчанию Plus) |
+| PageDots | 145:78 | 34f1e3ea13a76074d92b217dfd57f794d5eb0ebf | `Active=1..3` |
+| StepIndicator | 145:99 | 444df641d165d1891b4a7a4d64cb4ed131171be7 | `Step=1..4` |
+| DividerLabel | 145:100 | 008a8134aaa0e8bd278a6f1540880e1be3888d7c | `Label` («или», «сегодня») |
+| AvatarStack | 145:104 | 28d0ce1cac9ab9a0c6ddb6f2dc1b0295431c3222 | три Avatar S и «+N»: `More` |
+| Tooltip | 145:113 | bacdbfba259af9f1714bc257e156b0e592709caa | `Text` (без стрелки) |
+| SkeletonLine / SkeletonBlock / SkeletonCircle | 145:115 / 145:116 / 145:117 | 730a18de14ee00a5117e983853fe34b96ca639e6 / c8360d576fc9f1058843007d152fa37eaff9e64c / b1ed214b1ae558fae4d78b937653bf19197cc074 | заглушка загрузки |
+| ProgressRing | 145:137 | 14e02cb2e46bda5c97ea29cb470d0b08bb8e15b2 | `Value=0/25/50/75/100` |
+| Slider | 145:158 | 24d554258b09a7b80905f0eb034b512ab2a590a0 | `Value=0/25/50/75/100` |
+| DayCell | 146:72 | dad659f77ae9d7c61debdcd0fe537c2a659defa6 | `State=Default/Today/Selected/Disabled` |
+| CalendarMonth | 146:73 | bea7b6ddc1bfd68e681f9e10d69e8402b21c3db4 | 358, 5 недель из DayCell `day-N` (меняй у них `State`), `Month` |
+| Key | 146:171 | 9176919ca91097227f2c8981142c6f4eb520755d | `Type=Digit/Back/Empty` |
+| Keypad | 146:172 | 630eb0bbd5ecfa0d73a49b6fcd8a2686ea49edaf | 358, 3×4 из Key (PIN, код, сумма) |
+| OtpCell | 146:207 | cbaa5efe540b821d1820c23f952ff7142c97ce3c | `State=Empty/Active/Filled`, цифра в слое `digit` |
+| MapPlaceholder | 146:208 | 1be51b892c01f6c69e3859d001a61e2df7d9259a | 358×200 с Map Pin; реальной карты нет, скажи об этом |
+| Accordion | 146:224 | 9cd0351fe58354251636525a2823cfbc4ff2564a | `State=Closed/Open`, `Title`, `Body` |
+| TextArea | 146:240 | faff07eb3e69aca6c68450ae37a05ab4655d0510 | `State=Default/Focus/Error`, `Label`, `Placeholder`, `Hint` (358×120) |
+| ButtonDanger | 146:249 | e9c4af1ae30ea49532eb7799ff6006fe2083b6df | `State=Default/Disabled`, `Size=L/M`, `Label` (красная, не главная кнопка экрана) |
+| BarChart | 148:108 | 941d863e942fe66d02f71fd0712ea0c9c4d25c2a | 7 столбцов, высоту меняй у слоёв `bar`, подписи `label` |
+| AchievementTile | 148:144 | d202e732afe3d7a8e344237df2aa116440a32357 | `State=Unlocked/Locked`, `Title`, `Caption` |
+| ActionRow | 148:145 | e8ca0107e7ebc5686cc5a0abeedff6056a2a4da9 | лайк, комментарии, поделиться: `Likes`, `Comments` |
+| PostCard | 148:157 | b0a61ef66051b777b75d803c7e1be91336276179 | `Name`, `Date`, `Text`, `Show image` |
+| VideoPlayer | 148:182 | 051ac783d6b835c6927a5c2a379a5144f249afbd | 358×200 заглушка, `Duration` |
+| PriceBlock | 148:189 | 104971b08c3dcb05dadd7533b736cbb0a8d521fe | `Price`, `Old price`, `Show old price` |
+| HeaderLarge | 148:192 | c80893d5713dbe8135790132c408ce87465f7c03 | H1 + подпись + действие: `Title`, `Subtitle`, `Show subtitle`, `Show action` |
+| SearchFilters | 148:198 | 47c77b44484e5017c3d4924b5c15da5375d06e00 | поле поиска + кнопка фильтров, `Placeholder` |
+| ChipIcon | 148:214 | 46597795d5b5644046527b168de890ecb6eddefb | `State=Default/Selected`, иконка в слое `icon` |
+| SummaryRow | 148:221 | 346f764229442150c95fe43b6507610f9c801519 | `Type=Normal/Total`, `Label`, `Value` (подпись задавай явно) |
+| Countdown | 148:222 | 3699c0e08e72fff31c10f9cb4c651f0cdad1d698 | три ячейки чч:мин:сек, числа в слоях `value` |
+| CartRow | 148:234 | c0c2ce0efd0530afa315bd4c9a4904aa03224600 | фото 64, `Title`, `Price`, слой `qty` = QtyControl |
+| QtyControl | 148:397 | 6dc1ce6c2ba12bfbeef1395280bc2c5c8b35673f | компактный − 1 +, `Value` |
+
+Заметки: цвет иконки внутри компонента (звезда, сердце) меняй как обычно (перекрась и обводку, и заливку; у Star Filled есть и то и другое). Свойство текста у набора перекрывает тексты вариантов: для SummaryRow `Total` подпись и сумму ставь явно после создания. Stepper (60:78) 358 шириной в строку корзины не годится: для неё QtyControl.
 
 ## Экраны-образцы (страница Key screens, 390×844)
 

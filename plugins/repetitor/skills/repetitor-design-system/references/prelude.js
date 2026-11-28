@@ -1,5 +1,5 @@
-// Пролог для каждого вызова use_figma (v1.20.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
-// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkSpring. Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
+// Пролог для каждого вызова use_figma (v1.21.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkSpring, mkExt (+ карта EXT: компоненты страницы Extended). Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
 const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
@@ -113,3 +113,15 @@ const mkWrap = async parent => {
   parent.appendChild(w); w.layoutSizingHorizontal = 'FILL'; return w;
 };
 const setProgress = (inst, share) => { inst.paddingRight = inst.width * (1 - share); };
+// EXT: компоненты страницы Extended (140:2), см. keys.md «Расширенные компоненты». mkExt(parent, 'Имя', { v: 'Stars=3', props: { Title: 'x' }, texts: { digit: '4' }, fill: true }): экземпляр с вариантом (v = имя варианта целиком, для набора без v берётся первый), текстовыми свойствами (props) и текстом слоя по имени (texts).
+const EXT = { RatingStars:'142:9144', Rating:'142:9145', StatTile:'142:9150', RadioRow:'142:9167', Tabs:'142:9189', ReviewCard:'142:9190', BalanceCard:'144:44', BankCard:'144:48', Banner:'144:81', Toast:'144:82', Dialog:'144:87', Scrim:'144:97', BottomSheet:'144:98', Badge:'145:62', FAB:'145:63', PageDots:'145:78', StepIndicator:'145:99', DividerLabel:'145:100', AvatarStack:'145:104', Tooltip:'145:113', SkeletonLine:'145:115', SkeletonBlock:'145:116', SkeletonCircle:'145:117', ProgressRing:'145:137', Slider:'145:158', DayCell:'146:72', CalendarMonth:'146:73', Key:'146:171', Keypad:'146:172', OtpCell:'146:207', MapPlaceholder:'146:208', Accordion:'146:224', TextArea:'146:240', ButtonDanger:'146:249', BarChart:'148:108', AchievementTile:'148:144', ActionRow:'148:145', PostCard:'148:157', VideoPlayer:'148:182', PriceBlock:'148:189', HeaderLarge:'148:192', SearchFilters:'148:198', ChipIcon:'148:214', SummaryRow:'148:221', Countdown:'148:222', CartRow:'148:234', QtyControl:'148:397' };
+const mkExt = async (parent, name, { v, props, texts, fill = false } = {}) => {
+  let n = await figma.getNodeByIdAsync(EXT[name]);
+  if (!n) throw new Error('EXT: нет компонента ' + name + ' (нужен файл udpcHLKVTTYt66l2tiW2AU)');
+  if (n.type === 'COMPONENT_SET') { n = v ? (n.children.find(c => c.name === v) || n.children.find(c => c.name.includes(v))) : n.defaultVariant; if (!n) throw new Error('EXT: нет варианта ' + v + ' у ' + name); }
+  const i = n.createInstance(); parent.appendChild(i);
+  for (const k in (props || {})) { const pk = propKey(i, k); if (!pk) throw new Error('EXT: у ' + name + ' нет свойства ' + k); i.setProperties({ [pk]: props[k] }); }
+  for (const k in (texts || {})) { const t = i.findOne(x => x.type === 'TEXT' && x.name === k); if (!t) throw new Error('EXT: у ' + name + ' нет слоя ' + k); t.characters = texts[k]; }
+  if (fill) i.layoutSizingHorizontal = 'FILL';
+  return i;
+};
