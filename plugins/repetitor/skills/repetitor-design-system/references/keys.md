@@ -1,4 +1,4 @@
-# Figma: ключи и ID (v1.31.1)
+# Figma: ключи и ID (v1.32.0)
 
 Файл: **Репетитор рядом — Design System**
 fileKey: `udpcHLKVTTYt66l2tiW2AU`
@@ -26,7 +26,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 | Страницы компонентов | по одной на компонент, имя страницы = имя компонента (Button, Input, ButtonDanger, TextArea, Tag, Avatar, TutorCard, Header, TabBar, …) |
 | Key screens | 1:105 |
 | Archive | 1:106 |
-| _Archive: не в системе | снятые с публикации компоненты `_Имя` (в системе их нет, не используй) |
+| Extended: расширенные компоненты (187:2) | 85 расширенных компонентов (PlanCard, Slider, Keypad, TrackRow, LessonRow, …), берутся через `mkExt`, см. «Расширенные компоненты» |
 | sandbox (тестовая; там кадры прошлых прогонов TEST-*, не удаляй чужие, новые ставь правее: `maxRight = max(x + width)` по всем кадрам страницы, новый `x = maxRight + 100`, `y = 100`, не от левого края последнего кадра; Dark-клон можно положить под свой Light: `y + 944`; на странице уже 70+ кадров, новые окажутся при x около 30000, находи их по возвращённым ID. Свою работу можно держать в отдельной Section с префиксом TEST-) | 1:107 |
 
 ## Компоненты
@@ -176,35 +176,169 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Messages | 4:57 | 28c8188a9853d83aa7adc698c497a076e6a3ade5 |
 | Profile | 4:74 | b16d6ecea2fb18ea2b09e29613d0f678f924164b |
 
-## Расширенные компоненты (у каждого своя страница, с v1.31.0)
+## Расширенные компоненты (страница Extended 187:2, вернулись в v1.32.0)
 
 Берутся хелпером `mkExt(parent, 'Имя', { v, props, texts, fill })` из `prelude.js` (имена ниже = ключи карты `EXT`). Для набора вариантов `v` это имя варианта (например `'Stars=3'`). Текстовые свойства (`props`) правят подписи, `texts` правит слой по имени, если свойства нет. Все цвета, радиусы и отступы привязаны к переменным, Dark работает. Узлы импортируются только в файле `udpcHLKVTTYt66l2tiW2AU`.
 
 | Имя | ID | key | Варианты и свойства |
 |---|---|---|---|
 | RatingStars | 142:9144 | e215ea0f0de630647aa38538bc45d7d1aeccd286 | `Stars=0..5` |
+| Rating | 142:9145 | 3100c454803425a5d972f0c22f636c53297f0b16 | `Value`, `Count` (звезда, оценка, число отзывов в строку) |
+| StatTile | 142:9150 | fe301a96a46b7f1e1c6ef9d787bd493b2151a9e7 | 175 (две в ряд, FILL): `Label`, `Value`, `Trend`, `Show trend`, `Show icon` + `Icon` (иконка справа сверху, подпись не длиннее ~16 знаков) |
+| RadioRow | 142:9167 | 72b1f7b3c86dde83a8711837ed99db8e70ec7dc7 | `State=Off/On` (настоящий радио-кружок), `Label`, `Subtitle`, `Show subtitle` |
+| Tabs | 142:9189 | 36b803ced4d66d037f755dfc396f50c8787f6026 | `Active=1..3`, `Label 1..3`, `Show 3` (вкладки с подчёркиванием, не SegmentedControl) |
 | ReviewCard | 142:9190 | 84759006211925b9d5683ea856aabd7fdb032e25 | `Name`, `Date`, `Text`; звёзды = вложенный RatingStars (меняй `Stars`), инициалы в слое `initials` |
+| BalanceCard | 144:44 | c79e6d7376b517ea9618a2985ebdc020475445e5 | `Label`, `Amount`, `Subtitle`, `Show subtitle` |
+| BankCard | 144:48 | 2e98284146e7ed6a96f806316f0ecbbf0023075f | 358×200: `Brand`, `Number`, `Holder`, `Expires` |
+| Banner | 144:81 | 82f66ed6b8fe7fdccccc830024c6df134b4cb40d | `Variant=Info/Success/Warning/Error`, `Title`, `Text`, `Show text` |
 | Toast | 144:82 | 8586ef992dd315061e4a9909ff3a6ea28ac3fbee | `Text`, `Action`, `Show action`, `Show icon` |
 | Dialog | 144:87 | 409727b66576703d03c141696d6657743b45e788 | 326, кнопки-экземпляры `btn-confirm` и `btn-cancel` |
 | Scrim | 144:97 | 02583b24de1f0adb99943f9817fa9863273c5290 | 390×844, text/primary 50% (под Dialog и BottomSheet) |
 | BottomSheet | 144:98 | 9c560fb74e919ec86c7f345a74e0926c5f804740 | 390, слой `content`, кнопка `btn-primary`, `Title`, `Show button` |
 | Badge | 145:62 | 66e0d24245b3ec510677b552abaa12875ec6053e | `Tone=Accent/Error/Neutral`, текст в слое `count` |
+| FAB | 145:63 | 308b9a1488aca591599c7678e988b708f4e32b86 | оранжевая CTA 56, `Icon` (INSTANCE_SWAP, по умолчанию Plus) |
+| PageDots | 145:78 | 34f1e3ea13a76074d92b217dfd57f794d5eb0ebf | `Active=1..3` |
+| StepIndicator | 145:99 | 444df641d165d1891b4a7a4d64cb4ed131171be7 | `Step=1..4` |
+| DividerLabel | 145:100 | 008a8134aaa0e8bd278a6f1540880e1be3888d7c | `Label` («или», «сегодня») |
+| AvatarStack | 145:104 | 28d0ce1cac9ab9a0c6ddb6f2dc1b0295431c3222 | три Avatar S и «+N»: `More` |
+| Tooltip | 145:113 | bacdbfba259af9f1714bc257e156b0e592709caa | `Text` (без стрелки) |
 | SkeletonLine / SkeletonBlock / SkeletonCircle | 145:115 / 145:116 / 145:117 | 730a18de14ee00a5117e983853fe34b96ca639e6 / c8360d576fc9f1058843007d152fa37eaff9e64c / b1ed214b1ae558fae4d78b937653bf19197cc074 | заглушка загрузки |
+| ProgressRing | 145:137 | 14e02cb2e46bda5c97ea29cb470d0b08bb8e15b2 | 64×64, любое значение и размер через `setRing(ring, pct, size)` (prelude.js); подпись обновляется сама |
+| Slider | 145:158 | 24d554258b09a7b80905f0eb034b512ab2a590a0 | любая ширина (FILL в контейнере), значение через `setSlider(sl, ширина, процент)` (prelude.js, работает через layoutGrow слоёв `fill` и `rest`); подписи и значения рядом собирай текстом |
 | DayCell | 146:72 | dad659f77ae9d7c61debdcd0fe537c2a659defa6 | `State=Default/Today/Selected/Disabled` |
 | CalendarMonth | 146:73 | bea7b6ddc1bfd68e681f9e10d69e8402b21c3db4 | 358, 42 ячейки DayCell `day-1..42` по позиции, `Month`, `Show 6th week`; любой месяц через `setCalendar` (prelude.js); DayCell State: `Default/Today/Selected/Disabled/RangeStart/RangeMid/RangeEnd` |
+| WeekStrip | 156:15249 | 03b9fe25744d70ba29682eeda821c87ecc44490f | 358×64, 7 колонок `col-N` (подпись `wd` + DayCell `day-N`), для записи «на неделю» |
+| CourseCard | 158:15505 | 0fcc57347bcf298845b2333aaef484058a6addc8 | 358×266, обложка-заглушка 120, `Title`, `Meta` («12 уроков · 3 ч»), `Progress label`, `Show progress` (ProgressBar `bar` внутри); для курса, программы, урока |
+| LogoBlock | 156:15244 | 6b6c08d14639121e44b4e11205644dd44fe9c3f9 | 358×220, `Mark` (буква в круге accent), `Name`, `Tagline`; для входа и онбординга |
+| Key | 146:171 | 9176919ca91097227f2c8981142c6f4eb520755d | `Type=Digit/Back/Empty` |
+| Keypad | 146:172 | 630eb0bbd5ecfa0d73a49b6fcd8a2686ea49edaf | 358, 3×4 из Key (PIN, код, сумма) |
+| OtpCell | 146:207 | cbaa5efe540b821d1820c23f952ff7142c97ce3c | `State=Empty/Active/Filled`, цифра в слое `digit` |
+| MapPlaceholder | 146:208 | 1be51b892c01f6c69e3859d001a61e2df7d9259a | 358×200 с Map Pin; реальной карты нет, скажи об этом |
+| Accordion | 146:224 | 9cd0351fe58354251636525a2823cfbc4ff2564a | `State=Closed/Open`, `Title`, `Body` |
 | TextArea | 146:240 | faff07eb3e69aca6c68450ae37a05ab4655d0510 | `State=Default/Focus/Error`, `Label`, `Placeholder`, `Hint` (358×120) |
 | ButtonDanger | 146:249 | e9c4af1ae30ea49532eb7799ff6006fe2083b6df | `State=Default/Disabled`, `Size=L/M`, `Label` (красная, не главная кнопка экрана) |
+| BarChart | 148:108 | 941d863e942fe66d02f71fd0712ea0c9c4d25c2a | 7 столбцов, высоту меняй у слоёв `bar`, подписи `label` |
+| AchievementTile | 148:144 | d202e732afe3d7a8e344237df2aa116440a32357 | `State=Unlocked/Locked`, `Title`, `Caption` |
+| ActionRow | 148:145 | e8ca0107e7ebc5686cc5a0abeedff6056a2a4da9 | лайк, комментарии, поделиться: `Likes`, `Comments` |
+| PostCard | 148:157 | b0a61ef66051b777b75d803c7e1be91336276179 | `Name`, `Date`, `Text`, `Show image` |
+| VideoPlayer | 148:182 | 051ac783d6b835c6927a5c2a379a5144f249afbd | 358×200 заглушка, `Duration` |
+| PriceBlock | 148:189 | 104971b08c3dcb05dadd7533b736cbb0a8d521fe | `Price`, `Old price`, `Show old price` |
+| HeaderLarge | 148:192 | c80893d5713dbe8135790132c408ce87465f7c03 | H1 + подпись + действие: `Title`, `Subtitle`, `Show subtitle`, `Show action` |
+| SearchFilters | 148:198 | 47c77b44484e5017c3d4924b5c15da5375d06e00 | поле поиска + кнопка фильтров, `Placeholder` |
+| ChipIcon | 148:214 | 46597795d5b5644046527b168de890ecb6eddefb | `State=Default/Selected`, иконка в слое `icon` |
+| SummaryRow | 148:221 | 346f764229442150c95fe43b6507610f9c801519 | `Type=Normal/Total/Discount` (Discount: значение text/success, для скидки и промокода), `Label`, `Value` (подпись задавай явно) |
+| Countdown | 148:222 | 3699c0e08e72fff31c10f9cb4c651f0cdad1d698 | ячейки чч:мин:сек с разделителями «:», числа в слоях `value`; `Show days` (BOOLEAN, ключ `Show days#164:0`) добавляет ячейку «дн» слева, тогда в `texts.value` четыре значения |
+| CartRow | 148:234 | c0c2ce0efd0530afa315bd4c9a4904aa03224600 | фото 64, `Title`, `Price`, слой `qty` = QtyControl |
+| QtyControl | 148:397 | 6dc1ce6c2ba12bfbeef1395280bc2c5c8b35673f | компактный − 1 +, `Value` |
+| AmountDisplay | 151:2450 | 7e2e4e491247b98643417d7248af303160936978 | крупная сумма (Display) по центру: `Label`, `Amount`, `Hint`, `Show hint` (перевод, пополнение, оплата) |
+| PinField | 151:2479 | 5fdb7ee0f537a310e24a8b9c073dbadd574cc134 | PIN точками `Filled=0..4` (цифры не показывает) |
+| TimerText | 151:2480 | 3560d86fdfa483dd948eb4074000c9206387ba6b | текстовый таймер мм:сс: `Label`, `Time` («Отправить повторно через 0:42»); Countdown это чч:мин:сек |
+| KeypadDecimal | 151:2483 | c245d3eedbbbf63b8e81978dfdc6c8de30ae480e | Keypad с запятой слева от нуля (ввод суммы) |
+| IconButton | 151:2527 | 1a90ce05691e7d90056d9f2cf2b10e597ec529d9 | круглая кнопка 56 с подписью: `Tone=Default/Accent/Danger`, `Label`, иконку меняй swapComponent у слоя `icon` |
 | ToastSuccess / ToastError | 151:2528 / 151:2533 | 0c0485a485b91f894d2234ce323f896a19a0f78c / ab768326c1204ad8dd7020304352e6df08920523 | Toast на фоне success / error (свойства как у Toast) |
+| AvatarXL | 152:161 | a5b00126eabd881b7ef19b30657635b58e15f2b6 | аватар 96: `Initials` (Avatar S/M/L: 32/48/64) |
+| CommentRow | 152:163 | f1b71e95f9b4b4ffd19cf3a4b1af282ec5c21f21 | комментарий 358: `Name`, `Time`, `Text`, `Likes`; слой `icon-like` меняй на Heart Filled 44:59 |
+| ProfileHeader | 152:177 | cc2f34c90a6d4afbe2a82e4493c6c46761a187c7 | аватар 96, имя, ник, тег: `Name`, `Handle`; подпись тега `tag > label` |
+| Composer | 152:184 | 543bd4a8e9f290a8ced0586915c0cbb8440f886c | поле «Что нового?» над лентой: `Placeholder` |
+| SpecialistCard | 152:191 | c50da4ee2a3961d9d7edbcaafe4523c1ed24c57b | врач, мастер, тренер: `Name`, `Specialty`, `Rating`, `Price` (TutorCard остаётся для репетитора) |
+| CheckboxRow | 152:213 | 60741f921b31e70d534f6ebf69e634688ad69b48 | чекбокс со строкой: `State=Off/On`, `Label` |
+| InputPrefix | 152:214 | 77f314360aa0620f1372cc4ed0cf443334e433b8 | поле с префиксом (+7, ₸): `Label`, `Prefix`, `Value` |
+| BottomSheetActions | 152:219 | 96007ed1dea8a5fd65d51d4a0714fe332236becb | шторка с тремя действиями: `Title`, `Action 1..3`, иконки в слоях `icon` (swapComponent) |
+| ButtonDangerOutline | 153:178 | a7c22d5f83f265165bcb40c2c0fed4a34fa1fe08 | красный контур `State=Default/Disabled`, `Size=L/M`, `Label` (рядом с CTA вместо ButtonDanger) |
+| PhotoPlaceholder | 153:187 | 3acbf63918a50d9664a5e33197a4002a9793a16b | заглушка фото 175×175 с иконкой Image (resize свободно) |
+| ProductCard | 153:220 | 318c63b98c86dd502a1673fa03fe5e6d9bb64559 | `Layout=Grid` (175, две в ряд) / `Row` (358, фото 96): `Title`, `Subtitle`, `Price`, `Old price`, `Discount`, `Show old price`, `Show discount`, `Show favorite`; избранное: swap `icon-favorite` на 44:59 |
+| PromoRow | 153:223 | b765a7d9c74fa23f7597421c250a173faec60bc6 | поле «Промокод» + кнопка «Применить» (`Placeholder`) |
+| GroupHeader | 164:18629 | 46e0c07de8c0f6edc614a5bcbc571b7d36628d16 | заголовок группы списка 358×36: `Title` («Сегодня»), `Sum` («−1 240 ₸»), `Show sum` |
+| SliderField | 164:18632 | 3019f167dd30b23b477ce81edecbf298b5560bed | подпись + значение + Slider (слой `slider`, значение `setSlider(sl, sl.width, pct)`): `Label`, `Value` |
+| TicketCard | 164:18641 | 13d6ff2f78a7778502130f7375789076ea17c0e6 | билет/пропуск 358×326 с QR-заглушкой 160 (слой `qr`, это не настоящий код, скажи об этом): `Title`, `Subtitle`, `Date`, `Code` |
+| Quote | 172:243 | 367112633d64eecaa139f9dc67f3db3ffd9b23c1 | 358×44: цитата с акцентной полосой слева. `Text`, `Author`, `Show author` |
+| EventCard | 172:248 | 8defcbdfc51e46d3731a8d10902adeffc6769115 | 358×306: обложка 160 (заглушка с иконкой Ticket), `Title`, `Date`, `Place`, `Price` |
+| JobCard | 172:257 | 9ae1ae0f83e3f27845a1252026d9ff2cff2f8f7c | 358×126: инициалы компании, `Initials`, `Title`, `Company`, `Salary`, `Show tag` (слой `tag` = Tag Neutral, текст: `tag.setProperties({'Label#3:80': '…'})`) |
+| ExerciseRow | 172:270 | 92eb2897e32b8bb6b9153d69bb2e32bda780dc6c | 358×66: номер в круге, `Index`, `Title`, `Detail`, `Value`, `Show value` (тренировка, чек-лист, шаги рецепта) |
+| BigTimer | 172:277 | d72a644a5029e1a26db774eb4b1c46ea6679229d | 358×80: время Display 48 по центру, `Time`, `Label`, `Show label` (таймер отдыха, обратный отсчёт) |
+| BottomBar | 172:280 | 1e178c4f5465c5cf9a60556eedebf01caed4cf8f | 390×81: нижняя панель с кнопкой Primary L (слой `btn-primary`, для записи и оплаты замени на CTA); ставь вместо TabBar на экранах вакансии, события, оформления |
+| TrackRow | 179:212 | c1f1b5474b907dcdb4c6213b904e5456b495e821 | 358×70: обложка 44, `title`, `artist`, `duration`, меню «…»; `Title`, `Artist`, `Duration`, `Show duration`, `Show more` |
+| MiniPlayer | 179:223 | 289fe4f02d11e64f24a28af63d60749598af87d2 | 358×70 над TabBar: обложка, `Title`, `Artist`, Pause и Next (слои `btn-play`, `btn-next`, иконка меняется swapComponent) |
+| PlayerControls | 179:236 | 51c525e5825df81609e80c1ca9a972c344cdd831 | 358×64: лайк, назад, Play 64 (accent), вперёд, очередь; слои `btn-like`, `btn-prev`, `btn-play`, `btn-next`, `btn-queue` |
+| RideCard | 179:252 | 71f82dca2f845dedabbeb8cfdf59e31f3028c988 | 358×70 тариф/вариант: иконка, `Title`, `Detail`, `Price`, `Selected` (accent-рамка) |
+| ReceiptRow | 179:261 | 4edcc25a90e985165934ba74dd055cacec6462f8 | 358×90 история поездок и заказов: `Date`, `Route`, `Status`, `Price` |
+| StoryItem | 179:267 | 5a9c9b4fc9adbfe20fe44f4f8e07832fd17d0490 | 72×92 кольцо accent 64 с инициалами: `Name`, `Initials`, `Seen` (серое кольцо). Ряд из 5 собирай в кадре `scroll stories`
+| LessonRow | 183:241 | 4ae52b2ffde93feb10230a3b8eab3733a5156dab | set ≈358×64: `State=Done/Current/Locked` (галочка / Play / замок), `Title`, `Meta`, `Duration`, `Show duration` |
+| CertificateRow | 183:242 | 5854be305ec2f4449a4f20f2369655fa1b5475bd | ≈358×70: иконка в подложке, `Title`, `Detail`, скачать справа (`Show download`) |
+| PayButton | 183:252 | 00343bc57b4043558f057c8984fd342879b3465d | 358×52 Apple Pay / Google Pay (чёрная в Light, светлая в Dark): `Label` |
+| AmenityItem | 183:254 | 873cdee74eaaa88f49f9ae02e6b2b60d0f147dca | 80×80 плитка-удобство: иконка 24 + `Label`; иконку меняй swapComponent слоя `icon` |
+| FilterButton | 183:259 | 8f50d1072f79b2b6dbffe60c301acc291444d152 | 48×48 кнопка фильтров со счётчиком: `Count`, `Show count` |
+| DateRange | 183:264 | cf48871961cda35fa9b049c077043c28b982c0d2 | ≈358×64 диапазон дат: `Start label`, `Start`, `End label`, `End` |
+| PhotoCarousel | 183:275 | 9718733e62ccbe360c6bda596d7e44363b822b38 | 358×220 заглушка фото с точками и счётчиком: `Counter`, `Show counter`, `Show dots` |
+| CardForm | 183:286 | ed0ae389617511610c5629511574366b64f72331 | 358×144: номер, срок, CVC: `Number`, `Expiry`, `CVC` |
 
-Заметки (актуальные):
-- Цвет иконки внутри компонента меняй как обычно: перекрась и обводку, и заливку.
-- Экран без главной кнопки допустим (`primaryCount` 0), больше одной Primary/CTA нельзя. CTA только там, где спишутся деньги или создастся запись.
-- Header: два действия справа (`Show action 2`), `mkHeader` второе не включает, включай свойством вручную.
-- `createInstance()` на COMPONENT_SET падает: бери `set.defaultVariant.createInstance()` или вариант из `set.children`.
-- `mkTabBar` всегда принимает ровно 4 вкладки; подписи это названия разделов продукта.
-- Чипы: в 358 влезают 4, пятый переноси или делай ряд в кадре `scroll chips`.
-- Бюджет высоты: Header 56 + Divider 1 + контент + gap, на экране 390×844.
-- Контраст Dark замерен: text/link на accent/subtle 5.53:1 (AA 4.5), токены не менять.
+Заметки: цвет иконки внутри компонента (звезда, сердце) меняй как обычно (перекрась и обводку, и заливку; у Star Filled есть и то и другое). Свойство текста у набора перекрывает тексты вариантов: для SummaryRow `Total` подпись и сумму ставь явно после создания. Stepper (60:78) 358 шириной в строку корзины не годится: для неё QtyControl.
+
+Заметки v1.22.0:
+- SummaryRow, Countdown, CartRow, ReviewCard, PostCard, CommentRow, SpecialistCard: подписи ставь через `props` (`{ Label: 'Товары', Value: '12 500 ₸' }`), иначе остаётся текст-заглушка; `mkExt` без props и texts у них выдаёт ошибку. Countdown: `texts: { value: ['00', '15', '42'] }` (массив по порядку слоёв).
+- Высоты (px): StatTile 114, ReviewCard 150 (174 при трёх строках), Accordion Closed 58 / Open 86–106, TextArea 164, Banner 88 по умолчанию (68 с коротким Text), RadioRow ~74 с подзаголовком (`Show subtitle=false` короче), Input 76 без подсказки, CalendarMonth 346, QtyControl 32, CartRow 90, BalanceCard 116, BankCard 200, ProductCard Grid 259 / Row 96, CommentRow 84, SpecialistCard 114, AmountDisplay 132 (112 при `Show hint=false`), BottomSheetActions 264.
+- CalendarMonth: любой месяц через `setCalendar(cal, { year, month, selected, today, disabledBefore })`, он ставит подписи, State и `Show 6th week`; лишние ячейки невидимы (`opacity 0`). Высота 346 (5 недель) или 398 (6 недель). TimePicker нет: слоты это Chip.
+- CartRow уже с рамкой и отступами: ставь прямо в контент, не в панель. Название обрезается примерно на 18 символах, сокращай.
+- HeaderLarge без боковых полей: клади в контейнер с padding 16 и ставь FILL; слой действия называется `action`.
+- TabBar: бейдж включается свойствами `Badge Home`, `Badge Search`, `Badge Messages`, `Badge Profile`; число правь у слоя `badge` в нужной вкладке (см. «Заметки v1.23.0»).
+- ButtonDanger в Dark теперь красный (`button/danger`, `button/on-danger`), не бледно-розовый; Scrim использует `overlay/scrim` (всегда тёмный).
+- Иконки медицины с v1.23.0 в категории Health (Pill, Syringe, Thermometer, Stethoscope, Pulse) плюс Medical Cross; StepIndicator без подписей шагов (подписи Caption рядом).
+
+Заметки v1.23.0 (раунд 24):
+- ListRow: свойства `Show meta` (правая колонка: время `Time` Caption secondary и Badge), `Show badge`. Число бейджа: `row.findOne(n => n.name === 'badge').setProperties({ [propKey(bd, 'Count')]: '3' })`. Для чата ставь `Show value=false`, `Show meta=true`.
+- TabBar: булевы `Badge Home/Search/Messages/Profile` (по умолчанию выключены). Число: `tab.findOne(n => n.name === 'badge')` внутри `tab-Messages`, свойство `Count`.
+- ProfileHeader теперь с AvatarXL (инициалы 36 px). Инициалы меняй `texts: { initials: 'ГБ' }` в `mkExt`; то же для SpecialistCard и AvatarStack (`initials` по порядку массивом).
+- Dialog: подписи двух кнопок `texts: { label: ['Удалить', 'Отмена'] }` (первая подпись у Primary, вторая у Secondary).
+- BarChart: высота столбца `bar.resize(bar.width, h)` у слоя `bar` в `col-N` (максимум 120, минимума нет; без resize остаётся дефолт).
+- ProductCard: бейдж скидки теперь `status/error-bg` с текстом `status/error` (читается в Light и Dark).
+- MessageInput: текст в `input`, меняй `msg.findOne(n => n.name === 'value').characters`.
+
+Заметки v1.28.0 (раунд 28):
+- Новые компоненты: Quote, EventCard, JobCard, ExerciseRow, BigTimer, BottomBar (таблица выше, `mkExt` знает их имена). Иконки Dumbbell и Footsteps.
+- Календарь и выбор даты уже есть: `CalendarMonth` + `setCalendar`, `WeekStrip` + `setWeek`; ряд времени = Chip. Сборка собственного пикера не нужна. Select только показывает значение.
+- ID переменных и узлов выглядят одинаково (`1:40`). Переменную читай `figma.variables.getVariableByIdAsync('VariableID:1:40')`, а `getNodeByIdAsync` на ней падает с «unsupported type VARIABLE».
+- Упавший вызов `use_figma` откатывает все свои изменения: повтори его целиком после исправления.
+- Новый узел сначала `appendChild`, потом тексты и `layoutSizing*` (иначе «Cannot set … before appendChild»). Перед `await` не забывай `await` у `getNodeByIdAsync`.
+- Имена свойств смотри так: `Object.keys(inst.componentProperties)`; примеры: AchievementTile `Title`/`Caption`, Header `Show action 2`, SectionHeader `Show action` (по умолчанию включено: без действия выключи, иначе торчит «Все»).
+- `mkHeader` ставит одно действие; второе: `hdr` свойство `Show action 2` и `swapComponent` слоя `icon-action-2`.
+- RadioRow уже с рамкой и фоном: в панель со ListRow не клади (двойная рамка), ставь отдельным блоком.
+- ProgressRing в колонке центрируй обёрткой: `const w = frame(HORIZONTAL, fill=[]); w.primaryAxisAlignItems='CENTER'; w.appendChild(ring)`.
+- BarChart это заглушка: высоту столбца задаёт `resize`, но значения округляются; для данных с точностью нужен свой график, скажи об этом пользователю.
+- Статусы отклика, заказа, записи: Tag Neutral = отправлен, Primary = просмотрен или в работе, Warning = интервью или ожидание, Success = принят, Error = отказ.
+- Сортировка = Chip или SegmentedControl; размер текста A−/A+ = SegmentedControl из трёх Aa; сохранённое = иконка Bookmark Filled в Header, поверх NewsCard значок не ставят.
+- Цитата = Quote; ряд чипов шире 358: кадр с именем `scroll…` и `clipsContent` (audit.js такой кадр не ругает).
+- Для «Назад → Закрыть» см. SKILL.md «Чего в системе нет» (слой `icon-back`, `swapComponent` на Close 1:120).
+- audit.js принимает несколько ID: `const IDS = ['id1','id2']`; проверка `textClip` ловит подпись внутри экземпляра, которая вылезла за родителя (раньше такое видели только глазами).
+
+Заметки v1.27.0 (раунд 27: такси, короткое видео, зоо, ресторан; оценки 7–8):
+- VideoPlayer: фон теперь `overlay/scrim` (в Dark чёрный, а не белый), кнопка и время белые в обеих темах.
+- Имена свойств: ReviewCard `Name`, `Date`, `Text`; SpecialistCard `Name`, `Specialty`, `Rating`, `Price`; CommentRow `Name`, `Time`, `Text`, `Likes`. Инициалы аватара не свойство, а слой `initials` внутри (в `mkExt`: `texts: { initials: 'ДК' }`, иначе во всех строках останется «ИП» или «АБ»).
+- Ряд плиток одной высоты (StatTile и т. п.): ряду `layoutMode='HORIZONTAL'`, каждой плитке `layoutSizingHorizontal='FILL'` и `layoutSizingVertical='FILL'`, иначе высота HUG разная.
+- Значения StatTile держи до 6 символов («128K», «2,4M»): audit.js обрезку текста внутри экземпляров не ловит, смотри скриншот. Ряд чипов: сумма ширин ≤ 358 (4 длинных чипа не влезут: короткие подписи или `mkWrap`).
+- Нет отдельных компонентов, берёшь так: звёзды = RatingStars; вкладки разделов профиля = SegmentedControl; слоты времени = ряд Chip (`Selected`, `Disabled`); таймлайн = StepRow; шторка = панель + Scrim; «Откуда / Куда» = два Input + кнопка IconButton с Swap Vertical.
+- WeekStrip сам не заполнится: после вставки вызови `setWeek(strip, [9..15], { selectedIdx, todayIdx })`.
+- Своя тестовая страница: `const pg = figma.createPage(); pg.name = 'TEST-…'; await figma.setCurrentPageAsync(pg);`. Правило «собирай на sandbox» действует, если пользователь не назвал другую страницу.
+- Бюджет высоты: ProfileHeader 236 и сетка 2×3 по 150 забирают почти всё (788 без TabBar, 724 с ним): плитки видео 110, максимум 2 блюда или 3 тарифа рядом с картой.
+- 5 иконок: Paw, Banknote, Coin, Crown, Steering Wheel (всего 118).
+
+Заметки v1.26.0 (раунд 26):
+- Новые свойства: Tag `Show icon` + `Icon` (иконка слева, цвет по варианту); Stepper `Subtitle` + `Show subtitle`; ListingCard `Meta` + `Show meta` (рейтинг, время доставки; слой `meta` под `address`); Option: расстояние между подписью и описанием привязано к space/4.
+- ProgressBar: доля через `setBar` (fill/rest), см. описание компонента. Header: gap слотов привязан к переменным space.
+- Новые компоненты: GroupHeader, SliderField, TicketCard (QR-заглушка). 14 иконок (всего 113). SummaryRow `Type=Discount`, Countdown `Show days`.
+
+Заметки v1.25.0: Header со вторым действием (закладка + «поделиться»), Option с иконкой и пояснением, 8 новых иконок, Primitives скрыт от публикации, у всех переменных и компонентов есть описания. Контраст пар текст/фон проверен (все ≥ 4.5:1, кроме status/error на status/error-bg 4.4: для текста бери text/error).
+
+Заметки v1.24.0 (раунд 25):
+- Высоты (px): TutorCard 146, ProfileHeader 236, AchievementTile 142, ProgressRing 64 (масштабируется), TimerText 223×20, ActionRow 326×20 (было 100: исправлено), CourseCard 266, Banner 88 по умолчанию, PriceBlock 186×36.
+- Диапазон дат: `setCalendar(cal, { year, month, range: [20, 22] })` ставит RangeStart, RangeMid, RangeEnd (середина серой полосой). Заезд и выезд подписывай над календарём отдельно.
+- ProgressRing: `setRing(ring, 62, 120)`: процент, размер (при размере от 96 подпись Heading/H2). Для результата теста или цели дня бери размер 96–140.
+- Slider: растягивается; в панель с padding ставь `slider.layoutSizingHorizontal = 'FILL'` и вызывай `setSlider(sl, sl.width, процент)`. Размер вложенных кадров в экземпляре менять нельзя (resize не сработает): так же не пытайся ресайзить `fill` в ProgressBar, у него только готовые варианты.
+- ListRow: `mkRow(parent, { title, subtitle, time: '12:40', badge: 3 })` включает правую колонку (время и счётчик). Цвет круга иконки по смыслу (ошибка, успех, предупреждение): `setLeadTone(row, 'error' | 'success' | 'warning')`.
+- Пружина (`mkSpring`) тоже считается в бюджет высоты: +itemSpacing контейнера (16). Если аудит `budget` ругается на 16 px, убери пружину или сократи контент.
+- Экран без главной кнопки допустим (дашборд, лента, профиль): `primaryCount` 0 нормально; больше одной Primary нельзя.
+- PriceBlock: `Show old price` по умолчанию включён, выключай, если скидки нет.
+- Header: с v1.25.0 два действия справа (`Show action 2`, `Show action 2#161:0`); закладка и «поделиться» вместе ставятся в Header.
+- Нет в системе (используй ближайшее и скажи об этом): галерея-карусель фото, поле карты (номер, срок, CVC), Apple/Google Pay, Range-слайдер цены, тайл устройства умного дома, циферблат термостата, ввод звёзд рейтинга, компонент цитаты и byline статьи, мини-плеер, scrubber с временем.
 
 ## Экраны-образцы (страница Key screens, 390×844)
 
@@ -218,6 +352,6 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 Тёмная версия = клон экрана + `frame.setExplicitVariableModeForCollection(themeCollection, '1:2')`.
 
 Заметки v1.31.0 (чистка системы):
-- В системе оставлено 32 компонента. Остальные 85 (PlanCard, BottomBar, Slider, Keypad, TrackRow, LessonRow и др.) перенесены на страницу `_Archive: не в системе` с префиксом `_` и не опубликованы. Записи о них в таблицах удалены; блоки «Заметки v1.2x–v1.30» выше могут их упоминать: игнорируй такие строки.
+- (v1.32.0: 85 компонентов вернулись из архива на страницу Extended 187:2 без префикса `_`, ID не менялись. Таблица «Расширенные компоненты» снова действует.)
 - Свойство кнопки теперь `Variant` (было `Type`): имя варианта `Variant=Primary, State=Default, Size=L`. У Input свойство `Type` осталось (Text/Password/Search/Select).
 - У каждого компонента своя страница, на ней короткое описание.

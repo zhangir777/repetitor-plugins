@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.31.1)
+# Сниппеты для use_figma (v1.32.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -153,10 +153,13 @@ setProp(es, 'Icon', '1:141');   // id иконки Calendar
 const seg = (await figma.getNodeByIdAsync('60:36')).createInstance(); parent.appendChild(seg); seg.layoutSizingHorizontal = 'FILL';
 seg.setProperties({ [propKey(seg,'Label 1')]: 'Туда-обратно', [propKey(seg,'Label 2')]: 'В одну сторону', [propKey(seg,'Show 3')]: false });
 seg.setProperties({ Active: '2' });   // второе состояние («Прошедшие») показывай вторым экраном или вторым кадром, не клонируй компонент
+// Stepper: вариант 60:58; State=Min ставь на нижней границе
+const st = (await figma.getNodeByIdAsync('60:58')).createInstance(); st.setProperties({ [propKey(st,'Title')]: 'Взрослые', [propKey(st,'Value')]: '2' });
 // Input: значение и подсказка это слои, а не свойства; ищи по имени слоя внутри экземпляра
 const val = inp.findOne(n => n.type === 'TEXT' && n.name === 'value'); await figma.loadFontAsync(val.fontName); val.characters = 'Алматы';
 ```
 
+PlanCard: вариант Default 50:841; свойства `Title`, `Price`, `Period`, `Show badge` ищи через `propKey`.
 
 ## Обложка, строка загрузки, мини-плеер
 
@@ -228,6 +231,9 @@ await mkParagraph(content, 'Текст абзаца…');                      /
 const cal = await mkExt(content, 'CalendarMonth');
 setCalendar(cal, { year: 2026, month: 11, selected: [14], today: 9, disabledBefore: 9 });   // ноябрь 2026: 6 недель, высота 398
 
+// Неделя для записи
+const wk = await mkExt(content, 'WeekStrip', { fill: true });
+setWeek(wk, [9, 10, 11, 12, 13, 14, 15], { selectedIdx: 3, todayIdx: 1 });
 
 // Строка чата: время и счётчик справа
 const row = await mkRow(panel, { title: 'Айгуль Н.', subtitle: 'Ты: увидимся завтра' });   // или экземпляр ListRow
@@ -248,7 +254,11 @@ await mkExt(content, 'LogoBlock', { props: { Name: 'Здоровье+', Tagline:
 const cal = await mkExt(content, 'CalendarMonth');
 setCalendar(cal, { year: 2026, month: 12, range: [10, 14], today: 3, disabledBefore: 3 });
 
+const ring = await mkExt(content, 'ProgressRing', { v: 'Value=0' });   // подойдёт любой вариант
+await setRing(ring, 62, 120);
 
+const sl = await mkExt(content, 'Slider', { fill: true });
+setSlider(sl, sl.width, 70);                                          // ширина после FILL, процент 0..100
 
 const row = await mkRow(panel, { title: 'Неверно: вопрос 4', subtitle: 'Ваш ответ: 12', lead: '50:80' /* Close Circle: нужен ID иконки */, time: '1/2' });
 await setLeadTone(row, 'error');
