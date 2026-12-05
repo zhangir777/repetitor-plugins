@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0 — 2026-12-06
+- Компоненты переделаны под «Пластилин 2.0»: 51 компонент на 8 страницах (навигация, кнопки, поля, карточки, расписание, чат, профиль, состояния), 26 иконок, страницы документации.
+- keys.md, tokens.md, icons.md обновлены под новые ID и свойства.
+- prelude.js: хелперы mk, retext, icon, mkScreen; flow.js: флоу в формате преподавателя (mkBoard, mkRow, mkStep, mkArrow, darkCopy); audit.js: проверка доски.
+- SKILL.md и snippets.md переписаны: правила, подводные камни и рецепты проверены на 3 тестовых флоу (страница «Flow examples (v3.0.0)»).
+
 ## 2.0.0 — 2026-12-05
 - Стиль «Пластилин 2.0»: фиолетовый CTA (белый текст в Light), Rubik Bold (заголовки) + Nunito (текст), радиусы sm 16 / md 24 / lg 32 / xl 36 / 2xl 56.
 - Новые токены: tile/*, text/on-tile, streak/bg, chip/*, seg/*, bubble/*, pill/*, surface/raised, effect/shadow; эффект-стили Shadow/Card, Raised, Float (тени вместо рамок).

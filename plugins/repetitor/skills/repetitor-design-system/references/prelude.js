@@ -1,172 +1,130 @@
-// Пролог для каждого вызова use_figma (v2.0.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
-// Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkSpring, mkExt (+ карта EXT: компоненты страницы Extended). Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
-const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
-const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
-const bindStroke = (n, v, w = 1) => { n.strokes = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; n.strokeWeight = w; };
-const bindNum = (n, field, v) => n.setBoundVariable(field, v);
-const style = (t, hash) => t.setTextStyleIdAsync(hash.startsWith('S:') ? hash : 'S:' + hash + ',');
+// prelude v3.0.0 — «Пластилин 2.0». Paste at the top of EVERY use_figma call.
+// File: «Репетитор рядом» udpcHLKVTTYt66l2tiW2AU. Fonts: Rubik (headings) + Nunito (text). No Inter.
+
+// ---- Colour variables (collection 229:8056, modes Light 229:8 / Dark 229:9) ----
+const COLORS_COLLECTION = 'VariableCollectionId:229:8056', MODE_LIGHT = '229:8', MODE_DARK = '229:9';
+const C = {
+  bg:'229:8057', surface:'229:8058', surface2:'229:8059', text:'229:8060', muted:'229:8061', line:'229:8062',
+  accent:'229:8063', onA:'229:8064', accent2:'229:8065', accent3:'229:8066', accent4:'229:8067', accent5:'229:8068',
+  onT:'229:8069', shadow:'229:8070', success:'229:8071', danger:'229:8072', skel:'229:8073', scrim:'229:8074',
+  chipOn:'232:774', chipOnTx:'232:775', chipOff:'232:776', chipOffTx:'232:777', pill:'232:778', pillTx:'232:779',
+  bubIn:'232:780', aiBg:'232:781', lessonBg:'232:782', lessonTx:'232:783', segBg:'241:818', segOn:'241:819', segOnTx:'241:820',
+};
+// ---- Size variables (collection 293:1900) ----
+const SP = {2:'293:1915',4:'293:1916',6:'293:1917',7:'293:1918',8:'293:1919',10:'293:1920',12:'293:1921',13:'293:1922',
+  14:'293:1923',16:'293:1924',18:'293:1925',20:'293:1926',26:'293:1927',30:'293:1928',34:'293:1929'};
+const R = {2:'293:1901',4:'293:1902',6:'293:1903',12:'293:1904',16:'293:1905',20:'293:1906',22:'293:1907',24:'293:1908',
+  26:'293:1909',28:'293:1910',32:'293:1911',36:'293:1912',56:'293:1913',full:'293:1914'};
+// ---- Text styles (id = 'S:'+key+',') ----
+const S = {
+  Display:'601a18d5c7fba4a5857787b5c5c922d4146d65a5', H1:'cbb6fe7a86cb4a2ac3a2640f12edc1f8674727dc',
+  H2:'e09faed3b5c8a8c12490f4ecb7e8c56030385ac7', H3:'3a6c3eae83a78addab144f59191a38c74fddb590',
+  H4:'7218d394426ce0caf7b86857ebfead2c321464cb', H5:'3868206fb0fc3fb4b38530802c02f36ae24595ab',
+  H6:'82e0f8e8836f4560404ea93f68efaaeb0c4c865b', NumXL:'ea356dd8453e6c18a0a292af119cd25ce754d66f',
+  NumL:'fc5154823a89f95aecfeb6445bbef54faf57fd96', BodyL:'5af5fa059e74ca911af864e2149e884b443e63f5',
+  Paragraph:'2f6f3b047480fb569f14aeae2e3ec7d4938b8e73', BodyM:'79afa4b032a0768f3ef3fa93aecf3cadf9d0408e',
+  BodyS:'663dc3bcb6a2a527874da98df4d86b6059378d72', Caption:'bc15a28baf37261fb0108654cc894828884b97c9',
+  CaptionS:'eb2950be9dcefc4ba618a2d5ab53b2c26cabfa0e', LabelXL:'f620ea2d8a875bd99219a2b58bda48d356ba5665',
+  LabelL:'6b3f3102da1b45b92b4efdf7afa7bb5a4792622b', LabelM:'bdcf5ddfaf9421d49b6f4c50247082051bcab445',
+  LabelS:'b6b5345fa567a6f18aac4b2f7d47bd1599ce3aa3', LabelXS:'bf1dfe8e20e0a5ee4af286eab9b8dcc6b2f32ab2',
+  Label2XS:'50165370dd729e0ab0bb820c1584b2b655ab2809', Badge:'242cbc3827330b295a03f133ded180aaa85c351d',
+  ChipL:'f0105dbd533ae2290e1cbaa74d9a6543ac57c69a', Chip:'ca8237bce51b49b878ceb67fedbe0eb88b6039a4',
+  Overline:'3fa5f8313d40baa48369a50ffa78b49843e4e2e5',
+};
+const SHADOW_CARD = 'S:f63b933cba5335362302135805b8ad8d26490101,';
+// ---- Components (name -> node id). Props: see keys.md ----
+const COMP = {
+  'Tab bar':'264:101','Status bar':'264:107','Header':'268:226','Button':'265:14','Icon button':'265:57',
+  'Input':'266:43','OTP cell':'266:81','Chip':'266:110','Segmented':'266:155','Switch':'266:197','Radio':'266:222','Range slider':'266:241',
+  'Tutor card':'270:18','Next lesson':'270:59','Feature tile':'270:96','Section header':'270:124','Results bar':'270:146',
+  'Avatar':'270:187','Stat card':'270:217','Review card':'270:243','Booking tutor':'270:274','Order summary':'270:311',
+  'Payment option':'270:358','Booking details':'270:403','Bottom bar':'270:433',
+  'Day cell':'272:246','Time chip':'272:277','Month switcher':'272:301','Lesson card':'273:280','Mini stat':'273:319',
+  'Chat row':'273:23','AI chat card':'273:60','AI intro card':'273:85','Message':'273:112','File message':'273:139',
+  'Date divider':'273:163','Typing':'273:183','Composer':'273:212',
+  'Profile row':'274:237','Balance card':'274:262','Progress card':'274:287','Menu row':'274:319','Tutor hero':'274:364','Secure note':'274:397',
+  'Skeleton':'277:240','Empty state':'277:281','Error banner':'277:322','Filter sheet':'277:382','Scrim':'277:436','Page dots':'277:455','Onboarding art':'277:489',
+};
+const ICON = {
+  Home:'1:153',User:'1:156',Bell:'1:159',Message:'1:150',Book:'50:40',Star:'129:2',Heart:'24:638',Flame:'50:34',Calendar:'1:141',
+  Mic:'76:111',Globe:'50:56',Search:'1:114',Filter:'24:603',Plus:'1:111',More:'24:606',Settings:'50:66',Phone:'38:4',Lock:'24:618',
+  ArrowLeft:'1:129',ArrowRight:'1:126',ArrowUpRight:'24:635',ChevronRight:'1:132',ChevronDown:'1:135',Card:'24:647',Wallet:'24:653',Info:'24:659',
+};
+const DS_PAGES = ['1:98','264:2','265:2','266:2','270:2','272:230','273:2','274:230','277:230'];
+
+// ---- Fonts: load BEFORE any text work, cloning or mode switch ----
+await Promise.all([['Rubik','Bold'],['Nunito','Regular'],['Nunito','SemiBold'],['Nunito','ExtraBold']]
+  .map(([family, style]) => figma.loadFontAsync({ family, style })));
+
+// ---- Helpers ----
+const V = id => figma.variables.getVariableByIdAsync('VariableID:' + (C[id] || id));
+const paint = async (color, opacity = 1) =>
+  figma.variables.setBoundVariableForPaint({ type:'SOLID', color:{r:0,g:0,b:0}, opacity }, 'color', await V(color));
+const fill = async (n, color, opacity = 1) => { n.fills = [await paint(color, opacity)]; };
+const stroke = async (n, color, w = 1) => { n.strokes = [await paint(color)]; n.strokeWeight = w; };
+const sp = async (n, field, px) => n.setBoundVariable(field, await V(SP[px]));           // itemSpacing, paddingLeft...
+const pad = async (n, t, r = t, b = t, l = r) => { await sp(n,'paddingTop',t); await sp(n,'paddingRight',r); await sp(n,'paddingBottom',b); await sp(n,'paddingLeft',l); };
+const rad = async (n, px) => { const v = await V(R[px]); for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) n.setBoundVariable(f, v); };
+const style = (t, name) => t.setTextStyleIdAsync('S:' + S[name] + ',');
+async function txt(parent, chars, styleName = 'BodyM', color = 'text', width) {
+  const t = figma.createText(); await style(t, styleName); t.characters = String(chars); await fill(t, color);
+  if (parent) parent.appendChild(t);
+  if (width === 'FILL') { t.textAutoResize = 'HEIGHT'; t.layoutSizingHorizontal = 'FILL'; }
+  else if (width) { t.resize(width, t.height); t.textAutoResize = 'HEIGHT'; }
+  return t;
+}
+async function al(name, dir = 'VERTICAL', parent, gap) {   // transparent auto-layout frame, hugs content
+  const f = figma.createAutoLayout ? figma.createAutoLayout() : figma.createFrame();
+  f.layoutMode = dir; f.name = name; f.fills = []; f.clipsContent = false; f.primaryAxisSizingMode = 'AUTO'; f.counterAxisSizingMode = 'AUTO';
+  if (parent) parent.appendChild(f);
+  if (gap !== undefined) { if (SP[gap]) await sp(f, 'itemSpacing', gap); else f.itemSpacing = gap; }
+  return f;
+}
+let _dsLoaded = false;
+async function loadDS() { if (_dsLoaded) return; for (const id of DS_PAGES) await (await figma.getNodeByIdAsync(id)).loadAsync(); _dsLoaded = true; }
 const propKey = (inst, name) => Object.keys(inst.componentProperties).find(k => k === name || k.startsWith(name + '#'));
-const setProp = (inst, name, val) => inst.setProperties({ [propKey(inst, name)]: val });
-// Пластилин 2.0: Rubik (заголовки) + Nunito (текст). Inter оставлен для старых узлов без стиля.
-for (const f of [['Rubik','Bold'],['Nunito','Regular'],['Nunito','SemiBold'],['Nunito','Bold'],['Nunito','ExtraBold'],['Inter','Regular'],['Inter','Semi Bold'],['Inter','Bold']])
-  await figma.loadFontAsync({family:f[0], style:f[1]});
-// mkText(name, chars, textStyleId, colorVar?): текст со стилем и цветом (по умолчанию text/primary)
-const mkText = async (name, chars, hash, colorVar) => {   // colorVar: переменная цвета, например await V('1:41') для text/secondary (по умолчанию text/primary)
-  const t = figma.createText(); t.name = name; t.characters = chars;
-  await style(t, hash); bindFill(t, colorVar || await V('1:40')); return t;
-};
-// TAG: ID вариантов Tag для ListRow (tagV) и swapComponent: TAG.Primary, TAG.Success, TAG.Warning, TAG.Error, TAG.Neutral. Других ID нет, не угадывай по соседним.
-const TAG = { Neutral: '3:138', Primary: '3:140', Success: '3:142', Warning: '3:144', Error: '3:146' };
-// mkIconButton(parent, { icon: ID компонента-иконки, label, tone }): круглая кнопка 56 с иконкой и подписью Caption под ней (звонок, плеер, быстрые действия).
-// tone: 'default' (surface/muted, иконка text/primary) | 'accent' (accent/default, иконка text/on-accent) | 'danger' (status/error-bg, рамка и иконка status/error: завершить, удалить). Касание 56 ≥ 44.
-const mkIconButton = async (parent, { icon, label, tone = 'default', size = 56 } = {}) => {
-  const col = figma.createAutoLayout('VERTICAL'); col.name = 'icon-button'; col.fills = []; col.counterAxisAlignItems = 'CENTER';
-  bindNum(col, 'itemSpacing', await V('1:67')); parent.appendChild(col);
-  const c = figma.createAutoLayout('HORIZONTAL'); c.name = 'circle'; c.resize(size, size);
-  c.primaryAxisSizingMode = 'FIXED'; c.counterAxisSizingMode = 'FIXED'; c.primaryAxisAlignItems = 'CENTER'; c.counterAxisAlignItems = 'CENTER';
-  bindFill(c, await V(tone === 'accent' ? '1:52' : tone === 'danger' ? '1:60' : '1:49'));
-  if (tone === 'danger') bindStroke(c, await V('1:59'));
-  for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(c, f, await V('1:79'));
-  col.appendChild(c);
-  const ic = (await figma.getNodeByIdAsync(icon)).createInstance(); c.appendChild(ic);
-  if (tone !== 'default') { const g = ic.children[0]; g.strokes = [figma.variables.setBoundVariableForPaint(g.strokes[0], 'color', await V(tone === 'accent' ? '1:43' : '1:59'))]; }
-  if (label) col.appendChild(await mkText('label', label, '1084f84be16124808abaf3281bd8102cd8518cd7', await V(tone === 'danger' ? '1:59' : '1:41')));
-  return col;
-};
-// mkDish(parent, { title, desc, price, btn }): карточка блюда или товара: панель-строка, фото-заглушка 88, название, описание, цена и Button Secondary M. Возвращает панель.
-const mkDish = async (parent, { title, desc, price, btn = 'Добавить' } = {}) => {
-  const p = await mkPanel(parent, { dir: 'HORIZONTAL' });
-  const ph = figma.createAutoLayout('VERTICAL'); ph.name = 'photo'; ph.resize(88, 88); ph.primaryAxisSizingMode = 'FIXED'; ph.counterAxisSizingMode = 'FIXED';
-  ph.primaryAxisAlignItems = 'CENTER'; ph.counterAxisAlignItems = 'CENTER'; bindFill(ph, await V('1:49'));
-  for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(ph, f, await V('1:77'));
-  p.appendChild(ph); ph.appendChild((await figma.getNodeByIdAsync('30:920')).createInstance());
-  const col = figma.createAutoLayout('VERTICAL'); col.name = 'info'; col.fills = []; bindNum(col, 'itemSpacing', await V('1:67'));
-  p.appendChild(col); col.layoutSizingHorizontal = 'FILL';
-  col.appendChild(await mkText('title', title, 'b9d13252941f9b32b2e283de3f3229d3fe75929f'));
-  if (desc) { const d = await mkText('desc', desc, '1084f84be16124808abaf3281bd8102cd8518cd7', await V('1:41')); col.appendChild(d); d.textAutoResize = 'HEIGHT'; d.layoutSizingHorizontal = 'FILL'; }
-  const row = figma.createAutoLayout('HORIZONTAL'); row.name = 'buy'; row.fills = []; row.counterAxisAlignItems = 'CENTER'; row.primaryAxisAlignItems = 'SPACE_BETWEEN';
-  col.appendChild(row); row.layoutSizingHorizontal = 'FILL';
-  row.appendChild(await mkText('price', price, 'b9d13252941f9b32b2e283de3f3229d3fe75929f'));
-  const b = (await figma.getNodeByIdAsync('2:137')).children.find(c => c.name === 'Variant=Secondary, State=Default, Size=M').createInstance(); row.appendChild(b); setProp(b, 'Label', btn);
-  return p;
-};
-// mkTabBar(parent, active 0..3, [{label, iconId} x4]): нижняя навигация с подписями и иконками под продукт
-const mkTabBar = async (parent, active /* 0..3 */, tabs /* [{label, iconId}] x4 */) => {
-  const set = await figma.getNodeByIdAsync('4:91');
-  const names = ['Home', 'Search', 'Messages', 'Profile'];   // служебные имена = вкладки 1..4
-  const inst = set.children.find(c => c.name === 'Active=' + names[active]).createInstance();
-  parent.appendChild(inst); inst.layoutSizingHorizontal = 'FILL';
-  for (let i = 0; i < 4; i++) {
-    const tab = inst.findOne(n => n.name === 'tab-' + names[i]);
-    tab.findOne(n => n.name === 'label').characters = tabs[i].label;
-    tab.findOne(n => n.name === 'icon').swapComponent(await figma.getNodeByIdAsync(tabs[i].iconId));
+// mk('Button', {Вид:'Secondary', Текст:'Отмена'}, parent, 'FILL') -> instance. Icon props take ICON names.
+async function mk(name, props = {}, parent, sizing) {
+  await loadDS();
+  const c = await figma.getNodeByIdAsync(COMP[name]); if (!c) throw new Error('No DS component ' + name);
+  const inst = (c.type === 'COMPONENT_SET' ? c.defaultVariant : c).createInstance();
+  if (parent) parent.appendChild(inst);
+  const set = {};
+  for (const [k, v] of Object.entries(props)) {
+    const key = propKey(inst, k); if (!key) throw new Error(name + ': no prop ' + k);
+    set[key] = (inst.componentProperties[key].type === 'INSTANCE_SWAP' && ICON[v]) ? ICON[v] : v;
   }
+  try { if (Object.keys(set).length) inst.setProperties(set); }
+  catch (e) { inst.remove(); throw new Error(name + ' ' + JSON.stringify(props) + ': ' + e.message +
+    (c.type === 'COMPONENT_SET' ? ' | variants: ' + c.children.map(v => v.name).join(' ; ') : '')); }
+  if (sizing === 'FILL' && parent && parent.layoutMode && parent.layoutMode !== 'NONE') inst.layoutSizingHorizontal = 'FILL';
   return inst;
-};
-// mkHeader(parent, title, { back, actionIconId }): шапка; действие включено по умолчанию, поэтому выключается явно
-const mkHeader = async (parent, title, { back = true, actionIconId = null } = {}) => {
-  const h = (await figma.getNodeByIdAsync('4:17')).createInstance(); parent.appendChild(h); h.layoutSizingHorizontal = 'FILL';
-  setProp(h, 'Title', title); setProp(h, 'Show back', back); setProp(h, 'Show action', !!actionIconId);   // действие включено по умолчанию: выключай явно
-  if (actionIconId) h.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByIdAsync(actionIconId));
-  return h;
-};
-// mkParagraph(parent, chars, { hash, color }): абзац длинного текста (по умолчанию Body/M, text/primary), переносится по ширине FILL
-const mkParagraph = async (parent, chars, { hash = 'f11b85b6f3ae996da89c9c76db0b436fe091adb3', color } = {}) => {
-  const t = await mkText('paragraph', chars, hash, color); parent.appendChild(t); t.textAutoResize = 'HEIGHT'; t.layoutSizingHorizontal = 'FILL'; return t;
-};
-const mkSpring = parent => { const s = figma.createAutoLayout(); s.name = 'spring'; s.fills = []; parent.appendChild(s); s.layoutSizingVertical = 'FILL'; s.layoutSizingHorizontal = 'FILL'; return s; };
-// Панель-контейнер. rows = true: внутри ListRow (padding и gap space/0), иначе padding space/16 и gap space/8 (gap: '1:67' даёт space/4 для плитки статистики). Обводка добавляет 2 px к высоте.
-const mkPanel = async (parent, { rows = false, gap: gapId, dir = 'VERTICAL' } = {}) => {   // dir: 'HORIZONTAL' для карточки с фото слева (НЕ меняй layoutMode после создания: сбросятся layoutSizing)
-  const c = figma.createAutoLayout(dir); c.name = 'panel';
-  bindFill(c, await V('1:48')); bindStroke(c, await V('1:50'));
-  for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(c, f, await V('1:78'));
-  const pad = await V(rows ? '18:2' : '1:70'), gap = await V(gapId || (rows ? '18:2' : '1:68'));
-  for (const f of ['paddingLeft','paddingRight','paddingTop','paddingBottom']) bindNum(c, f, pad);
-  bindNum(c, 'itemSpacing', gap);
-  parent.appendChild(c); c.layoutSizingHorizontal = 'FILL'; return c;
-};
-// ListRow одной строкой. o: { title, subtitle, value, avatar:'АБ', lead:'50:40', tag:'Закрыт', tagV:'Primary' (имя из TAG или ID), chevron, sw:true|'on', valueTone:'success'|'error', subTone:'success'|'error' }. Tag и value вместе с длинным заголовком не помещаются: статус уноси в subtitle
-const mkRow = async (parent, o = {}) => {
-  const r = (await figma.getNodeByIdAsync('14:23')).createInstance(); parent.appendChild(r); r.layoutSizingHorizontal = 'FILL';
-  const p = { 'Show avatar#14:3': !!o.avatar, 'Show lead#50:0': !!o.lead, 'Show subtitle#14:4': o.subtitle != null, 'Show value#14:5': o.value != null,
-              'Show tag#18:0': !!o.tag, 'Show chevron#18:1': !!o.chevron, 'Show switch#18:2': !!o.sw, 'Title#14:0': o.title };
-  if (o.subtitle != null) p['Subtitle#14:1'] = o.subtitle;
-  if (o.value != null) p['Value#14:2'] = o.value;
-  if (o.lead) p['Lead icon#50:1'] = o.lead;
-  if (o.sw === 'on') p['Switch#18:3'] = '18:35';
-  if (o.time != null || o.badge != null) { p['Show meta#156:0'] = true; p['Show badge#156:2'] = o.badge != null; if (o.time != null) p['Time#156:1'] = o.time; }
-  r.setProperties(p);
-  if (o.badge != null) { const bd = r.findOne(n => n.name === 'badge'); bd.setProperties({ [propKey(bd, 'Count')]: String(o.badge) }); }
-  if (o.avatar) r.findOne(n => n.name === 'initials').characters = o.avatar;
-  for (const [k, layer] of [['valueTone', 'value'], ['subTone', 'subtitle']]) if (o[k]) bindFill(r.findOne(n => n.name === layer), await V(o[k] === 'success' ? '24:599' : '1:46'));   // цвет суммы или процента: 'success' (text/success) | 'error' (text/error)
-  if (o.tag) { const t = r.findOne(n => n.name === 'tag'); t.swapComponent(await figma.getNodeByIdAsync(TAG[o.tagV] || o.tagV || '3:138')); t.findOne(n => n.name === 'label').characters = o.tag; }
-  return r;
-};
-// mkRows(parent, [o, ...]): панель из ListRow с Divider между строками (o как в mkRow). Высота = 56·N + (N-1) + 2. Возвращает панель (на FRAME нельзя навесить свои поля); строки: panel.children.filter(n => n.name === 'ListRow').
-const mkRows = async (parent, list) => {
-  const p = await mkPanel(parent, { rows: true }), div = await figma.getNodeByIdAsync('18:38');
-  for (let i = 0; i < list.length; i++) { if (i) { const d = div.createInstance(); p.appendChild(d); d.layoutSizingHorizontal = 'FILL'; } await mkRow(p, list[i]); }
-  return p;
-};
-// mkWrap(parent): ряд с переносом для Tag или Chip, gap space/8 по обеим осям (itemSpacing и counterAxisSpacing)
-const mkWrap = async parent => {
-  const w = figma.createAutoLayout('HORIZONTAL'); w.name = 'wrap'; w.fills = []; w.layoutWrap = 'WRAP';
-  bindNum(w, 'itemSpacing', await V('1:68')); bindNum(w, 'counterAxisSpacing', await V('1:68'));
-  parent.appendChild(w); w.layoutSizingHorizontal = 'FILL'; return w;
-};
-// ProgressBar (v1.26.0): доля 0..1 через layoutGrow слоёв fill и rest (padding больше не используется)
-const setBar = (bar, pct) => { const p = Math.round(pct); bar.findOne(n => n.name === 'fill').layoutGrow = p; bar.findOne(n => n.name === 'rest').layoutGrow = 100 - p; };
-const setProgress = (inst, share) => setBar(inst, share * 100);
-// EXT: компоненты страницы Extended (187:2), см. keys.md «Расширенные компоненты». mkExt(parent, 'Имя', { v: 'Stars=3', props: { Title: 'x' }, texts: { digit: '4' }, fill: true }): экземпляр с вариантом (v = имя варианта целиком, для набора без v берётся первый), текстовыми свойствами (props) и текстом слоя по имени (texts).
-const EXT = { RatingStars:'142:9144', Rating:'142:9145', StatTile:'142:9150', RadioRow:'142:9167', Tabs:'142:9189', ReviewCard:'142:9190', BalanceCard:'144:44', BankCard:'144:48', Banner:'144:81', Toast:'144:82', Dialog:'144:87', Scrim:'144:97', BottomSheet:'144:98', Badge:'145:62', FAB:'145:63', PageDots:'145:78', StepIndicator:'145:99', DividerLabel:'145:100', AvatarStack:'145:104', Tooltip:'145:113', SkeletonLine:'145:115', SkeletonBlock:'145:116', SkeletonCircle:'145:117', ProgressRing:'145:137', Slider:'145:158', DayCell:'146:72', CalendarMonth:'146:73', Key:'146:171', Keypad:'146:172', OtpCell:'146:207', MapPlaceholder:'146:208', Accordion:'146:224', TextArea:'146:240', ButtonDanger:'146:249', BarChart:'148:108', AchievementTile:'148:144', ActionRow:'148:145', PostCard:'148:157', VideoPlayer:'148:182', PriceBlock:'148:189', HeaderLarge:'148:192', SearchFilters:'148:198', ChipIcon:'148:214', SummaryRow:'148:221', Countdown:'148:222', CartRow:'148:234', QtyControl:'148:397', SectionHeader:'38:46', AmountDisplay:'151:2450', PinField:'151:2479', TimerText:'151:2480', KeypadDecimal:'151:2483', IconButton:'151:2527', ToastSuccess:'151:2528', ToastError:'151:2533', AvatarXL:'152:161', CommentRow:'152:163', ProfileHeader:'152:177', Composer:'152:184', SpecialistCard:'152:191', CheckboxRow:'152:213', InputPrefix:'152:214', BottomSheetActions:'152:219', ButtonDangerOutline:'153:178', PhotoPlaceholder:'153:187', ProductCard:'153:220', PromoRow:'153:223', WeekStrip:'156:15249', LogoBlock:'156:15244', CourseCard:'158:15505', MessageInput:'96:42', NewsCard:'100:70', GroupHeader:'164:18629', SliderField:'164:18632', TicketCard:'164:18641', Quote:'172:243', EventCard:'172:248', JobCard:'172:257', ExerciseRow:'172:270', BigTimer:'172:277', BottomBar:'172:280', TrackRow:'179:212', MiniPlayer:'179:223', PlayerControls:'179:236', RideCard:'179:252', ReceiptRow:'179:261', StoryItem:'179:267', LessonRow:'183:241', CertificateRow:'183:242', PayButton:'183:252', AmenityItem:'183:254', FilterButton:'183:259', DateRange:'183:264', PhotoCarousel:'183:275', CardForm:'183:286' };
-const mkExt = async (parent, name, { v, props, texts, fill = false } = {}) => {
-  let n = await figma.getNodeByIdAsync(EXT[name]);
-  if (!n) throw new Error('EXT: нет компонента ' + name + ' (нужен файл udpcHLKVTTYt66l2tiW2AU)');
-  if (n.type === 'COMPONENT_SET') { n = v ? (n.children.find(c => c.name === v) || n.children.find(c => c.name.includes(v))) : n.defaultVariant; if (!n) throw new Error('EXT: нет варианта ' + v + ' у ' + name); }
-  const NEEDS = /^(SummaryRow|Countdown|CartRow|ReviewCard|PostCard|CommentRow|SpecialistCard)$/;
-  if (NEEDS.test(name) && !Object.keys(props || {}).length && !Object.keys(texts || {}).length) throw new Error('EXT: ' + name + ' без props/texts оставит текст-заглушку');
-  const i = n.createInstance(); parent.appendChild(i); i.name = name;
-  for (const k in (props || {})) { const pk = propKey(i, k); if (!pk) throw new Error('EXT: у ' + name + ' нет свойства ' + k); i.setProperties({ [pk]: props[k] }); }
-  for (const k in (texts || {})) { const ts = i.findAll(x => x.type === 'TEXT' && x.name === k); if (!ts.length) throw new Error('EXT: у ' + name + ' нет слоя ' + k); const vals = Array.isArray(texts[k]) ? texts[k] : [texts[k]]; vals.forEach((s, j) => { if (!ts[j]) throw new Error('EXT: у ' + name + ' слоёв ' + k + ' меньше ' + vals.length); ts[j].characters = s; }); }
-  if (fill) i.layoutSizingHorizontal = 'FILL';
-  return i;
-};
-
-// Календарь любого месяца (v1.24.0): CalendarMonth имеет 42 ячейки day-1..42 и свойство Show 6th week. range: [с, по] для диапазона дат.
-const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-const setCalendar = (cal, { year, month, selected = [], range = null, today = 0, disabledBefore = 0, title } = {}) => {
-  const off = (new Date(year, month - 1, 1).getDay() + 6) % 7, days = new Date(year, month, 0).getDate();
-  cal.setProperties({ [propKey(cal, 'Month')]: title || (MONTHS[month - 1] + ' ' + year), [propKey(cal, 'Show 6th week')]: off + days > 35 });
-  const cells = cal.findAll(n => n.type === 'INSTANCE' && /^day-\d+$/.test(n.name)).sort((a, b) => +a.name.slice(4) - +b.name.slice(4));
-  cells.forEach((c, i) => {
-    const d = i - off + 1, on = d >= 1 && d <= days;
-    c.opacity = on ? 1 : 0;
-    const st = !on ? 'Default' : range && d === range[0] ? 'RangeStart' : range && d === range[1] ? 'RangeEnd' : range && d > range[0] && d < range[1] ? 'RangeMid' : selected.includes(d) ? 'Selected' : d === today ? 'Today' : d < disabledBefore ? 'Disabled' : 'Default';
-    c.setProperties({ [propKey(c, 'Label')]: on ? String(d) : ' ', State: st });
-  });
-};
-// Полоса недели (WeekStrip): days = 7 чисел, selectedIdx / todayIdx = индекс 0..6
-const setWeek = (strip, days, { selectedIdx = -1, todayIdx = -1 } = {}) => {
-  strip.findAll(n => /^col-\d+$/.test(n.name)).forEach((col, i) => {
-    const d = col.findOne(n => /^day-/.test(n.name));
-    d.setProperties({ [propKey(d, 'Label')]: String(days[i]), State: i === selectedIdx ? 'Selected' : i === todayIdx ? 'Today' : 'Default' });
-  });
-};
-
-// Круг процента (ProgressRing): любой процент и размер; берёт вариант Value=50 или любой другой экземпляр. Шрифты загружены выше.
-const setRing = async (ring, pct, size) => {
-  if (size) ring.resize(size, size);
-  const arc = ring.findOne(n => n.name === 'arc'), lab = ring.findOne(n => n.name === 'label');
-  arc.arcData = { ...arc.arcData, startingAngle: -Math.PI / 2, endingAngle: -Math.PI / 2 + 2 * Math.PI * pct / 100 };
-  lab.characters = Math.round(pct) + '%';
-  if (size >= 96) { const h2 = (await figma.getLocalTextStylesAsync()).find(s => s.name === 'Heading/H2'); await lab.setTextStyleIdAsync(h2.id); }
-};
-// Слайдер: ширина w и процент 0..100 (дочерние кадры в экземпляре не ресайзятся, поэтому значение задаётся через layoutGrow заливки и остатка)
-const setSlider = (sl, w, pct) => { sl.resize(w, 24); sl.findOne(n => n.name === 'fill').layoutGrow = Math.round(pct); sl.findOne(n => n.name === 'rest').layoutGrow = 100 - Math.round(pct); };
-// Цвет круга иконки ListRow по смыслу: 'error' | 'success' | 'warning' | 'default'
-const setLeadTone = async (row, tone) => {
-  const m = { error: ['1:60', '1:59'], success: ['1:62', '1:61'], warning: ['1:64', '1:63'], default: ['1:55', '1:40'] }[tone];
-  const lead = row.findOne(n => n.name === 'lead'), g = lead.findOne(n => n.name === 'glyph');
-  bindFill(lead, await V(m[0]));
-  g.strokes = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', await V(m[1]))];
-};
+}
+// Change a text layer that has no component property: retext(inst, 'Айгерим Касымова', 'Данияр С.')
+async function retext(node, from, to) {
+  const all = node.findAll(n => n.type === 'TEXT');
+  const t = all.find(n => n.characters.startsWith(from)) || (all.length === 1 ? all[0] : null);  // single text: any default
+  if (!t) throw new Error('retext: "' + from + '" not found in ' + node.name + ' | texts: ' + all.map(n => n.characters).join(' ; '));
+  for (const f of t.getRangeAllFontNames(0, t.characters.length)) await figma.loadFontAsync(f);
+  t.characters = to; return t;
+}
+async function icon(name, parent, size = 24) {
+  await loadDS(); const i = (await figma.getNodeByIdAsync(ICON[name])).createInstance();
+  i.resize(size, size); if (parent) parent.appendChild(i); return i;
+}
+// Mobile screen 390x844: deco blobs + Status bar + body (pad 8/20/20/20, gap 16) + Tab bar (tab=null -> no tab bar).
+async function mkScreen(parent, { name = 'Screen', tab = 'Главная' } = {}) {
+  const s = figma.createFrame(); s.name = name; if (parent) parent.appendChild(s);
+  s.layoutMode = 'VERTICAL'; s.resize(390, 844); s.primaryAxisSizingMode = 'FIXED'; s.counterAxisSizingMode = 'FIXED';
+  s.clipsContent = true; s.cornerRadius = 0; await fill(s, 'bg');
+  for (const [w, x, y, col, op] of [[200,250,-70,'accent4',0.35],[140,-50,540,'accent3',0.3]]) {
+    const e = figma.createEllipse(); e.name = 'deco'; s.appendChild(e); e.layoutPositioning = 'ABSOLUTE';
+    e.resize(w, w); e.x = x; e.y = y; await fill(e, col, op);
+  }
+  await mk('Status bar', {}, s);
+  const body = await al('body', 'VERTICAL', s, 16);
+  body.layoutSizingHorizontal = 'FILL'; body.layoutSizingVertical = 'FILL'; await pad(body, 8, 20, 20, 20);
+  if (tab) await mk('Tab bar', { 'Вкладка': tab }, s);
+  return { screen: s, body };
+}
+const ids = [];                          // push created ids, return { ids } at the end
