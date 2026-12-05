@@ -1,4 +1,4 @@
-// Пролог для каждого вызова use_figma (v1.32.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
+// Пролог для каждого вызова use_figma (v2.0.0). Вставь целиком в начало кода: состояние между вызовами не сохраняется.
 // Здесь всё нужное для сборки экрана: mkText, mkParagraph, mkHeader, mkTabBar, mkPanel, mkRow, mkRows, mkWrap, mkIconButton, mkDish, TAG, mkSpring, mkExt (+ карта EXT: компоненты страницы Extended). Остальные рецепты в snippets.md. Коллекция Theme НЕ узел: getVariableCollectionByIdAsync('VariableCollectionId:1:39'), не getNodeByIdAsync.
 const V = id => figma.variables.getVariableByIdAsync(id.startsWith('VariableID:') ? id : 'VariableID:' + id);
 const bindFill = (n, v) => { n.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID', color:{r:0,g:0,b:0}}, 'color', v)]; };
@@ -7,9 +7,9 @@ const bindNum = (n, field, v) => n.setBoundVariable(field, v);
 const style = (t, hash) => t.setTextStyleIdAsync(hash.startsWith('S:') ? hash : 'S:' + hash + ',');
 const propKey = (inst, name) => Object.keys(inst.componentProperties).find(k => k === name || k.startsWith(name + '#'));
 const setProp = (inst, name, val) => inst.setProperties({ [propKey(inst, name)]: val });
-await figma.loadFontAsync({family:'Inter', style:'Regular'});
-await figma.loadFontAsync({family:'Inter', style:'Semi Bold'});
-await figma.loadFontAsync({family:'Inter', style:'Bold'});
+// Пластилин 2.0: Rubik (заголовки) + Nunito (текст). Inter оставлен для старых узлов без стиля.
+for (const f of [['Rubik','Bold'],['Nunito','Regular'],['Nunito','SemiBold'],['Nunito','Bold'],['Nunito','ExtraBold'],['Inter','Regular'],['Inter','Semi Bold'],['Inter','Bold']])
+  await figma.loadFontAsync({family:f[0], style:f[1]});
 // mkText(name, chars, textStyleId, colorVar?): текст со стилем и цветом (по умолчанию text/primary)
 const mkText = async (name, chars, hash, colorVar) => {   // colorVar: переменная цвета, например await V('1:41') для text/secondary (по умолчанию text/primary)
   const t = figma.createText(); t.name = name; t.characters = chars;
@@ -153,7 +153,7 @@ const setWeek = (strip, days, { selectedIdx = -1, todayIdx = -1 } = {}) => {
   });
 };
 
-// Круг процента (ProgressRing): любой процент и размер; берёт вариант Value=50 или любой другой экземпляр. Шрифт Inter Regular должен быть загружен.
+// Круг процента (ProgressRing): любой процент и размер; берёт вариант Value=50 или любой другой экземпляр. Шрифты загружены выше.
 const setRing = async (ring, pct, size) => {
   if (size) ring.resize(size, size);
   const arc = ring.findOne(n => n.name === 'arc'), lab = ring.findOne(n => n.name === 'label');

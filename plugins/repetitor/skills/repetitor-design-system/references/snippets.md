@@ -1,4 +1,4 @@
-# Сниппеты для use_figma (v1.32.0)
+# Сниппеты для use_figma (v2.0.0)
 
 Копируй в начало скрипта. Весь код рассчитан на `use_figma` (top-level await, `return`). ID переменных и стилей см. `tokens.md`.
 
@@ -6,7 +6,7 @@
 
 Хелперы лежат одним файлом `references/prelude.js`: вставляй его в начало каждого вызова целиком, дальше пиши только логику экрана.
 
-Эти хелперы уже есть в `prelude.js`: V, bindFill, bindStroke, bindNum (поля `paddingLeft`, `itemSpacing`, `topLeftRadius` …), style, propKey, setProp, загрузка шрифтов Inter Regular, Semi Bold, Bold.
+Эти хелперы уже есть в `prelude.js`: V, bindFill, bindStroke, bindNum (поля `paddingLeft`, `itemSpacing`, `topLeftRadius` …), style, propKey, setProp, загрузка шрифтов Rubik Bold, Nunito Regular/SemiBold/Bold/ExtraBold.
 
 ## Текст со стилем и цветом
 
@@ -21,7 +21,7 @@ const card = figma.createAutoLayout('VERTICAL');
 card.name = 'card';
 bindFill(card, await V('1:48'));            // surface/card
 bindStroke(card, await V('1:50'));          // border/default
-for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(card, f, await V('1:78')); // radius/16
+for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) bindNum(card, f, await V('1:78')); // radius/lg (32)
 for (const f of ['paddingLeft','paddingRight','paddingTop','paddingBottom']) bindNum(card, f, await V('1:70'));            // space/16
 bindNum(card, 'itemSpacing', await V('1:68'));                                                                            // space/8
 parent.appendChild(card); card.layoutSizingHorizontal = 'FILL';
@@ -47,7 +47,7 @@ setProp(btn, 'Label', 'Войти');
 ## Переопределение вложенного текста / иконки
 
 ```js
-inst.findOne(n => n.name === 'initials').characters = 'МГ';       // шрифт Inter загружен выше
+inst.findOne(n => n.name === 'initials').characters = 'МГ';       // шрифты загружены выше
 inst.findOne(n => n.name === 'icon-action').swapComponent(await figma.getNodeByIdAsync('1:114'));
 // Перекраска иконки (проверено, работает на экземпляре; после присвоения перечитай boundVariables, чтобы убедиться):
 const g = icon.children[0];   // слой glyph

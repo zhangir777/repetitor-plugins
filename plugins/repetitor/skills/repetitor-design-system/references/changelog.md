@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 — 2026-12-05
+- Стиль «Пластилин 2.0»: фиолетовый CTA (белый текст в Light), Rubik Bold (заголовки) + Nunito (текст), радиусы sm 16 / md 24 / lg 32 / xl 36 / 2xl 56.
+- Новые токены: tile/*, text/on-tile, streak/bg, chip/*, seg/*, bubble/*, pill/*, surface/raised, effect/shadow; эффект-стили Shadow/Card, Raised, Float (тени вместо рамок).
+- Новый компонент StreakBadge (247:155, Extended). TabBar плавающий; выбранные состояния без чёрного.
+- tokens.md переписан; prelude.js грузит Rubik/Nunito; SKILL.md: новые правила Пластилин 2.0, правило 6 о цвете текста на CTA.
+
 ## 1.32.0 — 2026-12-05
 - Режим флоу по умолчанию: новый references/flow.js (mkFlow, mkFlowRow, mkScreen, mkStep, mkArrow, fitFlow). Каждый шаг — пара Dark слева / Light справа, подписи кадров сверху, заметка ⓘ под парой, синие стрелки 4px с подписями (вперёд, назад петлёй, на следующий ряд).
 - Вернули 85 расширенных компонентов из _Archive в skill (keys.md, prelude.js EXT, snippets.md): сайты получаются разнообразнее. Правило: в флоу ≥3 разных mkExt.
