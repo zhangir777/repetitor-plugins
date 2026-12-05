@@ -93,7 +93,7 @@ URL: https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU
 | Selected | 38:41 | 78be072a321424c9e396d49d063ebd3ba01ef6d5 |
 | Disabled | 38:43 | 923bc015e0608ad3e57ae4d310d612a4c7d76dda |
 
-Default: фон surface/card и рамка border/strong; Selected: синий accent/default, белый текст; Disabled: серый фон, текст disabled. Слой текста `label`.
+Default: фон chip/off, текст chip/off-text, тень Shadow/Card; Selected: фон chip/on, текст chip/on-text (без чёрного); Disabled: серый фон, текст disabled. Слой текста `label`.
 
 ### SectionHeader (component 38:46, key `98928565fa6d9ede00ac9a9d81227fdaa6dcfa6c`)
 358×28. Заголовок H3 слева, действие Label/M цветом text/link справа. Свойства: `Title#38:4`, `Action#38:5` (TEXT), `Show action#38:6` BOOLEAN (true). Растягивать FILL.
@@ -139,7 +139,7 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 Линейный индикатор 358×8: трек surface/muted, заливка accent/default, radius/full. Auto-layout, заливка = слой `fill` (FILL), по умолчанию 50%. Доля: `setBar(bar, pct)` из prelude.js (слои `fill` и `rest`, layoutGrow = pct и 100−pct; старый padding-приём не используется). Размер слоёв в экземпляре не меняется (ограничение API), layoutGrow меняется.
 
 ### Option (set 50:823, key `75ab09798247d251c9331a556eb6751c4037589e`)
-Вариант ответа квиза или выбор одного из списка. 358×56, radius/12, подпись Body/M. Свойства: `Label#50:2` TEXT, `Show icon#161:1` BOOLEAN + `Icon#161:6` INSTANCE_SWAP (иконка слева), `Show description#161:11` BOOLEAN + `Description#161:16` TEXT (вторая строка Caption); при пояснении высота растёт до ~64. Для плана, способа оплаты, периодичности. Варианты `State=<S>`:
+Вариант ответа квиза или выбор одного из списка. 358×56, radius/sm, подпись Body/M. Свойства: `Label#50:2` TEXT, `Show icon#161:1` BOOLEAN + `Icon#161:6` INSTANCE_SWAP (иконка слева), `Show description#161:11` BOOLEAN + `Description#161:16` TEXT (вторая строка Caption); при пояснении высота растёт до ~64. Для плана, способа оплаты, периодичности. Варианты `State=<S>`:
 
 | State | ID | key | Вид |
 |---|---|---|---|
@@ -151,7 +151,7 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 Растягивать FILL. Вариант меняют заменой экземпляра: `inst.swapComponent(opt.children.find(c => c.name === 'State=Correct'))`.
 
 ### PlanCard (set 50:857, key `9931e799e4626ec4fbcccf79268fb3c6c6ddf80a`)
-Тариф подписки. 358×80, radius/16. Свойства: `Title#50:22`, `Price#50:25`, `Period#50:28` (TEXT), `Show badge#50:31` (BOOLEAN, true). Варианты `State=<S>`:
+Тариф подписки. 358×80, radius/md. Свойства: `Title#50:22`, `Price#50:25`, `Period#50:28` (TEXT), `Show badge#50:31` (BOOLEAN, true). Варианты `State=<S>`:
 
 | State | ID | key |
 |---|---|---|
@@ -196,7 +196,7 @@ Default: фон surface/card и рамка border/strong; Selected: синий a
 | Scrim | 144:97 | 02583b24de1f0adb99943f9817fa9863273c5290 | 390×844, text/primary 50% (под Dialog и BottomSheet) |
 | BottomSheet | 144:98 | 9c560fb74e919ec86c7f345a74e0926c5f804740 | 390, слой `content`, кнопка `btn-primary`, `Title`, `Show button` |
 | Badge | 145:62 | 66e0d24245b3ec510677b552abaa12875ec6053e | `Tone=Accent/Error/Neutral`, текст в слое `count` |
-| FAB | 145:63 | 308b9a1488aca591599c7678e988b708f4e32b86 | оранжевая CTA 56, `Icon` (INSTANCE_SWAP, по умолчанию Plus) |
+| FAB | 145:63 | 308b9a1488aca591599c7678e988b708f4e32b86 | фиолетовая CTA 56 (иконка text/on-cta), `Icon` (INSTANCE_SWAP, по умолчанию Plus) |
 | PageDots | 145:78 | 34f1e3ea13a76074d92b217dfd57f794d5eb0ebf | `Active=1..3` |
 | StepIndicator | 145:99 | 444df641d165d1891b4a7a4d64cb4ed131171be7 | `Step=1..4` |
 | DividerLabel | 145:100 | 008a8134aaa0e8bd278a6f1540880e1be3888d7c | `Label` («или», «сегодня») |

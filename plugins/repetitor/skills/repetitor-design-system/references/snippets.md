@@ -85,7 +85,7 @@ dark.setExplicitVariableModeForCollection(theme, '1:2');
 // Ряд «иконка + текст» (адрес, удобство): HORIZONTAL, counterAxisAlignItems='CENTER', gap space/8; иконка 24 (swap), текст Body/S или Caption, цвет text/secondary.
 // Строка «цена + период»: HORIZONTAL, counterAxisAlignItems='MAX' (по базовой линии), gap space/4: цена Heading/H3 + период Caption text/secondary.
 // Две пружины для центра: mkSpring до и после блока (EmptyState), кнопку ставь после нижней.
-// Фото-заглушка: auto-layout VERTICAL по центру, fill surface/muted, radius/16 (миниатюра radius/12), внутри экземпляр Image 24; размеры 358×200 или 88×88.
+// Фото-заглушка: auto-layout VERTICAL по центру, fill surface/muted, radius/md (миниатюра radius/sm), внутри экземпляр Image 24; размеры 358×200 или 88×88.
 ```
 
 ## ListingCard
@@ -142,7 +142,7 @@ setProp(es, 'Icon', '1:141');   // id иконки Calendar
 ## Плитка статистики и карточка проекта (без компонента)
 
 Хелперы те же (`createAutoLayout`, `bindFill`, `bindStroke`, `bindNum`, привязка текста и стиля из раздела «Текст со стилем и цветом»). Структура проверена на экранах раунда 9.
-- StatTile: `mkPanel(parent, { gap: '1:67' })` (VERTICAL, padding space/16, gap space/4, radius/16, fill surface/card, рамка border/default); внутри число Heading/H1 с цветом text/link, подпись Caption text/secondary. Две плитки в ряд: HORIZONTAL, gap space/8, обе FILL.
+- StatTile: `mkPanel(parent, { gap: '1:67' })` (VERTICAL, padding space/16, gap space/4, radius/md, fill surface/card, тень Shadow/Card вместо рамки); внутри число Heading/H1 с цветом text/link, подпись Caption text/secondary. Две плитки в ряд: HORIZONTAL, gap space/8, обе FILL.
 - ProjectCard: card как выше (gap space/12); сверху ряд: иконка (Folder) в круге 32 accent/subtle, название Label/M (FILL), счётчик Caption text/secondary; снизу ProgressBar. Сначала `layoutSizingHorizontal='FILL'` у ProgressBar, потом `setProgress` (ширина считается от `inst.width`).
 - Строка задачи: HORIZONTAL, gap space/12, counterAxisAlignItems CENTER, высота 56; Checkbox, текст Body/M FILL (выполнено: цвет text/disabled), справа Tag или время Caption.
 
@@ -163,7 +163,7 @@ PlanCard: вариант Default 50:841; свойства `Title`, `Price`, `Per
 
 ## Обложка, строка загрузки, мини-плеер
 
-- Обложка: `figma.createFrame()` 56×56 (или 358×340), заливка surface/muted, radius/12 (крупная radius/16), внутри экземпляр `Content/Image` по центру (auto-layout CENTER/CENTER).
+- Обложка: `figma.createFrame()` 56×56 (или 358×340), заливка surface/muted, radius/sm (крупная radius/md), внутри экземпляр `Content/Image` по центру (auto-layout CENTER/CENTER).
 - Строка загрузки: панель-контейнер (VERTICAL, padding space/16 по бокам и space/12 сверху и снизу, gap space/8), внутри ряд (обложка 40, тексты FILL, Download или Tag) и ProgressBar. FILL у ProgressBar до `setProgress`.
 - Мини-плеер: панель 358×64 над TabBar (см. таблицу в SKILL.md); в экране он стоит между content и TabBar, content короче на 72.
 
@@ -215,7 +215,7 @@ await mkParagraph(content, 'Текст абзаца…');                      /
 
 ## График-заглушка и итоговая строка
 
-Компонента графика нет. Заглушка: рамка VERTICAL высотой 200 (FILL по ширине), fill `surface/muted`, радиус `radius/16`, центрирование по обеим осям, внутри иконка Bar Chart и Caption `text/secondary` («График за 1 месяц»); над ней ряд Chip периодов в `mkWrap`. Акцент на итоговой строке ListRow («Итого»): `setTextStyleIdAsync` Heading/H3 на слоях `title` и `value` внутри экземпляра, строка остаётся 56. Цвет суммы: опции `valueTone` / `subTone` в `mkRow`.
+Компонента графика нет. Заглушка: рамка VERTICAL высотой 200 (FILL по ширине), fill `surface/muted`, радиус `radius/md`, центрирование по обеим осям, внутри иконка Bar Chart и Caption `text/secondary` («График за 1 месяц»); над ней ряд Chip периодов в `mkWrap`. Акцент на итоговой строке ListRow («Итого»): `setTextStyleIdAsync` Heading/H3 на слоях `title` и `value` внутри экземпляра, строка остаётся 56. Цвет суммы: опции `valueTone` / `subTone` в `mkRow`.
 
 ## Оверлеи, слоты, скриншоты (v1.22.0)
 
