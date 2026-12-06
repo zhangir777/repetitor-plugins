@@ -2,13 +2,15 @@
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
-const issues = { unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [] };
+const issues = { opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [] };
 const add = (k, n, why = '') => { if (issues[k].length < 15) issues[k].push(n.id + ' ' + n.name + (why ? ' · ' + why : '')); issues[k].n = (issues[k].n || 0) + 1; };
 const walk = async n => {
   if (n.type === 'INSTANCE') {                 // check the instance itself, do not dive into DS internals
     const mc = await n.getMainComponentAsync();
     const owner = mc && (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent : mc);
     if (!owner || !(dsIds.has(owner.id) || iconIds.has(owner.id))) add('foreignComponent', n, owner ? owner.name : 'missing main');
+    const mf = (mc && mc.fills) || [], f = n.fills;   // tinted fill turned solid in the instance
+    if (Array.isArray(f) && f.some((p, k) => p.opacity > ((mf[k] && mf[k].opacity) ?? (/banner|toast/i.test(n.name) ? 0.5 : 1)) + 0.01)) add('opaqueTint', n, 'remove fill override');
     return;
   }
   for (const key of ['fills', 'strokes']) {
