@@ -4,7 +4,7 @@ await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
 const PRODUCT = (() => { let p = ROOT; while (p && p.type !== 'PAGE') p = p.parent; return !!p && /^Продукт/.test(p.name); })();
 const DOMAIN = /репетит|ЕНТ|IELTS|урок|ученик|Zoom/i;   // words of the original product; flagged only on «Продукт · …» pages
-const issues = { sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [] };
+const issues = { textOnTint: [], sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [] };
 const add = (k, n, why = '') => { if (issues[k].length < 15) issues[k].push(n.id + ' ' + n.name + (why ? ' · ' + why : '')); issues[k].n = (issues[k].n || 0) + 1; };
 const walk = async n => {
   if (n.type === 'INSTANCE') {                 // check the instance itself, do not dive into DS internals
@@ -22,6 +22,10 @@ const walk = async n => {
   }
   if (n.type === 'TEXT') {
     if (PRODUCT && DOMAIN.test(n.characters)) add('foreignText', n, n.characters.slice(0, 20));
+    const vid = x => { const p = Array.isArray(x.fills) && x.fills[0]; return p && p.boundVariables && p.boundVariables.color ? p.boundVariables.color.id.replace('VariableID:', '') : ''; };
+    const TINT = [C.accent2, C.accent3, C.accent4, C.accent5];   // text on a tint must be onT (muted/text vanish in Dark)
+    let a = n.parent; while (a && a.type !== 'PAGE' && !vid(a)) a = a.parent;
+    if (a && TINT.includes(vid(a)) && [C.muted, C.text].includes(vid(n))) add('textOnTint', n, 'use onT');
     if (!n.textStyleId || n.textStyleId === figma.mixed) add('noTextStyle', n, n.characters.slice(0, 20));
     for (const f of n.getRangeAllFontNames(0, n.characters.length)) if (!['Rubik', 'Nunito'].includes(f.family)) add('foreignFont', n, f.family);
   }

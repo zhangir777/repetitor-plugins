@@ -3,7 +3,8 @@
 ## 3.1.0 — 2026-12-06
 
 - Правки 06.12: `tint(card, i)` в prelude и правило чередования цветов карточек; аудит `sameTint`, `foreignText`;
-  Error banner под заголовком; на чужом продукте retext всех демо-текстов.
+  Error banner под заголовком; на чужом продукте retext всех демо-текстов. Аватары строк списка чередуются;
+  текст на акцентной заливке только `onT`, аудит `textOnTint`.
 
 - +11 компонентов (всего 62): Text field, Password field, Link, Checkbox, Or divider, Resend code,
   Password strength, Rating (страница 266:2); Toast, Dialog, Notification row (277:230).
