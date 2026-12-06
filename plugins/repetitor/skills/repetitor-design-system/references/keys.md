@@ -81,7 +81,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Filter sheet | 277:382 | — | 390×608, absolute at bottom (y=236) over Scrim |
 | Scrim | 277:436 | — | 390×844, absolute (x=0,y=0) |
 | Page dots | 277:455 | — | 52×8 |
-| Onboarding art | 277:489 | — | 350×360 |
+| Onboarding art | 277:489 | — (демо-тексты: инициалы, имя, рейтинг, отзывы, 2 строки, 2 наклейки; другой продукт: retext ВСЕ) | 350×360 |
 
 ## Forms: login and account (page 266:2, added in 3.1.0)
 | Name | id | Props | Size | Notes |

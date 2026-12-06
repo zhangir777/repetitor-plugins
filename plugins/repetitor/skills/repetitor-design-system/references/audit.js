@@ -2,7 +2,9 @@
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
-const issues = { opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [] };
+const PRODUCT = (() => { let p = ROOT; while (p && p.type !== 'PAGE') p = p.parent; return !!p && /^Продукт/.test(p.name); })();
+const DOMAIN = /репетит|ЕНТ|IELTS|урок|ученик|Zoom/i;   // words of the original product; flagged only on «Продукт · …» pages
+const issues = { foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [] };
 const add = (k, n, why = '') => { if (issues[k].length < 15) issues[k].push(n.id + ' ' + n.name + (why ? ' · ' + why : '')); issues[k].n = (issues[k].n || 0) + 1; };
 const walk = async n => {
   if (n.type === 'INSTANCE') {                 // check the instance itself, do not dive into DS internals
@@ -10,6 +12,7 @@ const walk = async n => {
     const owner = mc && (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent : mc);
     if (!owner || !(dsIds.has(owner.id) || iconIds.has(owner.id))) add('foreignComponent', n, owner ? owner.name : 'missing main');
     const mf = (mc && mc.fills) || [], f = n.fills;   // tinted fill turned solid in the instance
+    if (PRODUCT) for (const t of n.findAllWithCriteria({ types: ['TEXT'] })) if (DOMAIN.test(t.characters)) add('foreignText', t, t.characters.slice(0, 20) + ' (retext)');
     if (Array.isArray(f) && f.some((p, k) => p.opacity > ((mf[k] && mf[k].opacity) ?? (/banner|toast/i.test(n.name) ? 0.5 : 1)) + 0.01)) add('opaqueTint', n, 'remove fill override');
     return;
   }
@@ -18,6 +21,7 @@ const walk = async n => {
     arr.forEach(p => { if (p.type === 'SOLID' && p.visible !== false && !(p.boundVariables && p.boundVariables.color)) add('unboundColor', n, key); });
   }
   if (n.type === 'TEXT') {
+    if (PRODUCT && DOMAIN.test(n.characters)) add('foreignText', n, n.characters.slice(0, 20));
     if (!n.textStyleId || n.textStyleId === figma.mixed) add('noTextStyle', n, n.characters.slice(0, 20));
     for (const f of n.getRangeAllFontNames(0, n.characters.length)) if (!['Rubik', 'Nunito'].includes(f.family)) add('foreignFont', n, f.family);
   }
