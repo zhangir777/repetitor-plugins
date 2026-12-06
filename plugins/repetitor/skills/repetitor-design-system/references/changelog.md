@@ -2,6 +2,9 @@
 
 ## 3.1.0 — 2026-12-06
 
+- Правки 06.12: `tint(card, i)` в prelude и правило чередования цветов карточек; аудит `sameTint`, `foreignText`;
+  Error banner под заголовком; на чужом продукте retext всех демо-текстов.
+
 - +11 компонентов (всего 62): Text field, Password field, Link, Checkbox, Or divider, Resend code,
   Password strength, Rating (страница 266:2); Toast, Dialog, Notification row (277:230).
 - +11 иконок (всего 37): Mail, Alert, CheckCircle, Key, Shield, Eye, EyeOff, Check, Close, Rotate, Timer.

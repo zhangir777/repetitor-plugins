@@ -27,7 +27,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 ## Cards (page 270:2)
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
-| Tutor card | 270:18 | Имя, Предметы, Цена | 350×212 | retext 'АК' (initials), '4.9 · 128' |
+| Tutor card | 270:18 | Имя, Предметы, Цена | 350×212 | retext 'АК' (initials), '4.9 · 128'; colour in a list: tint(card, i) |
 | Next lesson | 270:59 | Когда, Урок | 350×139 | retext 'через 21 ч', 'Zoom · 60 минут', 'Войти' |
 | Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12 |
 | Section header | 270:124 | Заголовок, Ссылка | 350×21 | |

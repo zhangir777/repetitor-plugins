@@ -64,6 +64,8 @@ const V = id => figma.variables.getVariableByIdAsync('VariableID:' + (C[id] || i
 const paint = async (color, opacity = 1) =>
   figma.variables.setBoundVariableForPaint({ type:'SOLID', color:{r:0,g:0,b:0}, opacity }, 'color', await V(color));
 const fill = async (n, color, opacity = 1) => { n.fills = [await paint(color, opacity)]; };
+const TINTS = ['accent3', 'accent4', 'accent5', 'accent2'];                     // pink, mint, sky, yellow
+const tint = (n, i) => fill(n, TINTS[i % TINTS.length]);                      // cards in a list: tint(card, index)
 const stroke = async (n, color, w = 1) => { n.strokes = [await paint(color)]; n.strokeWeight = w; };
 const sp = async (n, field, px) => n.setBoundVariable(field, await V(SP[px]));           // itemSpacing, paddingLeft...
 const pad = async (n, t, r = t, b = t, l = r) => { await sp(n,'paddingTop',t); await sp(n,'paddingRight',r); await sp(n,'paddingBottom',b); await sp(n,'paddingLeft',l); };

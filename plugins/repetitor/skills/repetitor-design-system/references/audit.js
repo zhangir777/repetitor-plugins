@@ -4,7 +4,7 @@ await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
 const PRODUCT = (() => { let p = ROOT; while (p && p.type !== 'PAGE') p = p.parent; return !!p && /^Продукт/.test(p.name); })();
 const DOMAIN = /репетит|ЕНТ|IELTS|урок|ученик|Zoom/i;   // words of the original product; flagged only on «Продукт · …» pages
-const issues = { foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [] };
+const issues = { sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [] };
 const add = (k, n, why = '') => { if (issues[k].length < 15) issues[k].push(n.id + ' ' + n.name + (why ? ' · ' + why : '')); issues[k].n = (issues[k].n || 0) + 1; };
 const walk = async n => {
   if (n.type === 'INSTANCE') {                 // check the instance itself, do not dive into DS internals
@@ -26,7 +26,12 @@ const walk = async n => {
     for (const f of n.getRangeAllFontNames(0, n.characters.length)) if (!['Rubik', 'Nunito'].includes(f.family)) add('foreignFont', n, f.family);
   }
   if (n.type === 'FRAME' && n.children && n.children.length > 2 && /card|карточ|button|кнопк/i.test(n.name)) add('detachedLook', n, 'hand-made card/button? use mk()');
-  if ('children' in n) for (const c of n.children) await walk(c);
+  if ('children' in n) {                       // cards in one list must alternate colours (tint(card, i))
+    const cards = n.children.filter(c => c.type === 'INSTANCE' && /^(Tutor card|Feature tile)$/.test(c.name));
+    const key = c => { const p = Array.isArray(c.fills) && c.fills[0]; return (p && p.boundVariables && p.boundVariables.color && p.boundVariables.color.id) || 'default'; };
+    for (let i = 1; i < cards.length; i++) if (key(cards[i]) === key(cards[i - 1])) { add('sameTint', cards[i], 'same colour as previous card: tint(card, i)'); break; }
+    for (const c of n.children) await walk(c);
+  }
 };
 await walk(ROOT);
 return Object.fromEntries(Object.entries(issues).map(([k, v]) => [k, { count: v.n || 0, examples: v }]));
