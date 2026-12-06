@@ -1,9 +1,9 @@
 ---
 name: repetitor-design-system
-description: "v3.0.0 — Design system «Репетитор рядом», стиль «Пластилин 2.0» (поиск репетиторов и AI-репетиторов: фиолетовый акцент, мягкие тени, круглые формы, Rubik + Nunito, Light/Dark через режим переменных). 51 компонент на 8 страницах (навигация, кнопки, поля, карточки, расписание, чат, профиль, состояния) + 26 иконок. Use when building, editing or reviewing screens, flows, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, OTP, search, tutor list, tutor profile, booking, payment, schedule, chats, AI tutor, profile, empty/error states, filters. Любой набор экранов собирается как флоу в формате преподавателя: доска Light + её копия Dark, имя над экраном, описание под ним, стрелки с подписями. Also use when the user says «по дизайн-системе», «собери экран», «собери флоу», «флоу», «user flow», «проверь макет», «Пластилин», «Репетитор рядом»."
+description: "v3.1.0 — Design system «Репетитор рядом», стиль «Пластилин 2.0» (поиск репетиторов и AI-репетиторов: фиолетовый акцент, мягкие тени, круглые формы, Rubik + Nunito, Light/Dark через режим переменных). 62 компонента на 8 страницах (навигация, кнопки, поля, карточки, расписание, чат, профиль, состояния) + 37 иконок. Use when building, editing or reviewing screens, flows, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, OTP, search, tutor list, tutor profile, booking, payment, schedule, chats, AI tutor, profile, empty/error states, filters. Любой набор экранов собирается как флоу в формате преподавателя: доска Light + её копия Dark, имя над экраном, описание под ним, стрелки с подписями. Also use when the user says «по дизайн-системе», «собери экран», «собери флоу», «флоу», «user flow», «проверь макет», «Пластилин», «Репетитор рядом»."
 ---
 
-# Репетитор рядом: система дизайна v3.0.0 («Пластилин 2.0»)
+# Репетитор рядом: система дизайна v3.1.0 («Пластилин 2.0»)
 
 Мобильное приложение (390×844) для поиска репетиторов и AI-репетиторов. Характер: мягкий, дружелюбный, объёмный.
 Фиолетовый акцент, большие радиусы, тени вместо рамок, цветные плитки (accent2..5), фон bg с двумя декоративными кругами.
@@ -29,7 +29,7 @@ description: "v3.0.0 — Design system «Репетитор рядом», сти
 5. **Одна Primary-кнопка на экран.** Остальное Secondary / Ghost.
 6. **Тени вместо рамок:** карточки со стилем Shadow/Card. У контейнеров `clipsContent=false` (`al()` ставит сам),
    иначе тень обрезается.
-7. **Dark = режим Dark (229:9) на доске или экране** (`darkCopy`), а не перекраска руками.
+7. **Dark = режим Dark (229:9) на доске или экране** (`pairUp`: Light и Dark рядом на одной доске), а не перекраска руками.
 8. **Иконки только из `icons.md`** (26 шт.), через `icon(name, parent, size)` или свойство `Иконка` у Icon button.
 9. **Демо-тексты согласованы со сценарием:** один репетитор, один предмет, одна цена и время на всех шагах флоу.
 
@@ -40,17 +40,18 @@ description: "v3.0.0 — Design system «Репетитор рядом», сти
 | Иконки | 1:98 | 26 мастеров иконок |
 | Навигация | 264:2 | Tab bar, Status bar, Header |
 | Кнопки | 265:2 | Button, Icon button |
-| Поля и выбор | 266:2 | Input, OTP cell, Chip, Segmented, Switch, Radio, Range slider |
+| Поля и выбор | 266:2 | Input, OTP cell, Chip, Segmented, Switch, Radio, Range slider, Text field, Password field, Link, Checkbox, Or divider, Resend code, Password strength, Rating |
 | Карточки | 270:2 | Tutor card, Next lesson, Booking*, Order summary, Payment option, Bottom bar… |
 | Расписание | 272:230 | Day cell, Time chip, Month switcher, Lesson card, Mini stat |
 | Чат | 273:2 | Chat row, AI cards, Message, Composer… |
 | Профиль | 274:230 | Profile row, Balance/Progress card, Menu row, Tutor hero, Secure note |
-| Состояния | 277:230 | Skeleton, Empty state, Error banner, Filter sheet, Scrim, Page dots, Onboarding art |
+| Состояния | 277:230 | Skeleton, Empty state, Error banner, Filter sheet, Scrim, Page dots, Onboarding art, Toast, Dialog, Notification row |
 
 Документация: Cover 301:2, Read me 301:27, Цвета 297:2, Типографика 298:2, Отступы 299:2, Иконки 302:2.
 Образцы: Key screens 1:105 (18 экранов × 2 темы), Flow 259:818 (21 экран), примеры флоу на странице
 «Flow examples (v3.0.0)» 323:2: поиск и запись (325:313 / 325:566), чаты и ИИ-репетитор (328:325 / 328:590),
-фильтры, пустой результат и оплата (329:604 / 329:903).
+фильтры, пустой результат и оплата (329:604 / 329:903), вход и восстановление пароля 346:1422 (12 экранов),
+профиль, уведомления, отмена урока и отзыв 353:1966 (13 экранов). Новые доски: Light и Dark парами на одной доске.
 
 ## Как собрать флоу (по умолчанию для любого набора экранов)
 
@@ -62,14 +63,14 @@ let { screen, body } = await mkStep(row, 1, 'Поиск', 'Описание по
 await mkArrow(row, 'Тап по карточке');
 ({ screen, body } = await mkStep(row, 2, 'Профиль', '...', { tab: null }));   // null = без Tab bar
 // ...
-const dk = await darkCopy(b);   // Dark-доска справа от Light
-return { board: b.id, dark: dk.id };
+const dk = await pairUp(b);   // к каждому экрану его Dark-копия рядом
+return { board: b.id, dark: dk };
 ```
 
 - `mkScreen` (внутри `mkStep`) делает: фон bg + 2 круга, Status bar, `body` (gap 16, отступы 8/20/20/20), Tab bar.
 - Длинный флоу: несколько рядов (`mkRow`), `spacer(row, w)` для пустого места. Большой флоу дели на вызовы
-  по рядам, передавая ID доски строкой; `darkCopy` в самом конце.
-- После сборки: `audit.js` на Light-доске, скриншот обеих досок (maxDimension ~1100, каждый раз чуть другое значение:
+  по рядам, передавая ID доски строкой; `pairUp` в самом конце.
+- После сборки: `audit.js` на Light-доске, скриншот доски (maxDimension ~1100, каждый раз чуть другое значение:
   get_screenshot кэширует по узлу и размеру).
 
 ## Подводные камни (проверено на тестах)
@@ -93,10 +94,10 @@ return { board: b.id, dark: dk.id };
 
 | Файл | Когда |
 |---|---|
-| `references/keys.md` | всегда перед сборкой: 51 компонент, свойства, размеры, заметки |
+| `references/keys.md` | всегда перед сборкой: 62 компонента, свойства, размеры, заметки |
 | `references/tokens.md` | цвета (hex для кода и сверки), отступы, радиусы, стили текста |
 | `references/icons.md` | нужны иконки |
-| `references/snippets.md` | готовые рецепты: чипы, календарь, слоты, hero, оверлей, чат, оплата |
+| `references/snippets.md` | готовые рецепты: чипы, календарь, слоты, hero, оверлей, чат, оплата, вход и ошибки, профиль, уведомления, Dialog, отзыв |
 | `references/prelude.js`, `flow.js` | вставлять в каждый вызов |
 | `references/audit.js` | проверка после сборки |
 | `references/changelog.md` | история версий |

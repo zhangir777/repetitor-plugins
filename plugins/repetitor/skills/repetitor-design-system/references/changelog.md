@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1.0 — 2026-12-06
+
+- +11 компонентов (всего 62): Text field, Password field, Link, Checkbox, Or divider, Resend code,
+  Password strength, Rating (страница 266:2); Toast, Dialog, Notification row (277:230).
+- +11 иконок (всего 37): Mail, Alert, CheckCircle, Key, Shield, Eye, EyeOff, Check, Close, Rotate, Timer.
+- Menu row: новое свойство «Иконка» (instance swap).
+- `pairUp` вместо `darkCopy`: Light и Dark экраны парами на одной доске, как в примерах преподавателя.
+- Новые доски: вход и восстановление пароля 346:1422, профиль, уведомления, отмена урока и отзыв 353:1966.
+- snippets.md: рецепты входа и ошибок, профиля с Toast, уведомлений, Dialog, отзыва.
+
 ## 3.0.0 — 2026-12-06
 - Компоненты переделаны под «Пластилин 2.0»: 51 компонент на 8 страницах (навигация, кнопки, поля, карточки, расписание, чат, профиль, состояния), 26 иконок, страницы документации.
 - keys.md, tokens.md, icons.md обновлены под новые ID и свойства.

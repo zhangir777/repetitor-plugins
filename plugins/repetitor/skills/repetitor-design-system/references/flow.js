@@ -1,18 +1,19 @@
-// flow v3.0.0 — Flow boards in the teacher format. Paste AFTER prelude.js.
+// flow v3.1.0 — Flow boards in the teacher format. Paste AFTER prelude.js.
 // Board (VERTICAL, gap 160, pad 120, fill bg)
 //   «Заголовок»: Overline accent «FLOW · ПЛАСТИЛИН 2.0 · LIGHT» + H1 + Body/L muted (w 1400)
 //   «Ряд · X»: «Подпись» (Overline muted + H3) + «Экраны» (HORIZONTAL, gap 0)
-//     «Экран · NN · Имя» (w 390, gap 16): H5 name + 390x844 screen + Body/S muted description
-//     «Стрелка · подпись» (w 150): Caption accent + line (rect 122x2 + triangle) between screens
-// Dark board = darkCopy(light): clone + explicit mode Dark. Never redraw dark by hand.
+//     «Экран · NN · Имя» (gap 16): H5 name + «Пара» (Light 390x844 + Dark clone, gap 24) + Body/S muted description
+//     «Стрелка · подпись» (w 150): Caption accent + line (rect 122x2 + triangle) between pairs
+// Build Light screens with mkStep, then call pairUp(board) ONCE at the end: it clones every screen next to
+// itself with explicit mode Dark (229:9). One board, Light+Dark side by side. Never redraw dark by hand.
 
-async function mkBoard({ title, sub, name = 'Flow · Light', x, y = 0 }) {
+async function mkBoard({ title, sub, name = 'Flow', x, y = 0 }) {
   const b = await al(name, 'VERTICAL', figma.currentPage, 160);
   b.itemSpacing = 160; b.paddingTop = b.paddingBottom = b.paddingLeft = b.paddingRight = 120; await fill(b, 'bg');
   if (x === undefined) x = Math.max(0, ...figma.currentPage.children.filter(n => n !== b).map(n => n.x + n.width)) + 400;
   b.x = x; b.y = y;
   const h = await al('Заголовок', 'VERTICAL', b, 16);
-  await txt(h, 'FLOW · ПЛАСТИЛИН 2.0 · LIGHT', 'Overline', 'accent');
+  await txt(h, 'FLOW · ПЛАСТИЛИН 2.0 · LIGHT + DARK', 'Overline', 'accent');
   await txt(h, title, 'H1', 'text');
   if (sub) await txt(h, sub, 'BodyL', 'muted', 1400);
   ids.push(b.id); return b;
@@ -45,10 +46,25 @@ async function mkArrow(row, label = '') {
 async function spacer(row, w = 150) {     // empty gap; 1230 = skip one screen+arrow+screen span
   const s = figma.createFrame(); s.name = 'spacer'; s.fills = []; s.resize(w, 10); row.appendChild(s); return s;
 }
-async function darkCopy(light, gap = 400) {
-  const d = light.clone(); d.name = light.name.replace('Light', 'Dark'); d.x = light.x + light.width + gap; d.y = light.y;
-  const coll = await figma.variables.getVariableCollectionByIdAsync(COLORS_COLLECTION);
-  d.setExplicitVariableModeForCollection(coll, MODE_DARK);
-  const o = d.findOne(n => n.type === 'TEXT' && n.characters.endsWith('· LIGHT')); if (o) o.characters = o.characters.replace('LIGHT', 'DARK');
-  ids.push(d.id); return d;
+// Pair every step screen with its Dark clone (call once after all steps are filled). Works on old boards too.
+async function pairUp(board, gap = 24) {
+  const coll = await figma.variables.getVariableCollectionByIdAsync(COLORS_COLLECTION), out = [];
+  for (const row of board.children.filter(n => n.name.startsWith('Ряд'))) {
+    const scr = row.findChild(n => n.name === 'Экраны'); if (!scr) continue;
+    for (const col of scr.children.filter(n => n.name.startsWith('Экран · '))) {
+      if (col.findChild(n => n.name === 'Пара')) continue;
+      const s = col.children.find(n => n.type === 'FRAME' && n.width === 390 && n.height === 844); if (!s) continue;
+      const pair = await al('Пара', 'HORIZONTAL', null, gap); col.insertChild(col.children.indexOf(s), pair);
+      pair.appendChild(s); const dk = s.clone(); pair.appendChild(dk);
+      dk.name = s.name + ' · Dark'; s.name += ' · Light';
+      dk.setExplicitVariableModeForCollection(coll, MODE_DARK);
+      const desc = col.children[col.children.length - 1];
+      if (desc.type === 'TEXT' && col.children.length > 2) desc.resize(390 * 2 + gap, desc.height);
+      out.push(dk.id);
+    }
+  }
+  const o = board.findOne(n => n.type === 'TEXT' && n.characters.endsWith('· LIGHT'));
+  if (o) o.characters = o.characters + ' + DARK';
+  board.name = board.name.replace(/ · Light$/, '');
+  return out;
 }

@@ -1,7 +1,7 @@
-# Рецепты для use_figma (v3.0.0)
+# Рецепты для use_figma (v3.1.0)
 
 Все рецепты идут ПОСЛЕ вставленных `prelude.js` + `flow.js`. Переменные `screen`, `body`, `row` берутся из `mkStep`.
-Проверено на досках «Flow examples (v3.0.0)»: 325:313, 328:325, 329:604.
+Проверено на досках «Flow examples (v3.0.0)»: 325:313, 328:325, 329:604, вход 346:1422, профиль и уведомления 353:1966.
 
 ## Пружина (прижать низ экрана)
 
@@ -104,10 +104,73 @@ await mk('Secure note', { 'Текст': 'Оплата защищена' }, body,
 await mk('Button', { 'Вид': 'Primary', 'Текст': 'Оплатить 5 000 ₸' }, body, 'FILL');
 ```
 
+## Вход по email и ошибки
+
+```js
+({ screen, body } = await mkStep(row, 1, 'Вход', 'Почта и пароль.', { tab: null }));
+await txt(body, 'С возвращением!', 'H1', 'text');
+const em = await mk('Text field', { 'Метка': 'Email', 'Иконка': 'Mail', 'Показать подсказку': false }, body, 'FILL');
+await mk('Password field', { 'Метка': 'Пароль', 'Показать подсказку': false }, body, 'FILL');
+await mk('Link', { 'Текст': 'Забыли пароль?', 'Вид': 'Акцент' }, body);
+await mk('Checkbox', { 'Текст': 'Запомнить меня', 'Выбран': 'Да' }, body);
+push(body); await mk('Button', { 'Вид': 'Primary', 'Текст': 'Войти' }, body, 'FILL');
+await mk('Or divider', { 'Текст': 'или' }, body, 'FILL');
+// неверный email: Состояние Ошибка + текст ошибки в подсказке
+const bad = await mk('Text field', { 'Метка': 'Email', 'Иконка': 'Alert', 'Состояние': 'Ошибка', 'Показать подсказку': true }, body, 'FILL');
+await retext(bad, 'aigerim@mail.kz', 'aigerim@mail'); await retext(bad, 'Отправим', 'Проверьте адрес: нет домена');
+// неверный пароль: Password field Состояние Ошибка + Error banner сверху формы
+await mk('Error banner', { 'Заголовок': 'Неверный пароль', 'Текст': 'Осталось 2 попытки' }, body, 'FILL');
+// код из письма: 4 OTP cell (gap 10) + Resend code (Таймер → Доступно)
+await mk('Resend code', { 'Состояние': 'Таймер' }, body);
+// новый пароль: Password field + Password strength сразу под ним
+await mk('Password strength', { 'Уровень': 'Средний' }, body, 'FILL');
+```
+
+## Профиль: редактирование и Toast
+
+```js
+await mk('Avatar', {}, body);
+await mk('Text field', { 'Метка': 'Имя', 'Иконка': 'User', 'Показать подсказку': false }, body, 'FILL');
+// подсказки выключай, если экран переполнен (контент > 804)
+const t = await mk('Toast', { 'Тип': 'Успех', 'Закрыть': true }, body, 'FILL');
+await retext(t, 'Запись подтверждена', 'Профиль сохранён'); await retext(t, 'Урок 12', 'Изменения видны репетиторам');
+// меню профиля: иконка по смыслу строки
+const m = await mk('Menu row', { 'Значение': 'Есть', 'Иконка': 'Book' }, body, 'FILL');
+await retext(m, 'Избранные', 'Мои уроки'); await retext(m, '4', '12');
+```
+
+## Уведомления
+
+```js
+const sg = await mk('Segmented', {}, body, 'FILL');   // Все / Непрочитанные
+await mk('Notification row', { 'Заголовок': 'Урок через 1 час', 'Описание': 'Математика с Айгерим К.', 'Время': '15 мин назад', 'Непрочитано': 'Да' }, body, 'FILL');
+await mk('Notification row', { 'Непрочитано': 'Нет' }, body, 'FILL');
+// пусто: mk('Empty state', { 'Вид': 'Пусто' }) + retext заголовка
+```
+
+## Отмена или перенос урока (Dialog)
+
+```js
+const scrim = await mk('Scrim', {}, screen); scrim.layoutPositioning = 'ABSOLUTE'; scrim.x = 0; scrim.y = 0;
+const dl = await mk('Dialog', { 'Вид': 'Опасный' }, screen); dl.layoutPositioning = 'ABSOLUTE';
+dl.x = 20; dl.y = (844 - dl.height) / 2;
+await retext(dl, 'Отменить урок?', 'Отменить урок?'); await retext(dl, 'Урок 12', 'Урок 12 декабря в 16:30 с Айгерим К.');
+// перенос: обычный экран с Radio (причина) + Day cell + Time chip, Button Primary «Перенести»
+```
+
+## Отзыв (Rating)
+
+```js
+await txt(body, 'Как прошёл урок?', 'H2', 'text');
+await mk('Rating', { 'Оценка': '4' }, body);
+await mk('Input', { 'Текст': 'Расскажите, что понравилось' }, body, 'FILL');
+push(body); await mk('Button', { 'Вид': 'Primary', 'Текст': 'Отправить отзыв' }, body, 'FILL');
+```
+
 ## После сборки
 
 ```js
-const dk = await darkCopy(b);   // Dark-копия доски, режим 229:9
-return { board: b.id, dark: dk.id };
+const dk = await pairUp(b);   // рядом с каждым Light-экраном его Dark-копия (режим 229:9)
+return { board: b.id, dark: dk };
 ```
-Затем `audit.js` (ROOT = id Light-доски) и скриншот обеих досок.
+Затем `audit.js` (ROOT = id доски) и скриншот доски.

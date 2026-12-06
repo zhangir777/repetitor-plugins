@@ -1,7 +1,7 @@
-# Icons v3.0.0 (26, page «Icons» 1:98)
+# Icons v3.1.0 (37, page «Icons» 1:98)
 
 Use `icon('Search', parent, 24)` or as Icon button prop: `mk('Icon button', {Иконка:'Filter'})`.
-Only these 26 exist. Do not draw icons by hand, do not import other icon sets.
+Only these 37 exist. Do not draw icons by hand, do not import other icon sets.
 
 | ICON name | id | Figma name | key |
 |---|---|---|---|
@@ -31,3 +31,14 @@ Only these 26 exist. Do not draw icons by hand, do not import other icon sets.
 | Card | 24:647 | Finance/Card | 4ada1160051432834ce84fab60007abac200379a |
 | Wallet | 24:653 | Finance/Wallet | ff643f3cf8572502bb67d9c79e775f161f4a1eb5 |
 | Info | 24:659 | Status/Info | daf0430f91b5645cada06b2faf949701d8884b22 |
+| Mail | 335:39 | Content/Mail | e1d8d98b795abde99e00389c5b01fcebf4b5b636 |
+| Alert | 335:41 | Status/Alert Circle | b149f11066f3a1f6007a8af647502882290981fe |
+| CheckCircle | 38:10 | Status/Check Circle | 8c30c91a21069e55cd570fd8b33ec6dcce0df8c2 |
+| Key | 164:3764 | Actions/Key | 09a659edd82ee5a8824943d9b9157d582e0528ac |
+| Shield | 158:27 | Status/Shield | f6d321073b3c5bf876c0e2f876ef13dd7eda18e4 |
+| Eye | 1:123 | Actions/Eye | 3618263f1e93be3cb24ec7eedae477a415fbca48 |
+| EyeOff | 158:81 | Actions/Eye Off | b86138635be46d86f0c9a515a3f51e6e222ee427 |
+| Check | 1:117 | Actions/Check | 40c3117c2652793a7a3106824e3b2c3124c0a7d8 |
+| Close | 1:120 | Actions/Close | a86c9015a765b16b103e5f74d02cc727b99573ab |
+| Rotate | 158:62 | Arrows/Rotate CW | 9bcc192bdf9cfeda6148eacc1053abefcfc90f15 |
+| Timer | 164:3750 | Content/Timer | f3edb875e1ff04d47d3f4fb3e3e65c01ed3b3f03 |

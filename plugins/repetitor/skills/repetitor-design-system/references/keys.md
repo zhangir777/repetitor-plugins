@@ -1,4 +1,4 @@
-# Components v3.0.0 — «Пластилин 2.0» (51)
+# Components v3.1.0 — «Пластилин 2.0» (62)
 
 Create with `mk('Name', {prop: value}, parent, 'FILL')` from prelude.js. Variant props use plain names
 (`Вид`, `Состояние`...), text props are matched by name prefix (`Текст` → `Текст#265:0`).
@@ -68,7 +68,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Profile row | 274:237 | Имя, Подпись | 350×72 |
 | Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 |
 | Progress card | 274:287 | Цель, Процент | 350×72 |
-| Menu row | 274:319 | Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4' |
+| Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4'; pick an icon that matches the text |
 | Tutor hero | 274:364 | Статус | 390×250 — put directly in screen (full width), not in body. Has NO name: add H2 name + Body/M muted subtitle + 3 Stat cards at top of body |
 | Secure note | 274:397 | Текст | 350×16 |
 
@@ -82,6 +82,25 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Scrim | 277:436 | — | 390×844, absolute (x=0,y=0) |
 | Page dots | 277:455 | — | 52×8 |
 | Onboarding art | 277:489 | — | 350×360 |
+
+## Forms: login and account (page 266:2, added in 3.1.0)
+| Name | id | Props | Size | Notes |
+|---|---|---|---|---|
+| Text field | 338:80 | Метка, Показать подсказку (bool), Иконка (ICON name), Состояние=Обычное/Фокус/Ошибка/Успех/Disabled | 320×111 → FILL | value: retext 'aigerim@mail.kz'; hint: retext 'Отправим код…' (Ошибка: put the error text there) |
+| Password field | 338:160 | Метка, Показать подсказку (bool), Состояние=Скрыт/Показан/Ошибка | 320×111 → FILL | hint retext 'Минимум 8 символов' |
+| Link | 340:116 | Текст, Вид=Акцент/Приглушённая | hug | 'Забыли пароль?', 'Зарегистрироваться' |
+| Checkbox | 340:142 | Текст, Выбран=Да/Нет | hug | 'Запомнить меня', consent |
+| Or divider | 340:170 | Текст, Вид=С текстом/Линия | 350×18 | between email form and phone/social login |
+| Resend code | 340:198 | Состояние=Таймер/Доступно | hug | under OTP cells; retext 'Отправить код снова че…' to change the timer |
+| Password strength | 340:241 | Уровень=Слабый/Средний/Надёжный | 320×33 → FILL | right under the new-password field |
+| Rating | 340:309 | Оценка=0/4/5 | 192×32 | review screen |
+
+## Feedback (page 277:230, added in 3.1.0)
+| Name | id | Props | Size | Notes |
+|---|---|---|---|---|
+| Toast | 342:122 | Закрыть (bool), Тип=Успех/Ошибка/Инфо | 350×67 | texts only via retext 'Запись подтверждена', 'Урок 12 декабря…'; put above Tab bar or absolute at top |
+| Dialog | 342:185 | Вид=Обычный/Опасный | 350×335 | over Scrim, absolute and centred; retext 'Отменить урок?', 'Урок 12 декабря…' |
+| Notification row | 342:238 | Заголовок, Описание, Время, Непрочитано=Да/Нет | 350×108 | list on the «Уведомления» screen |
 
 ## Publish keys (only for importComponentByKeyAsync from ANOTHER file; in this file use mk())
 Tab bar 8a2ecb235575118c36937f0ae35fe271cf07d2cb · Status bar 6ea2182185e480e2480c128ad326e95d2ebb4dd5 ·
@@ -109,4 +128,10 @@ Tutor hero 8739daadcda77f80f616b684cd402305a75ddeb4 · Secure note dfe2a85e06e4f
 Skeleton 19fdea172c8e7b928bfd1fb58b25d6931350cd47 · Empty state 9bd64551ef66433c2c5aa6c070e32b12d183e5ec ·
 Error banner be175a5b18655bab35e1140e0d15d4d472bad1cd · Filter sheet 0172a9e8be3a6380f2c779af4499c9116d6b85d3 ·
 Scrim d057ce13c984c4d19bafc2ca2114d11dc3d7c61a · Page dots 5e00648d306fd9c67d11b4d0580f3a1f8e39ec38 ·
-Onboarding art 2425fd23609f97793512b9c2ac242b802873d3f1
+Onboarding art 2425fd23609f97793512b9c2ac242b802873d3f1 ·
+Text field 4da4fc362c2cbdc55209c0ac50fe76db837097e0 · Password field 573e43ec122433296e68b7e0e195cf84e1b47006 ·
+Link 96670b7d4ef8565c8f15654fb84555063ecf04e5 · Checkbox 2212a263aebeb135243d3dd369a50dfbaf12f6fa ·
+Or divider 1bae3268fde8c42be3280e39f98bdadebd2a1e78 · Resend code 518c02daca6623c514c2def97738cb83bca439cf ·
+Password strength 8d033dab4780924cb170ee2d5c56d18fa978e01e · Rating df8757eacfe4c7a12ace9a2c77bea37ca4400a7d ·
+Toast 6105198c8b02d30d9ace4e9d7bf4a5a784738931 · Dialog 9053be6de49048272dc1e807ee79a0d5e340824b ·
+Notification row 17f6d760ab2a9fed1736a5d0219a9e1cc2e19ae3
