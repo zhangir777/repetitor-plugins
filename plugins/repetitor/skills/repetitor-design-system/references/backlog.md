@@ -1,0 +1,31 @@
+# DS backlog: what the product runs were missing
+
+Source: two clean agent runs on other products, built only from this DS.
+p1 «Свои» (food delivery, 76 screens) and p2 «Копилка» (family budget, 44 screens).
+Full notes: `D:\design-runs\p1\product\gaps.md`, `D:\design-runs\p2\product\gaps.md`.
+Use this list when adding components. Items needed by both runs come first.
+
+## Needed by both runs (do first)
+| Component / change | p1 used instead | p2 used instead |
+|---|---|---|
+| **List row** (leading avatar/icon, title, subtitle, trailing value, optional chevron) | Booking tutor / Chat row for orders, history | Chat row for every transaction (retext + tint) |
+| **Bottom sheet** with a content slot | hand-made frame | hand-made frame (B7, C2); Filter sheet is tutor-only |
+| **Badge / status pill** (role, order status) | text in a caption | text in Profile row caption |
+| **Tab bar**: icon + label per tab as properties, 4 or 5 tabs | 4-tab bar by hand | swapComponent on icons + retext |
+| **Header**: properties for title, icon, show/hide button | retext, extra «+» | «+» swapped to Settings by hand |
+| **Progress card**: «Значение» 0–100 property | — | bar width via paddingRight of `progress` (resize inside instance is ignored) |
+| **Numpad / Quantity stepper** | qty stepper by hand | grid of Button Secondary |
+| **Success hero** (illustration + big value) | «Заказ готов» from Empty state | E6 from Onboarding art |
+
+## p1 only (food delivery)
+Venue card, Menu item, Venue cover, Media/Photo (radius + placeholder), Current order bar, Order stepper, Courier card, Address header, Map placeholder, Floating cart, OTP error state.
+Icons: Pin, Bag, Minus, Scooter, Store, Receipt, Trash, Image, Share, Logout, Help.
+
+## p2 only (family budget)
+Amount display (NumXL with sign/currency), Donut chart (shares + legend), Category tile with icon (needs category icons), Goal card (name, «собрано из N», %), Contribution row (avatar, sum, mini bar), Settings row (text + Switch), Code card (code + «Копировать»), Chip with avatar, Segmented «Выбран» property, Button «Опасный Ghost», Limit alert, Permission dialog, Code field (6 cells).
+
+## Rules learned from the runs
+- Text inside a tinted shape must be `onT` (audit `textOnTint`); in Dark `muted`/`text` vanish.
+- Lists alternate tints: `tint(card, i)`, also avatars inside rows (audit `sameTint`).
+- Deco blobs must not sit under text: move them to a free corner (p1 E2 had muted text on the pink blob).
+- A comment/notes field is `Text field`, never `Input` «Поиск» (p1 «Оценка»).
