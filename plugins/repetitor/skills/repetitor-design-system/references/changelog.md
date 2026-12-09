@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.2 — 2026-12-09
+
+- Рецепты в snippets.md на `mkFlowScreen` / `pairAll` (без старых `mkStep` / `pairUp`); audit — ROOT = секция.
+- flow-rules: правило 10 — все узлы внутри рядов, после `generate_diagram` ряды ставятся друг под другом скриптом.
+- Имя скилла диаграмм: `figma-generate-diagram` (в Claude Code `figma:figma-generate-diagram`).
+
 ## 3.3.1 — 2026-12-09
 
 - Каждый агент работает в своей копии (Duplicate) общей копии ymCGzNIv2iPPZLbW5AxVhi; оригинал не трогать.
