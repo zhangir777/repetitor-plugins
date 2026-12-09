@@ -1,4 +1,4 @@
-# Components v3.3.11 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.12 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -26,7 +26,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Input | 266:43 | Текст, Вид=Поиск с фильтром/Поиск/Телефон | 350×56 | |
 | OTP cell | 266:81 | Состояние=Заполнена/Активна/Пустая | 80×64 | text only in Заполнена (retext '4'); Активна/Пустая have NO text layer. 4 in a row, gap 10 (6 cells do not fit 350: use 4) |
 | Chip | 266:110 | Текст, Состояние=Обычный/Выбран/Фильтр со снятием | hug×38 | row: HORIZONTAL gap 8, wrap |
-| Segmented | 266:155 | Пунктов=2/3 | 350×48 | retext 'Онлайн', 'У репетитора'; Пунктов=3: 'Все', 'Репетиторы', 'ИИ' |
+| Segmented | 266:155 | Пунктов=2/3 | 350×48 | retext 'Онлайн', 'У репетитора'; Пунктов=3: 'Все', 'Репетиторы', 'ИИ'. Активен всегда 1-й пункт (свойства нет): нужен другой активный — Chips |
 | Switch | 266:197 | Вкл=Да/Нет | 52×32 | |
 | Radio | 266:222 | Выбран=Да/Нет | 24×24 | |
 | Range slider | 266:241 | — | 350×28 | |
@@ -35,7 +35,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
 | Tutor card | 270:18 | Имя, Предметы, Цена | 350×212 | retext 'АК' (initials), '4.9 · 128'; colour in a list: tint(card, i) |
-| Next lesson | 270:59 | Когда, Урок | 350×139 | retext 'через 21 ч', 'Zoom · 60 минут', 'Войти' и строку 'Математика · Айгерим Касымова' (предмет · имя репетитора) |
+| Next lesson | 270:59 | Когда, Урок | 350×139 | retext 'через 21 ч', 'Zoom · 60 минут', 'Войти' и строку 'Математика · Айгерим Касымова' (предмет · имя репетитора), инициалы аватара 'DB' — тоже retext (иначе останется чужой репетитор) |
 | Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12. Defaults: ИИ-репетитор = 'ИИ-репетитор', 'Ответит даже в 2 ночи'; Серия = '12', 'дней подряд без пропусков' — retext both texts |
 | Section header | 270:124 | Заголовок, Ссылка | 350×21 | |
 | Results bar | 270:146 | Количество | 350×20 | |

@@ -1,10 +1,10 @@
-// audit v3.3.11 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.12 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
 const PRODUCT = (() => { let p = ROOT; while (p && p.type !== 'PAGE') p = p.parent; return !!p && /^Продукт/.test(p.name); })();
 const DOMAIN = /репетит|IELTS|урок|ученик|Zoom|(^|[^А-Яа-яЁё])ЕНТ([^А-Яа-яЁё]|$)/i;   // words of the original product; flagged only on «Продукт · …» pages
-const issues = { textOnTint: [], sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [], staleColor: [] };
+const issues = { textOnTint: [], sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [], staleColor: [], overflow: [] };
 const add = (k, n, why = '') => { if (issues[k].length < 15) issues[k].push(n.id + ' ' + n.name + (why ? ' · ' + why : '')); issues[k].n = (issues[k].n || 0) + 1; };
 const VC = {}, dist = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b);
 const stale = async n => {                     // stored colour != resolved value: renders wrong (black card in Dark). Fix: fill(n, colour) again

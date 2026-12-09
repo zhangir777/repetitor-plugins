@@ -56,7 +56,29 @@
     Ряд-ветка встаёт под свой узел-родитель (без длинных диагоналей). Если у родителя несколько рядов-веток, последний
     стоит прямо под ним, а ранние сдвинуты вправо, чтобы прямая стрелка к нижнему не шла поверх верхнего.
     Стрелки между рядами скрипт делает прямыми (ломаные `ELBOWED` путаются ещё сильнее).
-11. `generate_diagram` без `fileKey` создаёт новую доску; если инструмент просит `planKey`, возьми его из `whoami`.
+11. В ряд входит одна стрелка из других рядов: от узла-родителя. Любой другой переход в этот ряд рисуй
+    овалом-входом внутри ряда: `d0(["из A3: открыл напоминание"])` --> `d1`. Длинная прямая через
+    чужие ряды и узлы запрещена. Подпись стрелки не длиннее 3 слов («нажал Продлить»), иначе она ложится на узел.
+    После раскладки (правило 10) проверь, что прямые не режут чужие узлы:
+    ```js
+    const box = n => n.absoluteBoundingBox;
+    const shapes = figma.currentPage.findAll(n => n.type === 'SHAPE_WITH_TEXT');
+    const hit = (p, q, b) => { for (let t = 0.05; t < 0.96; t += 0.05) {   // точки на отрезке p→q
+      const x = p.x + (q.x - p.x) * t, y = p.y + (q.y - p.y) * t;
+      if (x > b.x && x < b.x + b.width && y > b.y && y < b.y + b.height) return true; } return false; };
+    const c0 = b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
+    const bad = [];
+    for (const c of figma.currentPage.findAll(n => n.type === 'CONNECTOR')) {
+      const a = c.connectorStart.endpointNodeId, z = c.connectorEnd.endpointNodeId;
+      if (!a || !z) continue;
+      const p = c0(box(await figma.getNodeByIdAsync(a))), q = c0(box(await figma.getNodeByIdAsync(z)));
+      for (const s of shapes) if (s.id !== a && s.id !== z && hit(p, q, box(s)))
+        bad.push(c.text.characters + ' режет ' + s.text.characters);
+    }
+    return bad;                                // должно быть []
+    ```
+    Не пусто: замени такую стрелку овалом-входом (перегенерируй схему с тем же `fileKey`, старую удали).
+12. `generate_diagram` без `fileKey` создаёт новую доску; если инструмент просит `planKey`, возьми его из `whoami`.
 
 ## Пример
 

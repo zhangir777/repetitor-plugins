@@ -58,3 +58,6 @@ List row (простая строка списка; пока брали Chat row
 ## Run p13 (профиль и настройки)
 Settings row (строка настройки со стрелкой / переключателем), Radio row, Provider row (Google / Apple / телефон),
 кнопка Danger Ghost (выйти / удалить аккаунт), иконки Camera, Trash, LogOut, Sun/Moon, Users.
+
+## Run p14 (уведомления)
+Settings row (повтор), Time picker (тихие часы), Segmented с выбором активного пункта.
