@@ -1,4 +1,4 @@
-# Components v3.3.8 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.9 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -41,11 +41,11 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Results bar | 270:146 | Количество | 350×20 | |
 | Avatar | 270:187 | Размер=32/36/40/44/52/72/96 | | retext 'ДС' |
 | Stat card | 270:217 | Значение, Подпись | 110×69 | three in a row, gap 10 |
-| Review card | 270:243 | Автор, Отзыв | 350×110 | |
+| Review card | 270:243 | Автор, Отзыв | 350×110 | retext 'ДС' (инициалы), '5.0' (оценка) |
 | Booking tutor | 270:274 | Цена | 350×68 | retext 'Айгерим Касымова', 'Пробный урок · 30…' |
 | Order summary | 270:311 | — | 350×180 | retext lines ('2 500 ₸', 'Итого'...) |
 | Payment option | 270:358 | Выбран=Да/Нет | 350×72 | Да: 'Kaspi Gold', '•••• 4417'; Нет: 'Apple Pay', 'Быстро, без ввода карты' (retext по этим строкам) |
-| Booking details | 270:403 | — | 350×138 | retext 'Ср, 9 декабря', '16:30–17:00', 'Онлайн · Zoom' |
+| Booking details | 270:403 | — | 350×138 | 4 ряда: retext 'Ср, 9 декабря', '16:30–17:00', 'Онлайн · Zoom', 'Оплачено', '2 500 ₸' (подписи 'Дата', 'Время', 'Формат' тоже retext) |
 | Bottom bar | 270:433 | — | 390×105 | price + CTA; put OUTSIDE body, before Tab bar or instead of it; retext '5 000 ₸', 'Записаться' |
 
 ## Schedule (page 272:230)
@@ -54,7 +54,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Day cell | 272:246 | Состояние=Обычный/Выбран, Уроки=Есть/Нет | 45×68 (7 in a row) | only 3 combos: Обычный+Есть, Обычный+Нет, Выбран+Нет (Выбран needs Уроки=Нет); texts per variant 'Пн'/'7', 'Вт'/'8', 'Ср'/'9' |
 | Time chip | 272:277 | Выбран=Нет/Да | 80×38 | retext '10:00' (Да variant says '16:30'; single text, retext picks it anyway) |
 | Month switcher | 272:301 | Месяц | 350×44 |
-| Lesson card | 273:280 | Вид=Ближайший/Обычный | 350×92, retext '16:30', 'Математика' |
+| Lesson card | 273:280 | Вид=Ближайший/Обычный | 350×92. Ближайший: retext '16:30', 'сегодня', 'Математика', 'Айгерим Касымова · Zoom', 'Войти'. Обычный: '18:00', '30 мин', 'Английский', 'Daniel Brooks · Zoom'. Поле времени 64 px: до 5 знаков ('10/10', не '10 / 10') |
 | Mini stat | 273:319 | Вид=Обычный/Акцент | 110×65. Defaults: Обычный = '12', 'уроков'; Акцент = '5', 'дней подряд' — retext both texts in every variant |
 
 ## Chat (page 273:2)

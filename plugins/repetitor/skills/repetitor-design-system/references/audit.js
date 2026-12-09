@@ -1,4 +1,4 @@
-// audit v3.3.8 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.9 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
@@ -39,7 +39,7 @@ const walk = async n => {
     if (!n.textStyleId || n.textStyleId === figma.mixed) add('noTextStyle', n, n.characters.slice(0, 20));
     for (const f of n.getRangeAllFontNames(0, n.characters.length)) if (!['Rubik', 'Nunito'].includes(f.family)) add('foreignFont', n, f.family);
   }
-  if (n.type === 'FRAME' && n.children && n.children.length > 2 && /card|карточ|button|кнопк/i.test(n.name)) add('detachedLook', n, 'hand-made card/button? use mk()');
+  if (n.type === 'FRAME' && n.width < 390 && n.children && n.children.length > 2 && /card|карточ|button|кнопк/i.test(n.name)) add('detachedLook', n, 'hand-made card/button? use mk()');
   if ('children' in n) {                       // cards in one list must alternate colours (tint(card, i))
     const cards = n.children.filter(c => c.type === 'INSTANCE' && /^(Tutor card|Feature tile)$/.test(c.name));
     const key = c => { const p = Array.isArray(c.fills) && c.fills[0]; return (p && p.boundVariables && p.boundVariables.color && p.boundVariables.color.id) || 'default'; };

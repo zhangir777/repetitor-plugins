@@ -44,3 +44,9 @@ Amount display (NumXL with sign/currency), Donut chart (shares + legend), Catego
 - Segmented с активным пунктом: agy взял Chips на F1.
 - Bottom sheet (сортировка G1) — собран вручную; Radio row для вариантов сортировки.
 - Icons: MapPin (взят Globe), ArrowUpDown (сортировка), Trash.
+
+## Run p11 (agy, домашние задания)
+- Attachment item с кнопкой удаления (фото / PDF перед сдачей) — взят File message.
+- Voice answer player (голосовой ответ ученика) — взят File message.
+- Homework status badge (Сдано / Проверено / Просрочено) — взят Chip.
+- Icons: Upload (плюс уже записанные Camera, Image, Paperclip, Trash).
