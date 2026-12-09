@@ -31,7 +31,11 @@ const S = {
   ChipL:'f0105dbd533ae2290e1cbaa74d9a6543ac57c69a', Chip:'ca8237bce51b49b878ceb67fedbe0eb88b6039a4',
   Overline:'3fa5f8313d40baa48369a50ffa78b49843e4e2e5',
 };
-const SHADOW_CARD = 'S:f63b933cba5335362302135805b8ad8d26490101,';
+let SHADOW_CARD = 'S:f63b933cba5335362302135805b8ad8d26490101,';
+// In a duplicated file (Figma "Duplicate") style ids change: re-resolve S and SHADOW_CARD by style name.
+{ const n2k = s => s.replace('Heading/','').replace('Body/Paragraph','Paragraph').replace('Number/','Num').replace('/','');
+  for (const st of await figma.getLocalTextStylesAsync()) { const k = n2k(st.name); if (k in S) S[k] = st.id.slice(2, -1); }
+  const sh = (await figma.getLocalEffectStylesAsync()).find(s => s.name === 'Shadow/Card'); if (sh) SHADOW_CARD = sh.id; }
 // ---- Components (name -> node id). Props: see keys.md ----
 const COMP = {
   'Tab bar':'264:101','Status bar':'264:107','Header':'268:226','Button':'265:14','Icon button':'265:57',

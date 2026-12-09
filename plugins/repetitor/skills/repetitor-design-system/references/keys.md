@@ -105,7 +105,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 ## Feedback (page 277:230, added in 3.1.0)
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
-| Toast | 342:122 | Закрыть (bool), Тип=Успех/Ошибка/Инфо | 350×67 | texts only via retext 'Запись подтверждена', 'Урок 12 декабря…'; put above Tab bar or absolute at top |
+| Toast | 342:122 | Закрыть (bool), Тип=Успех/Ошибка/Инфо | 350×67 | texts only via retext; default texts DIFFER per Тип: Успех 'Запись подтверждена' / 'Урок 12 декабря в 16:30', Ошибка 'Не удалось отправить' / 'Проверьте интернет и повторите', Инфо 'Код отправлен' / 'Проверьте почту aigerim@mail.kz'; put above Tab bar or absolute at top |
 | Dialog | 342:185 | Вид=Обычный/Опасный | 350×335 | over Scrim, absolute and centred; retext 'Отменить урок?', 'Урок 12 декабря…' |
 | Notification row | 342:238 | Заголовок, Описание, Время, Непрочитано=Да/Нет | 350×108 | list on the «Уведомления» screen |
 
