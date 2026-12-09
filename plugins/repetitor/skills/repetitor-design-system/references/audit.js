@@ -1,4 +1,4 @@
-// audit v3.3.10 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.11 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
@@ -38,6 +38,9 @@ const walk = async n => {
     if (a && TINT.includes(vid(a)) && [C.muted, C.text].includes(vid(n))) add('textOnTint', n, 'use onT');
     if (!n.textStyleId || n.textStyleId === figma.mixed) add('noTextStyle', n, n.characters.slice(0, 20));
     for (const f of n.getRangeAllFontNames(0, n.characters.length)) if (!['Rubik', 'Nunito'].includes(f.family)) add('foreignFont', n, f.family);
+    let s = n.parent; while (s && s.type !== 'PAGE' && !(s.width === 390 && s.height === 844)) s = s.parent;   // text runs past the screen's right edge (19 px margin)
+    const ab = n.absoluteBoundingBox, sb = s && s.type !== 'PAGE' && s.absoluteBoundingBox;
+    if (ab && sb && ab.x + ab.width > sb.x + 390 - 19) add('overflow', n, n.characters.slice(0, 20));
   }
   if (n.type === 'FRAME' && n.width < 390 && n.children && n.children.length > 2 && /card|карточ|button|кнопк/i.test(n.name)) add('detachedLook', n, 'hand-made card/button? use mk()');
   if ('children' in n) {                       // cards in one list must alternate colours (tint(card, i))

@@ -45,7 +45,9 @@
     const x0 = Math.min(...lanes.map(s => s.x)); let y = Math.min(...lanes.map(s => s.y));
     for (const [i, s] of lanes.entries()) {  // ряд под родителем; ранние соседи по родителю правее на 320
       const sib = lanes.map((_, k) => k).filter(k => par[k] && par[k] === par[i]);
-      s.x = par[i] ? px[i] - 80 + (sib.length - 1 - sib.indexOf(i)) * 320 : x0;
+      // x родителя читаем сейчас: его ряд уже сдвинут выше (px[] устарел)
+      const pxNow = par[i] ? (await figma.getNodeByIdAsync(par[i])).absoluteBoundingBox.x : 0;
+      s.x = par[i] ? pxNow - 80 + (sib.length - 1 - sib.indexOf(i)) * 320 : x0;
       s.y = y; y += s.height + 120;
     }
     cons.filter(c => c.parent.type !== 'SECTION').forEach(c => { c.connectorLineType = 'STRAIGHT'; });

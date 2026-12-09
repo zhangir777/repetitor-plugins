@@ -54,3 +54,7 @@ Amount display (NumXL with sign/currency), Donut chart (shares + legend), Catego
 ## Run p12 (оплата и подписка)
 List row (простая строка списка; пока брали Chat row), иконки Trash, Receipt, Download, поле кода на 6 цифр
 (OTP cell 80 px: 6 не влезают в 350), FigJam: текст в ромбе обрезается, стрелки через чужие ряды.
+
+## Run p13 (профиль и настройки)
+Settings row (строка настройки со стрелкой / переключателем), Radio row, Provider row (Google / Apple / телефон),
+кнопка Danger Ghost (выйти / удалить аккаунт), иконки Camera, Trash, LogOut, Sun/Moon, Users.

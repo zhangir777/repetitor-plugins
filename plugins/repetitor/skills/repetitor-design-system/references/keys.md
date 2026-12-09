@@ -1,4 +1,4 @@
-# Components v3.3.10 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.11 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -35,7 +35,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
 | Tutor card | 270:18 | Имя, Предметы, Цена | 350×212 | retext 'АК' (initials), '4.9 · 128'; colour in a list: tint(card, i) |
-| Next lesson | 270:59 | Когда, Урок | 350×139 | retext 'через 21 ч', 'Zoom · 60 минут', 'Войти' |
+| Next lesson | 270:59 | Когда, Урок | 350×139 | retext 'через 21 ч', 'Zoom · 60 минут', 'Войти' и строку 'Математика · Айгерим Касымова' (предмет · имя репетитора) |
 | Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12. Defaults: ИИ-репетитор = 'ИИ-репетитор', 'Ответит даже в 2 ночи'; Серия = '12', 'дней подряд без пропусков' — retext both texts |
 | Section header | 270:124 | Заголовок, Ссылка | 350×21 | |
 | Results bar | 270:146 | Количество | 350×20 | |
