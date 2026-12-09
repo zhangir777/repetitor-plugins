@@ -74,11 +74,12 @@
       if (!a || !z) continue;
       const p = c0(box(await figma.getNodeByIdAsync(a))), q = c0(box(await figma.getNodeByIdAsync(z)));
       for (const s of shapes) if (s.id !== a && s.id !== z && hit(p, q, box(s)))
-        bad.push(c.text.characters + ' режет ' + s.text.characters);
+        bad.push(((c.text && c.text.characters) || a + '→' + z) + ' режет ' + s.text.characters);
     }
     return bad;                                // должно быть []
     ```
-    Не пусто: замени такую стрелку овалом-входом (перегенерируй схему с тем же `fileKey`, старую удали).
+    Не пусто: сначала сдвинь узел-цель (`node.x/y`) так, чтобы прямая шла мимо (дёшево, коннектор сам перестроится);
+    не выходит — замени стрелку овалом-входом (перегенерируй схему с тем же `fileKey`, старую удали).
 12. `generate_diagram` без `fileKey` создаёт новую доску; если инструмент просит `planKey`, возьми его из `whoami`.
 
 ## Пример

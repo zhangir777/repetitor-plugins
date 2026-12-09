@@ -1,4 +1,4 @@
-# Tokens v3.3.16 — «Пластилин 2.0»
+# Tokens v3.3.17 — «Пластилин 2.0»
 
 Always bind variables (prelude `fill(n,'accent')`, `sp()`, `rad()`); never paste hex into Figma.
 Hex values below are for code and for checking screenshots.

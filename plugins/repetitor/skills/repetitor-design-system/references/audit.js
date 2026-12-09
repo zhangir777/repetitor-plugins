@@ -1,4 +1,4 @@
-// audit v3.3.16 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.17 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
@@ -15,10 +15,13 @@ const stale = async n => {                     // stored colour != resolved valu
     if (r && 'r' in r && dist(r, p.color) > 0.03) add('staleColor', n, 'refill: fill(n, colour)');
   }
 };
-const over = t => {                            // text runs past the screen's right edge (19 px margin); also inside instances
+const over = t => {                            // text runs past the screen's right edge (19 px margin) or body text under the Tab bar
   let s = t.parent; while (s && s.type !== 'PAGE' && !(s.width === 390 && s.height === 844)) s = s.parent;
   const ab = t.absoluteBoundingBox, sb = s && s.type !== 'PAGE' && s.absoluteBoundingBox;
   if (t.visible && ab && sb && ab.x + ab.width > sb.x + 390 - 19) add('overflow', t, t.characters.slice(0, 20));
+  const tb = sb && s.children.find(c => c.name === 'Tab bar'), tab = tb && tb.absoluteBoundingBox;
+  let inBody = false; for (let p = t.parent; p && p !== s; p = p.parent) if (p.name === 'body') inBody = true;
+  if (t.visible && ab && inBody && ab.y + ab.height > (tab ? tab.y : sb.y + 844) + 1) add('overflow', t, 'under Tab bar/bottom: ' + t.characters.slice(0, 20));
 };
 const walk = async n => {
   await stale(n);
