@@ -1,6 +1,6 @@
 ---
 name: repetitor-product-brainstorm
-description: "v3.3.18 — Брейншторм продукта и фич для «Репетитор рядом»: от идеи до брифа фичи (features/<фича>/brief.md) и схемы экранов в FigJam, по которым скилл repetitor-design-system собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Also use when the user says «брейншторм», «придумаем фичу», «бриф», «схема экранов», «флоучарт», «FigJam»."
+description: "v3.3.19 — Брейншторм продукта и фич для «Репетитор рядом»: от идеи до брифа фичи (features/<фича>/brief.md) и схемы экранов в FigJam, по которым скилл repetitor-design-system собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Also use when the user says «брейншторм», «придумаем фичу», «бриф», «схема экранов», «флоучарт», «FigJam»."
 ---
 
 # Брейншторм продукта «Репетитор рядом»

@@ -68,17 +68,24 @@
       const x = p.x + (q.x - p.x) * t, y = p.y + (q.y - p.y) * t;
       if (x > b.x && x < b.x + b.width && y > b.y && y < b.y + b.height) return true; } return false; };
     const c0 = b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
-    const bad = [];
+    const bad = [], segs = [];
     for (const c of figma.currentPage.findAll(n => n.type === 'CONNECTOR')) {
       const a = c.connectorStart.endpointNodeId, z = c.connectorEnd.endpointNodeId;
       if (!a || !z) continue;
       const p = c0(box(await figma.getNodeByIdAsync(a))), q = c0(box(await figma.getNodeByIdAsync(z)));
+      const name = (c.text && c.text.characters) || a + '→' + z;
+      segs.push({ a, z, p, q, name });
       for (const s of shapes) if (s.id !== a && s.id !== z && hit(p, q, box(s)))
-        bad.push(((c.text && c.text.characters) || a + '→' + z) + ' режет ' + s.text.characters);
+        bad.push(name + ' режет ' + s.text.characters);
     }
+    // стрелка × стрелка (проверено p20: одна настоящая находка, ложных нет)
+    const cr = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+    for (const s of segs) for (const t of segs) if (s.a < t.a && ![t.a, t.z].includes(s.a) && ![t.a, t.z].includes(s.z)
+      && cr(s.p, s.q, t.p) * cr(s.p, s.q, t.q) < 0 && cr(t.p, t.q, s.p) * cr(t.p, t.q, s.q) < 0)
+      bad.push(s.name + ' пересекает ' + t.name);
     return bad;                                // должно быть []
     ```
-    Не пусто: сначала сдвинь узел-цель (`node.x/y`) так, чтобы прямая шла мимо (дёшево, коннектор сам перестроится);
+    Не пусто: сначала сдвинь узел-цель или его ряд (`node.x/y`) прямо под родителя, чтобы прямая шла мимо (дёшево, коннектор сам перестроится);
     не выходит — замени стрелку овалом-входом (перегенерируй схему с тем же `fileKey`, старую удали).
 12. `generate_diagram` без `fileKey` создаёт новую доску; если инструмент просит `planKey`, возьми его из `whoami`.
 
