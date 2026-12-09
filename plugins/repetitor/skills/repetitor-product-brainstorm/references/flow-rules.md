@@ -31,13 +31,23 @@
     const lanes = figma.currentPage.children
       .filter(n => n.type === 'SECTION' && /^[A-Z] · /.test(n.name))
       .sort((a, b) => a.name.localeCompare(b.name));
+    const ids = lanes.map(s => new Set(s.findAll(() => true).map(n => n.id)));
+    const lane = id => ids.findIndex(set => set.has(id));
+    const cons = figma.currentPage.findAll(n => n.type === 'CONNECTOR');
     const x0 = Math.min(...lanes.map(s => s.x)); let y = Math.min(...lanes.map(s => s.y));
-    for (const s of lanes) { s.x = x0; s.y = y; y += s.height + 120; }
-    figma.currentPage.findAll(n => n.type === 'CONNECTOR' && n.parent.type !== 'SECTION')
-      .forEach(c => { c.connectorLineType = 'STRAIGHT'; });
+    for (const [i, s] of lanes.entries()) {   // ряд встаёт под узлом-родителем из ряда выше
+      const xs = [];
+      for (const c of cons) {
+        const a = c.connectorStart.endpointNodeId, b = c.connectorEnd.endpointNodeId;
+        if (a && b && lane(b) === i && lane(a) >= 0 && lane(a) < i)
+          xs.push((await figma.getNodeByIdAsync(a)).absoluteBoundingBox.x);
+      }
+      s.x = xs.length ? Math.min(...xs) - 80 : x0; s.y = y; y += s.height + 120;
+    }
+    cons.filter(c => c.parent.type !== 'SECTION').forEach(c => { c.connectorLineType = 'STRAIGHT'; });
     return lanes.map(s => s.id);
     ```
-    Стрелки между рядами после переноса изгибаются петлями, поэтому скрипт делает их прямыми.
+    Ряд-ветка встаёт под свой узел-родитель (без длинных диагоналей); стрелки между рядами скрипт делает прямыми.
 11. `generate_diagram` без `fileKey` создаёт новую доску; если инструмент просит `planKey`, возьми его из `whoami`.
 
 ## Пример

@@ -19,7 +19,7 @@ Use this list when adding components. Items needed by both runs come first.
 
 ## p1 only (food delivery)
 Venue card, Menu item, Venue cover, Media/Photo (radius + placeholder), Current order bar, Order stepper, Courier card, Address header, Map placeholder, Floating cart, OTP error state.
-Icons: Pin, Bag, Minus, Scooter, Store, Receipt, Trash, Image, Share, Logout, Help.
+Icons: Pin (локация; пока Globe), Bag, Minus, Scooter, Store, Receipt, Trash, Image, Share, Logout, Help.
 
 ## p2 only (family budget)
 Amount display (NumXL with sign/currency), Donut chart (shares + legend), Category tile with icon (needs category icons), Goal card (name, «собрано из N», %), Contribution row (avatar, sum, mini bar), Settings row (icon, title, caption, Switch), Settings group (card wrapper), Radio row, Category row (initials or icon + count), Icon picker (grid), Code card (code + «Копировать»), Chip with avatar, Segmented «Выбран» property, Button «Опасный Ghost», Limit alert, Permission dialog, Dialog «Заголовок»/«Описание» properties, Code field (6 cells).

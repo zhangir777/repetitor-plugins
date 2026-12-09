@@ -1,4 +1,4 @@
-# Components v3.2.0 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.7 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -26,7 +26,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Input | 266:43 | Текст, Вид=Поиск с фильтром/Поиск/Телефон | 350×56 | |
 | OTP cell | 266:81 | Состояние=Заполнена/Активна/Пустая | 80×64 | retext '4' for the digit; 4 in a row, gap 10 |
 | Chip | 266:110 | Текст, Состояние=Обычный/Выбран/Фильтр со снятием | hug×38 | row: HORIZONTAL gap 8, wrap |
-| Segmented | 266:155 | Пунктов=2/3 | 350×48 | retext 'Онлайн', 'У репетитора' |
+| Segmented | 266:155 | Пунктов=2/3 | 350×48 | retext 'Онлайн', 'У репетитора'; Пунктов=3: 'Все', 'Репетиторы', 'ИИ' |
 | Switch | 266:197 | Вкл=Да/Нет | 52×32 | |
 | Radio | 266:222 | Выбран=Да/Нет | 24×24 | |
 | Range slider | 266:241 | — | 350×28 | |
@@ -72,7 +72,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 ## Profile (page 274:230)
 | Name | id | Props | Size |
 |---|---|---|---|
-| Profile row | 274:237 | Имя, Подпись | 350×72 |
+| Profile row | 274:237 | Имя, Подпись | 350×72 | аватар: FRAME `avatar` → `tint(row.findOne(n => n.name === 'avatar'), i)` |
 | Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 |
 | Progress card | 274:287 | Цель, Процент | 350×72. Fill width does NOT follow «Процент» (default 72% = 216 of 318 px; resize is ignored in an instance). Set it: `const bar = inst.findOne(n => n.name === 'progress'); bar.children[0].layoutSizingHorizontal = 'FILL'; bar.paddingRight = Math.round(bar.width * (1 - pct / 100));` |
 | Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4' (Значение=Нет: только 'Помощь'); pick an icon that matches the text |
