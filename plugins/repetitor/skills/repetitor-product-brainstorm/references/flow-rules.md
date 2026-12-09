@@ -1,6 +1,6 @@
 # Схема экранов в FigJam
 
-Рисуй через `generate_diagram`, тип `flowchart LR`. Перед вызовом загрузи скилл `figma:figma-generate-diagram`.
+Рисуй через `generate_diagram`, тип `flowchart LR`. Перед вызовом загрузи скилл `figma-generate-diagram` (в Claude Code: `figma:figma-generate-diagram`).
 Одна схема на фичу.
 
 | Фигура | Значение | В Mermaid |
@@ -24,6 +24,17 @@
 7. id узлов латиницей в camelCase. Не `end`, `graph`, `subgraph`.
 8. Без эмодзи, HTML и `\n` в подписях. Подписи с символами в кавычках.
 9. После генерации сверь узлы с таблицей экранов в brief.md и впиши ссылку на доску в раздел «Схема».
+10. Все узлы, включая старт, финиш и ромбы, лежат внутри какого-то ряда. `generate_diagram` раскидывает ряды
+    влево и вправо (`flowchart TB` и `direction LR` не помогают), поэтому сразу после генерации поставь их
+    друг под другом одним вызовом `use_figma` (FigJam) и сделай скриншот доски:
+    ```js
+    const lanes = figma.currentPage.children
+      .filter(n => n.type === 'SECTION' && /^[A-Z] · /.test(n.name))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const x0 = Math.min(...lanes.map(s => s.x)); let y = Math.min(...lanes.map(s => s.y));
+    for (const s of lanes) { s.x = x0; s.y = y; y += s.height + 120; }
+    return lanes.map(s => s.id);
+    ```
 
 ## Пример
 

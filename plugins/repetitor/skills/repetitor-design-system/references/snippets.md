@@ -1,6 +1,6 @@
 # Рецепты для use_figma (v3.1.0)
 
-Все рецепты идут ПОСЛЕ вставленных `prelude.js` + `section.js`. Переменные `screen`, `body` берутся из `const { screen, body } = await mkFlowScreen(sec, {area, code, name, when, notes, row, col, tab, under})` (в старых рецептах ниже это `mkStep`/`pairUp` из `flow.js`).
+Все рецепты идут ПОСЛЕ вставленных `prelude.js` + `section.js`. Переменные `screen`, `body` берутся из `const { screen, body } = await mkFlowScreen(sec, {area, code, name, when, notes, row, col, tab, under})` Рецепты дают только содержимое `body`; `row`/`col`/`code` подставь свои.
 Проверено на досках «Flow examples (v3.0.0)»: 325:313, 328:325, 329:604, вход 346:1422, профиль и уведомления 353:1966.
 
 ## Пружина (прижать низ экрана)
@@ -48,7 +48,7 @@ for (const [t, s] of [['10:00','Нет'],['12:00','Да'],['15:00','Нет']]) {
 ## Профиль репетитора (hero + статы + Bottom bar)
 
 ```js
-({ screen, body } = await mkStep(row, 2, 'Профиль', '...', { tab: null }));
+({ screen, body } = await mkFlowScreen(sec, { area:'Профиль', code:'A2', name:'Профиль', when:'тап по карточке', row:0, col:1 }));
 const hero = await mk('Tutor hero', {}, null); screen.insertChild(screen.children.indexOf(body), hero);
 await txt(body, 'Айгерим Касымова', 'H2', 'text');
 await txt(body, 'Математика и ЕНТ · 7–11 класс', 'BodyM', 'muted');
@@ -107,7 +107,7 @@ await mk('Button', { 'Вид': 'Primary', 'Текст': 'Оплатить 5 000 
 ## Вход по email и ошибки
 
 ```js
-({ screen, body } = await mkStep(row, 1, 'Вход', 'Почта и пароль.', { tab: null }));
+({ screen, body } = await mkFlowScreen(sec, { area:'Вход', code:'A1', name:'Вход', when:'открыл приложение', row:0, col:0 }));
 await txt(body, 'С возвращением!', 'H1', 'text');
 const em = await mk('Text field', { 'Метка': 'Email', 'Иконка': 'Mail', 'Показать подсказку': false }, body, 'FILL');
 await mk('Password field', { 'Метка': 'Пароль', 'Показать подсказку': false }, body, 'FILL');
@@ -170,7 +170,9 @@ push(body); await mk('Button', { 'Вид': 'Primary', 'Текст': 'Отпра�
 ## После сборки
 
 ```js
-const dk = await pairUp(b);   // рядом с каждым Light-экраном его Dark-копия (режим 229:9)
-return { board: b.id, dark: dk };
+await pairAll(sec);   // справа от каждого Dark-экрана его Light-копия (x+415)
+// затем link(...) для всех стрелок, потом fit(sec)
+fit(sec);
+return { section: sec.id };
 ```
-Затем `audit.js` (ROOT = id доски) и скриншот доски.
+Затем `audit.js` (ROOT = id секции) и скриншот секции.

@@ -1,6 +1,6 @@
 ---
 name: repetitor-product-brainstorm
-description: "v3.3.1 — Брейншторм продукта и фич для «Репетитор рядом»: от идеи до брифа фичи (features/<фича>/brief.md) и схемы экранов в FigJam, по которым скилл repetitor-design-system собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Also use when the user says «брейншторм», «придумаем фичу», «бриф», «схема экранов», «флоучарт», «FigJam»."
+description: "v3.3.2 — Брейншторм продукта и фич для «Репетитор рядом»: от идеи до брифа фичи (features/<фича>/brief.md) и схемы экранов в FigJam, по которым скилл repetitor-design-system собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Also use when the user says «брейншторм», «придумаем фичу», «бриф», «схема экранов», «флоучарт», «FigJam»."
 ---
 
 # Брейншторм продукта «Репетитор рядом»
@@ -31,7 +31,7 @@ description: "v3.3.1 — Брейншторм продукта и фич для 
    у конкурентов. Флоу из одного счастливого пути не сдаётся.
 6. **Показать** сценарии и список экранов. Жди «ок». Без «ок» бриф не пиши.
 7. **Записать** `features/<фича>/brief.md`.
-8. **Нарисовать** схему в FigJam: сначала загрузи скилл `figma:figma-generate-diagram`, потом `generate_diagram`
+8. **Нарисовать** схему в FigJam: сначала загрузи скилл `figma-generate-diagram` (в Claude Code: `figma:figma-generate-diagram`), потом `generate_diagram`
    (flowchart LR). Ссылку на доску впиши в раздел «Схема» брифа.
 9. **Сверить:** каждый экран брифа есть на схеме, каждый узел-экран схемы есть в брифе, коды и названия совпадают,
    у каждой стрелки между экранами есть подпись-действие.
