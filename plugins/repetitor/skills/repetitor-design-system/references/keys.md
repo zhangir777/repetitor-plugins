@@ -1,4 +1,4 @@
-# Components v3.3.13 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.14 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -39,7 +39,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12. Defaults: ИИ-репетитор = 'ИИ-репетитор', 'Ответит даже в 2 ночи'; Серия = '12', 'дней подряд без пропусков' — retext both texts |
 | Section header | 270:124 | Заголовок, Ссылка | 350×21 | |
 | Results bar | 270:146 | Количество | 350×20 | |
-| Avatar | 270:187 | Размер=32/36/40/44/52/72/96 | | retext 'ДС' |
+| Avatar | 270:187 | Размер=32/36/40/44/52/72/96 | | retext 'ДС'; default fill is accent4 (mint): on a mint/accent4 or tutor-card background set fill pill + text pillTx |
 | Stat card | 270:217 | Значение, Подпись | 110×69 | three in a row, gap 10 |
 | Review card | 270:243 | Автор, Отзыв | 350×110 | retext 'ДС' (инициалы), '5.0' (оценка) |
 | Booking tutor | 270:274 | Цена | 350×68 | retext 'Айгерим Касымова', 'Пробный урок · 30…' |
@@ -76,7 +76,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 |
 | Progress card | 274:287 | Цель, Процент | 350×72. Fill width does NOT follow «Процент» (default 72% = 216 of 318 px; resize is ignored in an instance). Set it: `const bar = inst.findOne(n => n.name === 'progress'); bar.children[0].layoutSizingHorizontal = 'FILL'; bar.paddingRight = Math.round(bar.width * (1 - pct / 100));` |
 | Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4' (Значение=Нет: только 'Помощь'); pick an icon that matches the text |
-| Tutor hero | 274:364 | Статус | 390×250 — put directly in screen (full width), not in body. Has NO name: add H2 name + Body/M muted subtitle + 3 Stat cards at top of body |
+| Tutor hero | 274:364 | Статус | 390×250 — put directly in screen (full width), not in body. Has NO name: add H2 name + Body/M muted subtitle + 3 Stat cards at top of body. Has a built-in Content/Heart button top right: use it for «в избранное», do not add a second heart |
 | Secure note | 274:397 | Текст | 350×16 | текст HUG в одну строку: длиннее ~40 знаков вылезает за край. Длинный: `t.layoutSizingHorizontal='FILL'; t.textAutoResize='HEIGHT'` |
 
 ## States and overlays (page 277:230)
@@ -105,7 +105,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 ## Feedback (page 277:230, added in 3.1.0)
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
-| Toast | 342:122 | Закрыть (bool), Тип=Успех/Ошибка/Инфо | 350×67 | texts only via retext; default texts DIFFER per Тип: Успех 'Запись подтверждена' / 'Урок 12 декабря в 16:30', Ошибка 'Не удалось отправить' / 'Проверьте интернет и повторите', Инфо 'Код отправлен' / 'Проверьте почту aigerim@mail.kz'; put above Tab bar or absolute at top |
+| Toast | 342:122 | Закрыть (bool), Тип=Успех/Ошибка/Инфо | 350×67 | texts only via retext; default texts DIFFER per Тип: Успех 'Запись подтверждена' / 'Урок 12 декабря в 16:30', Ошибка 'Не удалось отправить' / 'Проверьте интернет и повторите', Инфо 'Код отправлен' / 'Проверьте почту aigerim@mail.kz'; put above Tab bar or absolute at top. NO action button: for «Отменить» put it in the 2nd text ('Нажмите, чтобы отменить') |
 | Dialog | 342:185 | Вид=Обычный/Опасный | 350×335 | over Scrim, absolute and centred; Обычный: retext 'Отменить урок?', 'Урок 12 декабря…'; Опасный: retext 'Выйти из аккаунта?', 'Чтобы снова войти…'; 2 кнопки = вложенные Button: `setProperties({ 'Текст#265:0': '…' })` |
 | Notification row | 342:238 | Заголовок, Описание, Время, Непрочитано=Да/Нет | 350×108 | list on the «Уведомления» screen |
 

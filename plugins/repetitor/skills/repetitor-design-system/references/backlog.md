@@ -66,3 +66,8 @@ Settings row (повтор), Time picker (тихие часы), Segmented с в�
 Иконки Video/Camera, CalendarPlus, Download/Share; Radio row и Settings row (повтор); Badge / Status pill;
 Day cell Выбран+Есть; Segmented с выбором активного пункта (повтор). Аудит: контент body под Tab bar,
 декор под muted-текстом. FigJam: подписи между близкими узлами ряда налезают на узлы.
+
+## Run p16 (избранное и сравнение)
+Bottom sheet со слотом (сортировка собрана вручную); таблица сравнения 2-3 репетиторов; иконки HeartFilled,
+ArrowUpDown, Trash; Toast с кнопкой-действием («Отменить»); бейдж «Недоступен»; сердечко в Tutor card.
+FigJam: подписи длиннее 15 знаков между близкими узлами ряда снова налезают на узлы.
