@@ -1,6 +1,6 @@
 # Рецепты для use_figma (v3.1.0)
 
-Все рецепты идут ПОСЛЕ вставленных `prelude.js` + `section.js` (или старого `flow.js`). Переменные `screen`, `body`, `row` берутся из `mkStep`.
+Все рецепты идут ПОСЛЕ вставленных `prelude.js` + `section.js`. Переменные `screen`, `body` берутся из `const { screen, body } = await mkFlowScreen(sec, {area, code, name, when, notes, row, col, tab, under})` (в старых рецептах ниже это `mkStep`/`pairUp` из `flow.js`).
 Проверено на досках «Flow examples (v3.0.0)»: 325:313, 328:325, 329:604, вход 346:1422, профиль и уведомления 353:1966.
 
 ## Пружина (прижать низ экрана)
@@ -97,7 +97,7 @@ await txt(body, 'Оплата', 'H2', 'text');
 await mk('Booking tutor', { 'Цена': '5 000 ₸' }, body, 'FILL');
 await txt(body, 'Способ оплаты', 'H3', 'text');
 await mk('Payment option', { 'Выбран': 'Да' }, body, 'FILL');
-const po = await mk('Payment option', { 'Выбран': 'Нет' }, body, 'FILL'); await retext(po, 'Kaspi Gold', 'Visa');
+const po = await mk('Payment option', { 'Выбран': 'Нет' }, body, 'FILL'); await retext(po, 'Apple Pay', 'Visa'); await retext(po, 'Быстро, без ввода карты', '•••• 1234');
 await mk('Order summary', {}, body, 'FILL');   // суммы и предмет — только retext, сверить со сценарием
 push(body);
 await mk('Secure note', { 'Текст': 'Оплата защищена' }, body, 'FILL');

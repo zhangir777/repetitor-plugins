@@ -1,5 +1,5 @@
 // prelude v3.2.0 — «Пластилин 2.0». Paste at the top of EVERY use_figma call.
-// File: «Репетитор рядом» udpcHLKVTTYt66l2tiW2AU. Fonts: Rubik (headings) + Nunito (text). No Inter.
+// File: «Репетитор рядом» udpcHLKVTTYt66l2tiW2AU, shared copy ymCGzNIv2iPPZLbW5AxVhi or your own Duplicate (same IDs). Fonts: Rubik (headings) + Nunito (text). No Inter.
 
 // ---- Colour variables (collection 229:8056, modes Light 229:8 / Dark 229:9) ----
 const COLORS_COLLECTION = 'VariableCollectionId:229:8056', MODE_LIGHT = '229:8', MODE_DARK = '229:9';

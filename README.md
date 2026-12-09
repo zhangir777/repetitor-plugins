@@ -21,7 +21,7 @@
 
 1. `git clone https://github.com/zhangir777/repetitor-plugins` (или открой файлы по ссылке).
 2. Прочитай `plugins/repetitor/skills/repetitor-design-system/SKILL.md`, затем `references/keys.md`, `tokens.md`, `icons.md`, `snippets.md`. Код `references/prelude.js` и `references/audit.js` вставляй целиком в каждый вызов `use_figma`.
-3. Работай в файле Figma `udpcHLKVTTYt66l2tiW2AU` (страница sandbox). ID компонентов и переменных из справочников действуют в этом файле (библиотека опубликована в команду, Primitives скрыт). Нужен доступ на редактирование.
+3. Открой рабочую копию https://www.figma.com/design/ymCGzNIv2iPPZLbW5AxVhi и сделай свою (Duplicate). Каждый новый агент работает только в своей копии; общую копию и оригинал `udpcHLKVTTYt66l2tiW2AU` не меняй. ID компонентов и переменных из справочников действуют в любой копии.
 4. Собирай экраны только из компонентов и переменных системы, в конце запускай аудит.
 
 ## Для любого агента по ссылке (например, проверка преподавателем)
@@ -32,9 +32,10 @@
 1. Брейншторм: `plugins/repetitor/skills/repetitor-product-brainstorm/SKILL.md` → ресёрч конкурентов,
    `features/<фича>/brief.md`, схема в FigJam.
 2. Дизайн: `plugins/repetitor/skills/repetitor-design-system/SKILL.md` → секция «<Раздел> — флоу» в Figma.
-3. Файл Figma: открой https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU и сделай копию
-   (меню файла → Duplicate). Работай в копии: ID компонентов и переменных в ней те же, стили `prelude.js`
-   находит по имени сам. Оригинал не меняй.
+3. Файл Figma: открой рабочую копию https://www.figma.com/design/ymCGzNIv2iPPZLbW5AxVhi (доступ по ссылке,
+   можно копировать) и сделай свою копию (меню файла → Duplicate). Каждый новый агент работает только в своей
+   копии: ID компонентов и переменных в ней те же, стили `prelude.js` находит по имени сам. Общую копию и
+   оригинал `udpcHLKVTTYt66l2tiW2AU` не меняй.
 4. Нужны Figma MCP (`use_figma`, `generate_diagram`) и веб-поиск для ресёрча.
 
 ## Обновление
@@ -60,7 +61,7 @@ plugins/repetitor/skills/repetitor-design-system/
   references/audit.js      проверка макета
   references/keys.md       ID и ключи компонентов (в том числе расширенные)
   references/tokens.md     переменные и текстовые стили
-  references/icons.md      123 иконки
+  references/icons.md      37 иконок
   references/changelog.md  история версий
 plugins/repetitor/skills/repetitor-product-brainstorm/
   SKILL.md                 брейншторм → ресёрч → бриф → FigJam

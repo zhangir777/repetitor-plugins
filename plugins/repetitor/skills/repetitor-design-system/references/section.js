@@ -78,6 +78,7 @@ async function pairAll(sec) {
 //   next column one row lower, so the line runs through the empty gap between columns.
 // DOWN: Light(from) bottom -> Dark(to) top, only for a screen placed with under:from (vertical line).
 async function link(sec, from, to, label = '', dir = 'RIGHT') {
+  await loadDS();
   const src = await figma.getNodeByIdAsync(ARROW_SRC); if (!src) throw new Error('No arrow source ' + ARROW_SRC);
   const a = src.clone(); sec.appendChild(a);
   const f = findScreen(sec, from, 'Light'), t = findScreen(sec, to, 'Dark');

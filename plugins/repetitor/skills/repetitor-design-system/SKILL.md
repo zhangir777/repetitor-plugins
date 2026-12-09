@@ -1,15 +1,15 @@
 ---
 name: repetitor-design-system
-description: "v3.3.0 — Design system «Репетитор рядом», стиль «Пластилин 2.0» (поиск репетиторов и AI-репетиторов: фиолетовый акцент, мягкие тени, круглые формы, Rubik + Nunito, Light/Dark через режим переменных). 62 компонента на 8 страницах (навигация, кнопки, поля, карточки, расписание, чат, профиль, состояния) + 37 иконок. Use when building, editing or reviewing screens, flows, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, OTP, search, tutor list, tutor profile, booking, payment, schedule, chats, AI tutor, profile, empty/error states, filters. Флоу (flow) собирается по уроку 8: сначала бриф и схема FigJam (нет брифа — repetitor-product-brainstorm), потом одна Figma section на раздел «<Раздел> — флоу», ряды сверху вниз, экраны слева направо, пара Dark + Light, подпись над экраном, заметки под ним, стрелки-коннекторы с подписями. Also use when the user says «по дизайн-системе», «собери экран», «собери флоу», «флоу», «user flow», «проверь макет», «Пластилин», «Репетитор рядом»."
+description: "v3.3.1 — Design system «Репетитор рядом», стиль «Пластилин 2.0» (поиск репетиторов и AI-репетиторов: фиолетовый акцент, мягкие тени, круглые формы, Rubik + Nunito, Light/Dark через режим переменных). 62 компонента на 8 страницах (навигация, кнопки, поля, карточки, расписание, чат, профиль, состояния) + 37 иконок. Use when building, editing or reviewing screens, flows, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, OTP, search, tutor list, tutor profile, booking, payment, schedule, chats, AI tutor, profile, empty/error states, filters. Флоу (flow) собирается по уроку 8: сначала бриф и схема FigJam (нет брифа — repetitor-product-brainstorm), потом одна Figma section на раздел «<Раздел> — флоу», ряды сверху вниз, экраны слева направо, пара Dark + Light, подпись над экраном, заметки под ним, стрелки-коннекторы с подписями. Also use when the user says «по дизайн-системе», «собери экран», «собери флоу», «флоу», «user flow», «проверь макет», «Пластилин», «Репетитор рядом»."
 ---
 
-# Репетитор рядом: система дизайна v3.3.0 («Пластилин 2.0»)
+# Репетитор рядом: система дизайна v3.3.1 («Пластилин 2.0»)
 
 Мобильное приложение (390×844) для поиска репетиторов и AI-репетиторов. Характер: мягкий, дружелюбный, объёмный.
 Фиолетовый акцент, большие радиусы, тени вместо рамок, цветные плитки (accent2..5), фон bg с двумя декоративными кругами.
 Шрифты: Rubik Bold (заголовки, цифры), Nunito (текст). Inter и другие шрифты не используются.
 
-Файл Figma «Репетитор рядом»: `udpcHLKVTTYt66l2tiW2AU`. Все ID ниже работают только в нём.
+Файл Figma «Репетитор рядом»: `udpcHLKVTTYt66l2tiW2AU` (оригинал), общая копия `ymCGzNIv2iPPZLbW5AxVhi`. Все ID ниже работают в них и в любом их Duplicate. Новый агент не меняет ни оригинал, ни общую копию: делает свою копию (Duplicate) и работает в ней.
 
 ## Быстрый старт
 

@@ -44,7 +44,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Review card | 270:243 | Автор, Отзыв | 350×110 | |
 | Booking tutor | 270:274 | Цена | 350×68 | retext 'Айгерим Касымова', 'Пробный урок · 30…' |
 | Order summary | 270:311 | — | 350×180 | retext lines ('2 500 ₸', 'Итого'...) |
-| Payment option | 270:358 | Выбран=Да/Нет | 350×72 | retext 'Kaspi Gold', '•••• 4417' |
+| Payment option | 270:358 | Выбран=Да/Нет | 350×72 | Да: 'Kaspi Gold', '•••• 4417'; Нет: 'Apple Pay', 'Быстро, без ввода карты' (retext по этим строкам) |
 | Booking details | 270:403 | — | 350×138 | retext 'Ср, 9 декабря', '16:30–17:00', 'Онлайн · Zoom' |
 | Bottom bar | 270:433 | — | 390×105 | price + CTA; put OUTSIDE body, before Tab bar or instead of it; retext '5 000 ₸', 'Записаться' |
 
