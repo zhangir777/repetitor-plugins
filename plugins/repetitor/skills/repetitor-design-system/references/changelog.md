@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.3 — 2026-12-09
+
+- По прогону agy (перенос и отмена урока): Text field — иконка Message (Edit в наборе нет).
+- Dialog: тексты обоих видов для retext, 2 кнопки — вложенные Button, `setProperties({ 'Текст#265:0': … })`.
+- Menu row (Значение=Нет: «Помощь») и Empty state (Нет сети: «Нет соединения») — тексты по умолчанию.
+
 ## 3.3.2 — 2026-12-09
 
 - Рецепты в snippets.md на `mkFlowScreen` / `pairAll` (без старых `mkStep` / `pairUp`); audit — ROOT = секция.

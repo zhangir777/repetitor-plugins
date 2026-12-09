@@ -154,7 +154,10 @@ await mk('Notification row', { 'Непрочитано': 'Нет' }, body, 'FILL
 const scrim = await mk('Scrim', {}, screen); scrim.layoutPositioning = 'ABSOLUTE'; scrim.x = 0; scrim.y = 0;
 const dl = await mk('Dialog', { 'Вид': 'Опасный' }, screen); dl.layoutPositioning = 'ABSOLUTE';
 dl.x = 20; dl.y = (844 - dl.height) / 2;
-await retext(dl, 'Отменить урок?', 'Отменить урок?'); await retext(dl, 'Урок 12', 'Урок 12 декабря в 16:30 с Айгерим К.');
+await retext(dl, 'Выйти из аккаунта?', 'Отменить урок?'); await retext(dl, 'Чтобы снова войти', 'Урок 12 декабря в 16:30 с Айгерим К.');
+const [b1, b2] = dl.findAll(n => n.type === 'INSTANCE' && n.name === 'Button');  // вложенные кнопки
+b1.setProperties({ 'Текст#265:0': 'Отменить урок' }); b2.setProperties({ 'Текст#265:0': 'Не отменять' });
+// Вид=Обычный: retext 'Отменить урок?', 'Урок 12'
 // перенос: обычный экран с Radio (причина) + Day cell + Time chip, Button Primary «Перенести»
 ```
 

@@ -75,7 +75,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Profile row | 274:237 | Имя, Подпись | 350×72 |
 | Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 |
 | Progress card | 274:287 | Цель, Процент | 350×72 |
-| Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4'; pick an icon that matches the text |
+| Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4' (Значение=Нет: только 'Помощь'); pick an icon that matches the text |
 | Tutor hero | 274:364 | Статус | 390×250 — put directly in screen (full width), not in body. Has NO name: add H2 name + Body/M muted subtitle + 3 Stat cards at top of body |
 | Secure note | 274:397 | Текст | 350×16 |
 
@@ -83,7 +83,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Name | id | Props | Size |
 |---|---|---|---|
 | Skeleton | 277:240 | Вид=Карточка/Строка | 350×88 |
-| Empty state | 277:281 | Вид=Пусто/Нет сети | 350×249, retext 'Никого не нашли' |
+| Empty state | 277:281 | Вид=Пусто/Нет сети | 350×249, retext 'Никого не нашли', 'Очно по китайскому…' (Вид=Нет сети: 'Нет соединения', 'Проверьте интернет…') |
 | Error banner | 277:322 | Заголовок, Текст | 350×89 |
 | Filter sheet | 277:382 | — | 390×608, absolute at bottom (y=236) over Scrim |
 | Scrim | 277:436 | — | 390×844, absolute (x=0,y=0) |
@@ -106,7 +106,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
 | Toast | 342:122 | Закрыть (bool), Тип=Успех/Ошибка/Инфо | 350×67 | texts only via retext; default texts DIFFER per Тип: Успех 'Запись подтверждена' / 'Урок 12 декабря в 16:30', Ошибка 'Не удалось отправить' / 'Проверьте интернет и повторите', Инфо 'Код отправлен' / 'Проверьте почту aigerim@mail.kz'; put above Tab bar or absolute at top |
-| Dialog | 342:185 | Вид=Обычный/Опасный | 350×335 | over Scrim, absolute and centred; retext 'Отменить урок?', 'Урок 12 декабря…' |
+| Dialog | 342:185 | Вид=Обычный/Опасный | 350×335 | over Scrim, absolute and centred; Обычный: retext 'Отменить урок?', 'Урок 12 декабря…'; Опасный: retext 'Выйти из аккаунта?', 'Чтобы снова войти…'; 2 кнопки = вложенные Button: `setProperties({ 'Текст#265:0': '…' })` |
 | Notification row | 342:238 | Заголовок, Описание, Время, Непрочитано=Да/Нет | 350×108 | list on the «Уведомления» screen |
 
 ## Publish keys (only for importComponentByKeyAsync from ANOTHER file; in this file use mk())
