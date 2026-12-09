@@ -24,6 +24,19 @@
 3. Работай в файле Figma `udpcHLKVTTYt66l2tiW2AU` (страница sandbox). ID компонентов и переменных из справочников действуют в этом файле (библиотека опубликована в команду, Primitives скрыт). Нужен доступ на редактирование.
 4. Собирай экраны только из компонентов и переменных системы, в конце запускай аудит.
 
+## Для любого агента по ссылке (например, проверка преподавателем)
+
+Скажи своему агенту: «Возьми скиллы из https://github.com/zhangir777/repetitor-plugins и сделай флоу фичи <…>»
+(или «…для продукта <тема>» — тогда страница «Продукт · <тема>»).
+
+1. Брейншторм: `plugins/repetitor/skills/repetitor-product-brainstorm/SKILL.md` → ресёрч конкурентов,
+   `features/<фича>/brief.md`, схема в FigJam.
+2. Дизайн: `plugins/repetitor/skills/repetitor-design-system/SKILL.md` → секция «<Раздел> — флоу» в Figma.
+3. Файл Figma: открой https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU и сделай копию
+   (меню файла → Duplicate). Работай в копии: ID компонентов и переменных в ней те же, стили `prelude.js`
+   находит по имени сам. Оригинал не меняй.
+4. Нужны Figma MCP (`use_figma`, `generate_diagram`) и веб-поиск для ресёрча.
+
 ## Обновление
 
 ```
@@ -42,10 +55,16 @@ https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU (Foundations, Components, Ke
 plugins/repetitor/.claude-plugin/plugin.json
 plugins/repetitor/skills/repetitor-design-system/
   SKILL.md
+  references/prelude.js    общий код для use_figma (вставлять первым)
+  references/section.js    секция флоу, стрелки
+  references/audit.js      проверка макета
   references/keys.md       ID и ключи компонентов (в том числе расширенные)
   references/tokens.md     переменные и текстовые стили
   references/icons.md      123 иконки
   references/changelog.md  история версий
+plugins/repetitor/skills/repetitor-product-brainstorm/
+  SKILL.md                 брейншторм → ресёрч → бриф → FigJam
+  references/brief-template.md, flow-rules.md
 ```
 
 ## Версии
