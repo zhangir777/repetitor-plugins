@@ -1,4 +1,4 @@
-# Components v3.3.15 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.16 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -35,7 +35,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
 | Tutor card | 270:18 | Имя, Предметы, Цена | 350×212 | retext 'АК' (initials), '4.9 · 128'; colour in a list: tint(card, i) |
-| Next lesson | 270:59 | Когда, Урок | 350×139 | Когда (левая метка, default 'ЗАВТРА · 18:00') и Урок (строка предмет · имя, default 'Английский с Daniel') — только `setProperties({'Когда#270:3':…, 'Урок#270:4':…})`, retext их не меняет. Отдельно retext правую плашку 'через 21 ч' (согласуй с Когда), инициалы 'DB', 'Zoom · 60 минут', 'Войти' |
+| Next lesson | 270:59 | Когда, Урок | 350×139 | Когда (левая метка, default 'ЗАВТРА · 18:00') и Урок (строка предмет · имя, default 'Английский с Daniel') — только свойствами: `mk('Next lesson',{'Когда':…,'Урок':…})` (суффикс `#270:3` mk подставит сам), retext их не меняет. Отдельно retext правую плашку 'через 21 ч' (согласуй с Когда), инициалы 'DB', 'Zoom · 60 минут', 'Войти' |
 | Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12. Defaults: ИИ-репетитор = 'ИИ-репетитор', 'Ответит даже в 2 ночи'; Серия = '12', 'дней подряд без пропусков' — retext both texts |
 | Section header | 270:124 | Заголовок, Ссылка | 350×21 | |
 | Results bar | 270:146 | Количество | 350×20 | |
@@ -72,7 +72,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 ## Profile (page 274:230)
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
-| Profile row | 274:237 | Имя, Подпись | 350×72 | аватар: FRAME `avatar` → `tint(row.findOne(n => n.name === 'avatar'), i)` |
+| Profile row | 274:237 | Имя, Подпись | 350×72 | аватар: FRAME `avatar` → `tint(row.findOne(n => n.name === 'avatar'), i)`; инициалы (default 'АН') меняются только retext |
 | Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 |
 | Progress card | 274:287 | Цель, Процент | 350×72. Fill width does NOT follow «Процент» (default 72% = 216 of 318 px; resize is ignored in an instance). Set it: `const bar = inst.findOne(n => n.name === 'progress'); bar.children[0].layoutSizingHorizontal = 'FILL'; bar.paddingRight = Math.round(bar.width * (1 - pct / 100));` |
 | Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4' (Значение=Нет: только 'Помощь'); pick an icon that matches the text |
