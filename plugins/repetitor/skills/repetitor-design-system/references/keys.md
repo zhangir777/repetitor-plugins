@@ -1,4 +1,4 @@
-# Components v3.3.14 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.15 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -16,7 +16,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 |---|---|---|---|---|
 | Tab bar | 264:101 | Вкладка=Главная/Поиск/Чаты/Мои уроки/Профиль | 390×98 | always last child of screen |
 | Status bar | 264:107 | — | 390×40 | always first child of screen |
-| Header | 268:226 | Вид=Назад/Раздел/Приветствие/Чат | 350×44 | Назад = only arrow (title is a separate H2 below); Раздел: retext 'СООБЩЕНИЯ'; Приветствие: 'Привет, Алия', 'Алматы…', 'АН'; Чат: 'Айгерим Касымова', 'онлайн', 'АК' |
+| Header | 268:226 | Вид=Назад/Раздел/Приветствие/Чат | 350×44 | Назад = only arrow (title is a separate H2 below); Раздел: retext 'СООБЩЕНИЯ'; Приветствие: 'Привет, Алия', 'Алматы…', 'АН'; Чат: 'Айгерим Касымова', 'онлайн', 'АК'. Раздел has a built-in «+» icon-btn that cannot be hidden in an instance: where «+» makes no sense use Вид=Назад + H2 title |
 | Button | 265:14 | Текст, Вид=Primary/Secondary/Ghost | 350×60 | one Primary per screen |
 | Icon button | 265:57 | Иконка (ICON name), Вид=Круглая 44/Фильтр 56 со счётчиком | 44×44 | |
 
@@ -100,7 +100,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Or divider | 340:170 | Текст, Вид=С текстом/Линия | 350×18 | between email form and phone/social login |
 | Resend code | 340:198 | Состояние=Таймер/Доступно | hug | under OTP cells; retext 'Отправить код снова че…' to change the timer |
 | Password strength | 340:241 | Уровень=Слабый/Средний/Надёжный | 320×33 → FILL | right under the new-password field |
-| Rating | 340:309 | Оценка=0/4/5 only (no 1–3) | 192×32 | review screen; for 1–3 stars show the number as text |
+| Rating | 340:309 | Оценка=0/4/5 only (no 1–3) | 192×32 | review screen; for 1–3 stars show the number as text. WARNING: Оценка=0 still shows 5 filled yellow stars (only stroke is muted) — for 0 / unrated show text «Нет оценки» or the stars at opacity 0.3, never Оценка=0 as is |
 
 ## Feedback (page 277:230, added in 3.1.0)
 | Name | id | Props | Size | Notes |

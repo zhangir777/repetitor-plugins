@@ -67,6 +67,11 @@ Settings row (повтор), Time picker (тихие часы), Segmented с в�
 Day cell Выбран+Есть; Segmented с выбором активного пункта (повтор). Аудит: контент body под Tab bar,
 декор под muted-текстом. FigJam: подписи между близкими узлами ряда налезают на узлы.
 
+## Run p17 (отзывы и рейтинг)
+Rating: Оценка=0 fill is accent2 (5 yellow stars) — make it muted; add Оценка=1/2/3. Header Раздел: property to hide «+».
+Bottom sheet со слотом (сортировка C3 вручную); Rating breakdown (5★…1★ bars); блок ответа репетитора в Review card;
+иконки Flag, Trash, Edit, ArrowUpDown.
+
 ## Run p16 (избранное и сравнение)
 Bottom sheet со слотом (сортировка собрана вручную); таблица сравнения 2-3 репетиторов; иконки HeartFilled,
 ArrowUpDown, Trash; Toast с кнопкой-действием («Отменить»); бейдж «Недоступен»; сердечко в Tutor card.

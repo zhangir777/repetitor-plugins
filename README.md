@@ -21,7 +21,7 @@
 
 1. `git clone https://github.com/zhangir777/repetitor-plugins` (или открой файлы по ссылке).
 2. Прочитай `plugins/repetitor/skills/repetitor-design-system/SKILL.md`, затем `references/keys.md`, `tokens.md`, `icons.md`, `snippets.md`. Код `references/prelude.js` (и `section.js` для флоу) вставляй целиком в каждый вызов `use_figma`; `audit.js` вставляй после prelude.js только для проверки после сборки (он ничего не меняет).
-3. Открой рабочую копию https://www.figma.com/design/ymCGzNIv2iPPZLbW5AxVhi и сделай свою (Duplicate). Каждый новый агент работает только в своей копии; общую копию и оригинал `udpcHLKVTTYt66l2tiW2AU` не меняй. ID компонентов и переменных из справочников действуют в любой копии.
+3. Открой рабочую копию https://www.figma.com/design/ymCGzNIv2iPPZLbW5AxVhi и сделай свою (Duplicate). Агент только с MCP (Duplicate недоступен) создаёт в общей копии новую страницу со своим именем и работает только на ней; чужие страницы не трогает; оригинал `udpcHLKVTTYt66l2tiW2AU` не меняй. ID компонентов и переменных из справочников действуют в любой копии.
 4. Собирай экраны только из компонентов и переменных системы, в конце запускай аудит.
 
 ## Для любого агента по ссылке (например, проверка преподавателем)
@@ -33,9 +33,9 @@
    `features/<фича>/brief.md`, схема в FigJam.
 2. Дизайн: `plugins/repetitor/skills/repetitor-design-system/SKILL.md` → секция «<Раздел> — флоу» в Figma.
 3. Файл Figma: открой рабочую копию https://www.figma.com/design/ymCGzNIv2iPPZLbW5AxVhi (доступ по ссылке,
-   можно копировать) и сделай свою копию (меню файла → Duplicate). Каждый новый агент работает только в своей
-   копии: ID компонентов и переменных в ней те же, стили `prelude.js` находит по имени сам. Общую копию и
-   оригинал `udpcHLKVTTYt66l2tiW2AU` не меняй.
+   можно копировать) и сделай свою копию (меню файла → Duplicate). Агент только с MCP (Duplicate недоступен)
+   создаёт в общей копии новую страницу со своим именем и работает только на ней, чужие страницы не трогает. ID компонентов и переменных везде те же, стили `prelude.js` находит по имени сам.
+   Оригинал `udpcHLKVTTYt66l2tiW2AU` не меняй.
 4. Нужны Figma MCP (`use_figma`, `generate_diagram`) и веб-поиск для ресёрча.
 
 ## Обновление
