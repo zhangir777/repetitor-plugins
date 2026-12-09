@@ -34,20 +34,26 @@
     const ids = lanes.map(s => new Set(s.findAll(() => true).map(n => n.id)));
     const lane = id => ids.findIndex(set => set.has(id));
     const cons = figma.currentPage.findAll(n => n.type === 'CONNECTOR');
-    const x0 = Math.min(...lanes.map(s => s.x)); let y = Math.min(...lanes.map(s => s.y));
-    for (const [i, s] of lanes.entries()) {   // ряд встаёт под узлом-родителем из ряда выше
-      const xs = [];
-      for (const c of cons) {
-        const a = c.connectorStart.endpointNodeId, b = c.connectorEnd.endpointNodeId;
-        if (a && b && lane(b) === i && lane(a) >= 0 && lane(a) < i)
-          xs.push((await figma.getNodeByIdAsync(a)).absoluteBoundingBox.x);
+    const par = [], px = [];                 // узел-родитель ряда: самый левый вход из ряда выше
+    for (const [i] of lanes.entries()) for (const c of cons) {
+      const a = c.connectorStart.endpointNodeId, b = c.connectorEnd.endpointNodeId;
+      if (a && b && lane(b) === i && lane(a) >= 0 && lane(a) < i) {
+        const x = (await figma.getNodeByIdAsync(a)).absoluteBoundingBox.x;
+        if (par[i] == null || x < px[i]) { par[i] = a; px[i] = x; }
       }
-      s.x = xs.length ? Math.min(...xs) - 80 : x0; s.y = y; y += s.height + 120;
+    }
+    const x0 = Math.min(...lanes.map(s => s.x)); let y = Math.min(...lanes.map(s => s.y));
+    for (const [i, s] of lanes.entries()) {  // ряд под родителем; ранние соседи по родителю правее на 320
+      const sib = lanes.map((_, k) => k).filter(k => par[k] && par[k] === par[i]);
+      s.x = par[i] ? px[i] - 80 + (sib.length - 1 - sib.indexOf(i)) * 320 : x0;
+      s.y = y; y += s.height + 120;
     }
     cons.filter(c => c.parent.type !== 'SECTION').forEach(c => { c.connectorLineType = 'STRAIGHT'; });
     return lanes.map(s => s.id);
     ```
-    Ряд-ветка встаёт под свой узел-родитель (без длинных диагоналей); стрелки между рядами скрипт делает прямыми.
+    Ряд-ветка встаёт под свой узел-родитель (без длинных диагоналей). Если у родителя несколько рядов-веток, последний
+    стоит прямо под ним, а ранние сдвинуты вправо, чтобы прямая стрелка к нижнему не шла поверх верхнего.
+    Стрелки между рядами скрипт делает прямыми (ломаные `ELBOWED` путаются ещё сильнее).
 11. `generate_diagram` без `fileKey` создаёт новую доску; если инструмент просит `planKey`, возьми его из `whoami`.
 
 ## Пример

@@ -39,3 +39,8 @@ Amount display (NumXL with sign/currency), Donut chart (shares + legend), Catego
 - Bottom sheet (выбор: фото / галерея / файл) — собран вручную.
 - Icons: Camera, Image, Paperclip (взяты Eye и Plus).
 - Composer: превью фото и чип вложения перед отправкой.
+
+## Run p10 (agy, поиск с фильтрами)
+- Segmented с активным пунктом: agy взял Chips на F1.
+- Bottom sheet (сортировка G1) — собран вручную; Radio row для вариантов сортировки.
+- Icons: MapPin (взят Globe), ArrowUpDown (сортировка), Trash.
