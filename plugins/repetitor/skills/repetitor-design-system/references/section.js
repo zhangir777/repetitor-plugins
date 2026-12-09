@@ -1,4 +1,4 @@
-// section.js v3.2.0 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
+// section.js v3.3.6 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
 // Grid: column 1100, row = tallest screen + 600. Dark screen left at pos(), Light clone at x+415.
 // Codes: lane letter + step (A1, B2), same as in the brief and FigJam. Names: «<Раздел> / <код> · <имя> · <тема>».
 // Typical run (each step can be its own use_figma call; everything is found again by name):
@@ -24,16 +24,17 @@ async function mkSection(title, sub) {
 }
 const getSec = async id => figma.getNodeByIdAsync(id);
 
-// Lane (row) title: Heading L, 190 px above the screens, screen width.
+// Lane (row) title: Heading L, 190 px above the screens, width of the Dark+Light pair (805) so long names stay on one line.
 async function lane(sec, letter, name, row, col = 0) {
   const p = pos(row, col);
   const h = await mk('Heading', { Size: 'L', Заголовок: letter + ' · ' + name, 'Показать текст': false }, sec);
-  h.name = 'Ряд ' + letter; h.resize(390, h.height); h.x = p.x; h.y = p.y - 190; ids.push(h.id);
+  h.name = 'Ряд ' + letter; h.resize(805, h.height); h.x = p.x; h.y = p.y - 190; ids.push(h.id);
   return h;
 }
 
 // Dark screen + label (Heading M «код · имя» / «Когда: …», bottom 18 px above, width 480) + notes (32 below, 12 apart).
 // under:'A3' = next row of the same path: Dark goes exactly under Light(A3) (x+415), so the DOWN arrow is vertical.
+// Use under only for a path's LAST step in that row (nothing at col+1 of the row above), else screens collide.
 async function mkFlowScreen(sec, { area, code, name, when = '', notes = [], row, col = 0, tab = null, under }) {
   const p = pos(row, col);
   if (under) p.x = findScreen(sec, under, 'Dark').x + LIGHT_DX;

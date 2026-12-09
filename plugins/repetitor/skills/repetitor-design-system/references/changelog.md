@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.3.6 — 2026-12-09
+
+- По прогону agy p8 (оплата урока): Tutor card в Dark была чёрной. `paint()` в prelude берёт запасной цвет из
+  `resolveForConsumer(node)`, а не чёрный; новая проверка аудита `staleColor`.
+- keys.md: тексты по умолчанию Feature tile и Mini stat; авто-высота Message и Empty state для длинного текста;
+  рецепт заливки Progress card по проценту (FILL + paddingRight трека).
+- section.js: заголовок ряда шириной пары Dark+Light (805), `under` только для последнего шага ряда.
+
 ## 3.3.5 — 2026-12-09
 
 - По прогону agy p7 (чат с репетитором): тексты по умолчанию у Chat row и Message для каждого варианта в keys.md.

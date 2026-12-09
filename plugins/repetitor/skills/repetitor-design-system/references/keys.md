@@ -36,7 +36,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 |---|---|---|---|---|
 | Tutor card | 270:18 | Имя, Предметы, Цена | 350×212 | retext 'АК' (initials), '4.9 · 128'; colour in a list: tint(card, i) |
 | Next lesson | 270:59 | Когда, Урок | 350×139 | retext 'через 21 ч', 'Zoom · 60 минут', 'Войти' |
-| Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12 |
+| Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12. Defaults: ИИ-репетитор = 'ИИ-репетитор', 'Ответит даже в 2 ночи'; Серия = '12', 'дней подряд без пропусков' — retext both texts |
 | Section header | 270:124 | Заголовок, Ссылка | 350×21 | |
 | Results bar | 270:146 | Количество | 350×20 | |
 | Avatar | 270:187 | Размер=32/36/40/44/52/72/96 | | retext 'ДС' |
@@ -55,7 +55,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Time chip | 272:277 | Выбран=Нет/Да | 80×38 | retext '10:00' (Да variant says '16:30'; single text, retext picks it anyway) |
 | Month switcher | 272:301 | Месяц | 350×44 |
 | Lesson card | 273:280 | Вид=Ближайший/Обычный | 350×92, retext '16:30', 'Математика' |
-| Mini stat | 273:319 | Вид=Обычный/Акцент | 110×65, retext '12', 'уроков' |
+| Mini stat | 273:319 | Вид=Обычный/Акцент | 110×65. Defaults: Обычный = '12', 'уроков'; Акцент = '5', 'дней подряд' — retext both texts in every variant |
 
 ## Chat (page 273:2)
 | Name | id | Props | Size |
@@ -63,7 +63,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Chat row | 273:23 | Непрочитано=Да/Нет | 350×52. Default texts differ per variant: Да = 'DB', 'Daniel Brooks', 'Great job today! Homework is in the file', '14:20', '2'; Нет = 'МЕ', 'Мадина Ержанова', 'Вы: Спасибо, до встречи!', 'вчера'. Retext by the default of the variant you use |
 | AI chat card | 273:60 | Имя, Сообщение | 350×88 |
 | AI intro card | 273:85 | Характер, Описание | 350×86 |
-| Message | 273:112 | Отправитель=Собеседник/Я | 350×87. Defaults: Собеседник = 'Здравствуйте! Посмотрела ваш пробный тест. Начнём с логарифмов?'; Я = 'Да, давайте! Можно домашку заранее?' |
+| Message | 273:112 | Отправитель=Собеседник/Я | 350×87. Defaults: Собеседник = 'Здравствуйте! Посмотрела ваш пробный тест. Начнём с логарифмов?'; Я = 'Да, давайте! Можно домашку заранее?'. Fixed height: after a long retext set `inst.counterAxisSizingMode = 'AUTO'` or the text is clipped |
 | File message | 273:139 | Файл, Размер | 350×68 |
 | Date divider | 273:163 | Дата | 350×16 |
 | Typing | 273:183 | — | 350×40 |
@@ -74,7 +74,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 |---|---|---|---|
 | Profile row | 274:237 | Имя, Подпись | 350×72 |
 | Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 |
-| Progress card | 274:287 | Цель, Процент | 350×72 |
+| Progress card | 274:287 | Цель, Процент | 350×72. Fill width does NOT follow «Процент» (default 72% = 216 of 318 px; resize is ignored in an instance). Set it: `const bar = inst.findOne(n => n.name === 'progress'); bar.children[0].layoutSizingHorizontal = 'FILL'; bar.paddingRight = Math.round(bar.width * (1 - pct / 100));` |
 | Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4' (Значение=Нет: только 'Помощь'); pick an icon that matches the text |
 | Tutor hero | 274:364 | Статус | 390×250 — put directly in screen (full width), not in body. Has NO name: add H2 name + Body/M muted subtitle + 3 Stat cards at top of body |
 | Secure note | 274:397 | Текст | 350×16 |
@@ -83,7 +83,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Name | id | Props | Size |
 |---|---|---|---|
 | Skeleton | 277:240 | Вид=Карточка/Строка | 350×88 |
-| Empty state | 277:281 | Вид=Пусто/Нет сети | 350×249, retext 'Никого не нашли', 'Очно по китайскому…' (Вид=Нет сети: 'Нет соединения', 'Проверьте интернет…') |
+| Empty state | 277:281 | Вид=Пусто/Нет сети | 350×249, retext 'Никого не нашли', 'Очно по китайскому…' (Вид=Нет сети: 'Нет соединения', 'Проверьте интернет…'). Fixed height 249: after a long retext set `inst.primaryAxisSizingMode = 'AUTO'` or the text is clipped |
 | Error banner | 277:322 | Заголовок, Текст | 350×89 |
 | Filter sheet | 277:382 | — | 390×608, absolute at bottom (y=236) over Scrim |
 | Scrim | 277:436 | — | 390×844, absolute (x=0,y=0) |

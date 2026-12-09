@@ -1,4 +1,4 @@
-// prelude v3.2.0 — «Пластилин 2.0». Paste at the top of EVERY use_figma call.
+// prelude v3.3.6 — «Пластилин 2.0». Paste at the top of EVERY use_figma call.
 // File: «Репетитор рядом» udpcHLKVTTYt66l2tiW2AU, shared copy ymCGzNIv2iPPZLbW5AxVhi or your own Duplicate (same IDs). Fonts: Rubik (headings) + Nunito (text). No Inter.
 
 // ---- Colour variables (collection 229:8056, modes Light 229:8 / Dark 229:9) ----
@@ -65,12 +65,19 @@ await Promise.all([['Rubik','Bold'],['Nunito','Regular'],['Nunito','SemiBold'],[
 
 // ---- Helpers ----
 const V = id => figma.variables.getVariableByIdAsync('VariableID:' + (C[id] || id));
-const paint = async (color, opacity = 1) =>
-  figma.variables.setBoundVariableForPaint({ type:'SOLID', color:{r:0,g:0,b:0}, opacity }, 'color', await V(color));
-const fill = async (n, color, opacity = 1) => { n.fills = [await paint(color, opacity)]; };
+// Fallback color = the value the variable resolves to ON THIS NODE (its mode), never black:
+// an instance inside a Dark frame can render the raw fallback (black Tutor card bug, v3.3.6).
+const paint = async (color, opacity = 1, node) => {
+  const v = await V(color);
+  let c; try { c = node ? v.resolveForConsumer(node).value : null; } catch (e) {}
+  if (!c || !('r' in c)) c = Object.values(v.valuesByMode)[0];
+  const rgb = c && 'r' in c ? { r:c.r, g:c.g, b:c.b } : { r:0.5, g:0.5, b:0.5 };
+  return figma.variables.setBoundVariableForPaint({ type:'SOLID', color:rgb, opacity }, 'color', v);
+};
+const fill = async (n, color, opacity = 1) => { n.fills = [await paint(color, opacity, n)]; };
 const TINTS = ['accent3', 'accent4', 'accent5', 'accent2'];                     // pink, mint, sky, yellow
 const tint = (n, i) => fill(n, TINTS[i % TINTS.length]);                      // cards in a list: tint(card, index)
-const stroke = async (n, color, w = 1) => { n.strokes = [await paint(color)]; n.strokeWeight = w; };
+const stroke = async (n, color, w = 1) => { n.strokes = [await paint(color, 1, n)]; n.strokeWeight = w; };
 const sp = async (n, field, px) => n.setBoundVariable(field, await V(SP[px]));           // itemSpacing, paddingLeft...
 const pad = async (n, t, r = t, b = t, l = r) => { await sp(n,'paddingTop',t); await sp(n,'paddingRight',r); await sp(n,'paddingBottom',b); await sp(n,'paddingLeft',l); };
 const rad = async (n, px) => { const v = await V(R[px]); for (const f of ['topLeftRadius','topRightRadius','bottomLeftRadius','bottomRightRadius']) n.setBoundVariable(f, v); };
