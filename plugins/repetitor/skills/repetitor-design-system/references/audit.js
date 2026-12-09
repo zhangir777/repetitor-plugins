@@ -1,4 +1,4 @@
-// audit v3.3.12 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.13 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
@@ -15,6 +15,11 @@ const stale = async n => {                     // stored colour != resolved valu
     if (r && 'r' in r && dist(r, p.color) > 0.03) add('staleColor', n, 'refill: fill(n, colour)');
   }
 };
+const over = t => {                            // text runs past the screen's right edge (19 px margin); also inside instances
+  let s = t.parent; while (s && s.type !== 'PAGE' && !(s.width === 390 && s.height === 844)) s = s.parent;
+  const ab = t.absoluteBoundingBox, sb = s && s.type !== 'PAGE' && s.absoluteBoundingBox;
+  if (t.visible && ab && sb && ab.x + ab.width > sb.x + 390 - 19) add('overflow', t, t.characters.slice(0, 20));
+};
 const walk = async n => {
   await stale(n);
   if (n.type === 'INSTANCE') {                 // check the instance itself, do not dive into DS internals
@@ -22,7 +27,7 @@ const walk = async n => {
     const owner = mc && (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent : mc);
     if (!owner || !(dsIds.has(owner.id) || iconIds.has(owner.id))) add('foreignComponent', n, owner ? owner.name : 'missing main');
     const mf = (mc && mc.fills) || [], f = n.fills;   // tinted fill turned solid in the instance
-    if (PRODUCT) for (const t of n.findAllWithCriteria({ types: ['TEXT'] })) if (DOMAIN.test(t.characters)) add('foreignText', t, t.characters.slice(0, 20) + ' (retext)');
+    for (const t of n.findAllWithCriteria({ types: ['TEXT'] })) { over(t); if (PRODUCT && DOMAIN.test(t.characters)) add('foreignText', t, t.characters.slice(0, 20) + ' (retext)'); }
     if (Array.isArray(f) && f.some((p, k) => p.opacity > ((mf[k] && mf[k].opacity) ?? (/banner|toast/i.test(n.name) ? 0.5 : 1)) + 0.01)) add('opaqueTint', n, 'remove fill override');
     return;
   }
@@ -38,9 +43,7 @@ const walk = async n => {
     if (a && TINT.includes(vid(a)) && [C.muted, C.text].includes(vid(n))) add('textOnTint', n, 'use onT');
     if (!n.textStyleId || n.textStyleId === figma.mixed) add('noTextStyle', n, n.characters.slice(0, 20));
     for (const f of n.getRangeAllFontNames(0, n.characters.length)) if (!['Rubik', 'Nunito'].includes(f.family)) add('foreignFont', n, f.family);
-    let s = n.parent; while (s && s.type !== 'PAGE' && !(s.width === 390 && s.height === 844)) s = s.parent;   // text runs past the screen's right edge (19 px margin)
-    const ab = n.absoluteBoundingBox, sb = s && s.type !== 'PAGE' && s.absoluteBoundingBox;
-    if (ab && sb && ab.x + ab.width > sb.x + 390 - 19) add('overflow', n, n.characters.slice(0, 20));
+    over(n);
   }
   if (n.type === 'FRAME' && n.width < 390 && n.children && n.children.length > 2 && /card|карточ|button|кнопк/i.test(n.name)) add('detachedLook', n, 'hand-made card/button? use mk()');
   if ('children' in n) {                       // cards in one list must alternate colours (tint(card, i))

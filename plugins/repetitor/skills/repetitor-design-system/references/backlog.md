@@ -61,3 +61,8 @@ Settings row (строка настройки со стрелкой / перек
 
 ## Run p14 (уведомления)
 Settings row (повтор), Time picker (тихие часы), Segmented с выбором активного пункта.
+
+## Run p15 (расписание и календарь)
+Иконки Video/Camera, CalendarPlus, Download/Share; Radio row и Settings row (повтор); Badge / Status pill;
+Day cell Выбран+Есть; Segmented с выбором активного пункта (повтор). Аудит: контент body под Tab bar,
+декор под muted-текстом. FigJam: подписи между близкими узлами ряда налезают на узлы.
