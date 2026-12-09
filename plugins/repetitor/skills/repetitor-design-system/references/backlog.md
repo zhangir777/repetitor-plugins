@@ -34,3 +34,8 @@ Amount display (NumXL with sign/currency), Donut chart (shares + legend), Catego
 - Rating: add Оценка=1/2/3 (now only 0/4/5).
 - Attachment / upload component (file chip with name, size, remove) is missing.
 - Segmented: no property for the active item (see above).
+
+## Run p7 (agy, чат с репетитором)
+- Bottom sheet (выбор: фото / галерея / файл) — собран вручную.
+- Icons: Camera, Image, Paperclip (взяты Eye и Plus).
+- Composer: превью фото и чип вложения перед отправкой.

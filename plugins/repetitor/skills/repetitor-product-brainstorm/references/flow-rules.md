@@ -33,8 +33,12 @@
       .sort((a, b) => a.name.localeCompare(b.name));
     const x0 = Math.min(...lanes.map(s => s.x)); let y = Math.min(...lanes.map(s => s.y));
     for (const s of lanes) { s.x = x0; s.y = y; y += s.height + 120; }
+    figma.currentPage.findAll(n => n.type === 'CONNECTOR' && n.parent.type !== 'SECTION')
+      .forEach(c => { c.connectorLineType = 'STRAIGHT'; });
     return lanes.map(s => s.id);
     ```
+    Стрелки между рядами после переноса изгибаются петлями, поэтому скрипт делает их прямыми.
+11. `generate_diagram` без `fileKey` создаёт новую доску; если инструмент просит `planKey`, возьми его из `whoami`.
 
 ## Пример
 

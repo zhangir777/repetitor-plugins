@@ -60,10 +60,10 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 ## Chat (page 273:2)
 | Name | id | Props | Size |
 |---|---|---|---|
-| Chat row | 273:23 | Непрочитано=Да/Нет | 350×52, retext 'Daniel Brooks', 'Great job today!…', '14:20' |
+| Chat row | 273:23 | Непрочитано=Да/Нет | 350×52. Default texts differ per variant: Да = 'DB', 'Daniel Brooks', 'Great job today! Homework is in the file', '14:20', '2'; Нет = 'МЕ', 'Мадина Ержанова', 'Вы: Спасибо, до встречи!', 'вчера'. Retext by the default of the variant you use |
 | AI chat card | 273:60 | Имя, Сообщение | 350×88 |
 | AI intro card | 273:85 | Характер, Описание | 350×86 |
-| Message | 273:112 | Отправитель=Собеседник/Я | 350×87, retext 'Здравствуйте! Посм…' |
+| Message | 273:112 | Отправитель=Собеседник/Я | 350×87. Defaults: Собеседник = 'Здравствуйте! Посмотрела ваш пробный тест. Начнём с логарифмов?'; Я = 'Да, давайте! Можно домашку заранее?' |
 | File message | 273:139 | Файл, Размер | 350×68 |
 | Date divider | 273:163 | Дата | 350×16 |
 | Typing | 273:183 | — | 350×40 |
