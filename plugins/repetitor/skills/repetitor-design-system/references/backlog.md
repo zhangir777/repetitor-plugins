@@ -50,3 +50,7 @@ Amount display (NumXL with sign/currency), Donut chart (shares + legend), Catego
 - Voice answer player (голосовой ответ ученика) — взят File message.
 - Homework status badge (Сдано / Проверено / Просрочено) — взят Chip.
 - Icons: Upload (плюс уже записанные Camera, Image, Paperclip, Trash).
+
+## Run p12 (оплата и подписка)
+List row (простая строка списка; пока брали Chat row), иконки Trash, Receipt, Download, поле кода на 6 цифр
+(OTP cell 80 px: 6 не влезают в 350), FigJam: текст в ромбе обрезается, стрелки через чужие ряды.

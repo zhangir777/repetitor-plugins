@@ -1,4 +1,4 @@
-# Components v3.3.9 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.10 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -24,7 +24,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
 | Input | 266:43 | Текст, Вид=Поиск с фильтром/Поиск/Телефон | 350×56 | |
-| OTP cell | 266:81 | Состояние=Заполнена/Активна/Пустая | 80×64 | retext '4' for the digit; 4 in a row, gap 10 |
+| OTP cell | 266:81 | Состояние=Заполнена/Активна/Пустая | 80×64 | text only in Заполнена (retext '4'); Активна/Пустая have NO text layer. 4 in a row, gap 10 (6 cells do not fit 350: use 4) |
 | Chip | 266:110 | Текст, Состояние=Обычный/Выбран/Фильтр со снятием | hug×38 | row: HORIZONTAL gap 8, wrap |
 | Segmented | 266:155 | Пунктов=2/3 | 350×48 | retext 'Онлайн', 'У репетитора'; Пунктов=3: 'Все', 'Репетиторы', 'ИИ' |
 | Switch | 266:197 | Вкл=Да/Нет | 52×32 | |
@@ -43,7 +43,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Stat card | 270:217 | Значение, Подпись | 110×69 | three in a row, gap 10 |
 | Review card | 270:243 | Автор, Отзыв | 350×110 | retext 'ДС' (инициалы), '5.0' (оценка) |
 | Booking tutor | 270:274 | Цена | 350×68 | retext 'Айгерим Касымова', 'Пробный урок · 30…' |
-| Order summary | 270:311 | — | 350×180 | retext lines ('2 500 ₸', 'Итого'...) |
+| Order summary | 270:311 | — | 350×180 | 9 default texts: 'АК', 'Пробный урок · математика', 'Ср, 9 декабря, 16:30 · Zoom', 'Урок, 30 минут', '2 500 ₸', 'Сервисный сбор', '0 ₸', 'Итого', '2 500 ₸'. '2 500 ₸' is there twice: retext by index (`findAll(n=>n.type==='TEXT')[8]` = total), replace all 9 |
 | Payment option | 270:358 | Выбран=Да/Нет | 350×72 | Да: 'Kaspi Gold', '•••• 4417'; Нет: 'Apple Pay', 'Быстро, без ввода карты' (retext по этим строкам) |
 | Booking details | 270:403 | — | 350×138 | 4 ряда: retext 'Ср, 9 декабря', '16:30–17:00', 'Онлайн · Zoom', 'Оплачено', '2 500 ₸' (подписи 'Дата', 'Время', 'Формат' тоже retext) |
 | Bottom bar | 270:433 | — | 390×105 | price + CTA; put OUTSIDE body, before Tab bar or instead of it; retext '5 000 ₸', 'Записаться' |

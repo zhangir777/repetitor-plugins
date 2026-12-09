@@ -1,9 +1,9 @@
 ---
 name: repetitor-design-system
-description: "v3.3.9 — Design system «Репетитор рядом», стиль «Пластилин 2.0» (поиск репетиторов и AI-репетиторов: фиолетовый акцент, мягкие тени, круглые формы, Rubik + Nunito, Light/Dark через режим переменных). 62 компонента на 8 страницах (навигация, кнопки, поля, карточки, расписание, чат, профиль, состояния) + 37 иконок. Use when building, editing or reviewing screens, flows, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, OTP, search, tutor list, tutor profile, booking, payment, schedule, chats, AI tutor, profile, empty/error states, filters. Флоу (flow) собирается по уроку 8: сначала бриф и схема FigJam (нет брифа — repetitor-product-brainstorm), потом одна Figma section на раздел «<Раздел> — флоу», ряды сверху вниз, экраны слева направо, пара Dark + Light, подпись над экраном, заметки под ним, стрелки-коннекторы с подписями. Also use when the user says «по дизайн-системе», «собери экран», «собери флоу», «флоу», «user flow», «проверь макет», «Пластилин», «Репетитор рядом»."
+description: "v3.3.10 — Design system «Репетитор рядом», стиль «Пластилин 2.0» (поиск репетиторов и AI-репетиторов: фиолетовый акцент, мягкие тени, круглые формы, Rubik + Nunito, Light/Dark через режим переменных). 62 компонента на 8 страницах (навигация, кнопки, поля, карточки, расписание, чат, профиль, состояния) + 37 иконок. Use when building, editing or reviewing screens, flows, components or UI in Figma (use_figma) or code for the Репетитор рядом product: login, OTP, search, tutor list, tutor profile, booking, payment, schedule, chats, AI tutor, profile, empty/error states, filters. Флоу (flow) собирается по уроку 8: сначала бриф и схема FigJam (нет брифа — repetitor-product-brainstorm), потом одна Figma section на раздел «<Раздел> — флоу», ряды сверху вниз, экраны слева направо, пара Dark + Light, подпись над экраном, заметки под ним, стрелки-коннекторы с подписями. Also use when the user says «по дизайн-системе», «собери экран», «собери флоу», «флоу», «user flow», «проверь макет», «Пластилин», «Репетитор рядом»."
 ---
 
-# Репетитор рядом: система дизайна v3.3.9 («Пластилин 2.0»)
+# Репетитор рядом: система дизайна v3.3.10 («Пластилин 2.0»)
 
 Мобильное приложение (390×844) для поиска репетиторов и AI-репетиторов. Характер: мягкий, дружелюбный, объёмный.
 Фиолетовый акцент, большие радиусы, тени вместо рамок, цветные плитки (accent2..5), фон bg с двумя декоративными кругами.
@@ -16,7 +16,8 @@ description: "v3.3.9 — Design system «Репетитор рядом», сти
 1. `create_session` на файл, затем `use_figma` (skillNames `figma-use,figma-generate-design`).
 2. В КАЖДЫЙ вызов вставляй `references/prelude.js` (переменные, стили, `mk`, `retext`, `mkScreen`), для флоу ещё
    `references/section.js`. Без комментариев это около 14 KB, лимит вызова 50 000 знаков.
-3. Страницу выбирай один раз за вызов: найди по имени, `await figma.setCurrentPageAsync(page)`.
+3. Страницу выбирай один раз за вызов: `await figma.setCurrentPageAsync(page)`. Создав страницу, верни `page.id` и
+   в следующих вызовах бери её по id (`getNodeByIdAsync`), не по имени: имена страниц бывают одинаковыми.
 4. Собери, затем `references/audit.js` (ROOT = секция, доска или экран) и скриншот. Ожидай все массивы аудита пустыми.
 
 ## Железные правила
@@ -81,7 +82,7 @@ fit(sec);
 - Слева Dark, справа его Light-копия (x+415). Имя кадра «<Раздел> / <код> · <имя> · <тема>».
 - Шаг колонки 1100, ряд = самый высокий экран + 600 (`ROW_H`), экран 390×844.
 - Стрелки: только копии коннектора 436:3, правила в `references/arrows.md`.
-- Каждый шаг можно делать своим вызовом: секция и экраны находятся снова по имени (`getSec`, `findScreen`).
+- Каждый шаг можно делать своим вызовом: страница и секция по id (`getSec`), экраны по имени (`findScreen`).
 
 ## Старый формат: доска (flow.js, до v3.2.0)
 
