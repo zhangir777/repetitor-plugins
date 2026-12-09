@@ -128,7 +128,7 @@ async function mkScreen(parent, { name = 'Screen', tab = 'Главная' } = {}
   s.clipsContent = true; s.cornerRadius = 0; await fill(s, 'bg');
   for (const [w, x, y, col, op] of [[200,250,-70,'accent4',0.35],[140,-50,540,'accent3',0.3]]) {
     const e = figma.createEllipse(); e.name = 'deco'; s.appendChild(e); e.layoutPositioning = 'ABSOLUTE';
-    e.resize(w, w); e.x = x; e.y = y; await fill(e, col, op);
+    e.resize(w, w); e.x = x; e.y = y; await fill(e, col); e.opacity = op;   // layer opacity: paint opacity resets to 1 after a mode switch
   }
   await mk('Status bar', {}, s);
   const body = await al('body', 'VERTICAL', s, 16);

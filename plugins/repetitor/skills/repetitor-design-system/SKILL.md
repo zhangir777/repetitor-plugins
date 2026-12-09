@@ -30,14 +30,14 @@ description: "v3.2.0 — Design system «Репетитор рядом», сти
 6. **Тени вместо рамок:** карточки со стилем Shadow/Card. У контейнеров `clipsContent=false` (`al()` ставит сам),
    иначе тень обрезается.
 7. **Dark = режим Dark (229:9) на доске или экране** (`pairUp`: Light и Dark рядом на одной доске), а не перекраска руками.
-8. **Иконки только из `icons.md`** (26 шт.), через `icon(name, parent, size)` или свойство `Иконка` у Icon button.
+8. **Иконки только из `icons.md`** (37 шт.), через `icon(name, parent, size)` или свойство `Иконка` у Icon button.
 9. **Демо-тексты согласованы со сценарием:** один репетитор, один предмет, одна цена и время на всех шагах флоу.
 
 ## Страницы системы
 
 | Страница | ID | Что там |
 |---|---|---|
-| Иконки | 1:98 | 26 мастеров иконок |
+| Иконки | 1:98 | 37 мастеров иконок |
 | Навигация | 264:2 | Tab bar, Status bar, Header |
 | Кнопки | 265:2 | Button, Icon button |
 | Поля и выбор | 266:2 | Input, OTP cell, Chip, Segmented, Switch, Radio, Range slider, Text field, Password field, Link, Checkbox, Or divider, Resend code, Password strength, Rating |

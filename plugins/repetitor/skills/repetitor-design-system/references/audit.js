@@ -16,7 +16,7 @@ const walk = async n => {
     if (Array.isArray(f) && f.some((p, k) => p.opacity > ((mf[k] && mf[k].opacity) ?? (/banner|toast/i.test(n.name) ? 0.5 : 1)) + 0.01)) add('opaqueTint', n, 'remove fill override');
     return;
   }
-  for (const key of ['fills', 'strokes']) {
+  if (n.type !== 'SECTION') for (const key of ['fills', 'strokes']) {   // section.js colours the SECTION itself
     const arr = n[key]; if (!Array.isArray(arr)) continue;
     arr.forEach(p => { if (p.type === 'SOLID' && p.visible !== false && !(p.boundVariables && p.boundVariables.color)) add('unboundColor', n, key); });
   }
