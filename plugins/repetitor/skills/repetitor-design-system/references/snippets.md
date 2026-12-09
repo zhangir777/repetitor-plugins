@@ -1,4 +1,4 @@
-# Рецепты для use_figma (v3.3.17)
+# Рецепты для use_figma (v3.3.18)
 
 Все рецепты идут ПОСЛЕ вставленных `prelude.js` + `section.js`. Переменные `screen`, `body` берутся из `const { screen, body } = await mkFlowScreen(sec, {area, code, name, when, notes, row, col, tab, under})` Рецепты дают только содержимое `body`; `row`/`col`/`code` подставь свои.
 Проверено на досках «Flow examples (v3.0.0)»: 325:313, 328:325, 329:604, вход 346:1422, профиль и уведомления 353:1966.

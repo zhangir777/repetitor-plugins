@@ -1,10 +1,10 @@
-// audit v3.3.17 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.18 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
 const PRODUCT = (() => { let p = ROOT; while (p && p.type !== 'PAGE') p = p.parent; return !!p && /^Продукт/.test(p.name); })();
 const DOMAIN = /репетит|IELTS|урок|ученик|Zoom|(^|[^А-Яа-яЁё])ЕНТ([^А-Яа-яЁё]|$)/i;   // words of the original product; flagged only on «Продукт · …» pages
-const issues = { textOnTint: [], sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [], staleColor: [], overflow: [] };
+const issues = { textOnTint: [], sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [], staleColor: [], overflow: [], decoUnderText: [] };
 const add = (k, n, why = '') => { if (issues[k].length < 15) issues[k].push(n.id + ' ' + n.name + (why ? ' · ' + why : '')); issues[k].n = (issues[k].n || 0) + 1; };
 const VC = {}, dist = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b);
 const stale = async n => {                     // stored colour != resolved value: renders wrong (black card in Dark). Fix: fill(n, colour) again
@@ -57,4 +57,14 @@ const walk = async n => {
   }
 };
 await walk(ROOT);
+for (const s of ROOT.findAll(n => n.type === 'FRAME' && n.width === 390 && n.height === 844)) {   // deco blob behind a text that has no opaque card under it. Fix: move the blob (mkScreen deco) to a free corner
+  const cs = s.children.filter(c => c.name === 'deco' && c.type === 'ELLIPSE' && c.visible); if (!cs.length) continue;
+  for (const t of s.findAll(n => n.type === 'TEXT' && n.visible)) {
+    let card = false; for (let p = t.parent; p && p !== s; p = p.parent) if (Array.isArray(p.fills) && p.fills.some(f => f.visible !== false && f.type === 'SOLID' && (f.opacity ?? 1) > 0.9) && p.opacity > 0.9) card = true;
+    const a = t.absoluteBoundingBox; if (card || !a) continue;
+    for (const c of cs) { const b = c.absoluteBoundingBox, r = b.width / 2, cx = b.x + r, cy = b.y + r;
+      const dx = Math.max(a.x - cx, 0, cx - a.x - a.width), dy = Math.max(a.y - cy, 0, cy - a.y - a.height);
+      if (dx * dx + dy * dy < r * r) { add('decoUnderText', t, s.name + ': move deco blob'); break; } }
+  }
+}
 return Object.fromEntries(Object.entries(issues).map(([k, v]) => [k, { count: v.n || 0, examples: v }]));

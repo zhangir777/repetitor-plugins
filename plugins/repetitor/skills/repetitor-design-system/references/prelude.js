@@ -1,4 +1,4 @@
-// prelude v3.3.17 — «Пластилин 2.0». Paste at the top of EVERY use_figma call.
+// prelude v3.3.18 — «Пластилин 2.0». Paste at the top of EVERY use_figma call.
 // File: «Репетитор рядом» udpcHLKVTTYt66l2tiW2AU, shared copy ymCGzNIv2iPPZLbW5AxVhi or your own Duplicate (same IDs). Fonts: Rubik (headings) + Nunito (text). No Inter.
 
 // ---- Colour variables (collection 229:8056, modes Light 229:8 / Dark 229:9) ----
@@ -130,7 +130,7 @@ async function icon(name, parent, size = 24) {
 }
 // Mobile screen 390x844: deco blobs + Status bar + body (pad 8/20/20/20, gap 16) + Tab bar (tab=null -> no tab bar).
 // deco = [[size, x, y, colour, opacity], ...]: move blobs to free corners if text lands on them; [] = none.
-async function mkScreen(parent, { name = 'Screen', tab = 'Главная', deco = [[200,250,-70,'accent4',0.35],[140,-50,540,'accent3',0.3]] } = {}) {
+async function mkScreen(parent, { name = 'Screen', tab = 'Главная', deco = [[200,290,-110,'accent4',0.35],[120,-70,700,'accent3',0.3]] } = {}) {
   const s = figma.createFrame(); s.name = name; if (parent) parent.appendChild(s);
   s.layoutMode = 'VERTICAL'; s.resize(390, 844); s.primaryAxisSizingMode = 'FIXED'; s.counterAxisSizingMode = 'FIXED';
   s.clipsContent = true; s.cornerRadius = 0; await fill(s, 'bg');
