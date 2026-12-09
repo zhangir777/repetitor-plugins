@@ -12,7 +12,7 @@ Use this list when adding components. Items needed by both runs come first.
 | **Bottom sheet** with a content slot | hand-made frame | hand-made frame (B7, C2); Filter sheet is tutor-only |
 | **Badge / status pill** (role, order status) | text in a caption | text in Profile row caption |
 | **Tab bar**: icon + label per tab as properties, 4 or 5 tabs | 4-tab bar by hand | swapComponent on icons + retext |
-| **Header**: properties for title, icon, show/hide button | retext, extra «+» | «+» swapped to Settings by hand |
+| **Header**: properties for title, icon, show/hide button | retext, extra «+» | «+» swapped to Settings by hand; hiding the «+» inside the instance fails (API error), E1 keeps a duplicate «+» |
 | **Progress card**: «Значение» 0–100 property | — | bar width via paddingRight of `progress` (resize inside instance is ignored) |
 | **Numpad / Quantity stepper** | qty stepper by hand | grid of Button Secondary |
 | **Success hero** (illustration + big value) | «Заказ готов» from Empty state | E6 from Onboarding art |
@@ -22,7 +22,7 @@ Venue card, Menu item, Venue cover, Media/Photo (radius + placeholder), Current 
 Icons: Pin, Bag, Minus, Scooter, Store, Receipt, Trash, Image, Share, Logout, Help.
 
 ## p2 only (family budget)
-Amount display (NumXL with sign/currency), Donut chart (shares + legend), Category tile with icon (needs category icons), Goal card (name, «собрано из N», %), Contribution row (avatar, sum, mini bar), Settings row (text + Switch), Code card (code + «Копировать»), Chip with avatar, Segmented «Выбран» property, Button «Опасный Ghost», Limit alert, Permission dialog, Code field (6 cells).
+Amount display (NumXL with sign/currency), Donut chart (shares + legend), Category tile with icon (needs category icons), Goal card (name, «собрано из N», %), Contribution row (avatar, sum, mini bar), Settings row (icon, title, caption, Switch), Settings group (card wrapper), Radio row, Category row (initials or icon + count), Icon picker (grid), Code card (code + «Копировать»), Chip with avatar, Segmented «Выбран» property, Button «Опасный Ghost», Limit alert, Permission dialog, Dialog «Заголовок»/«Описание» properties, Code field (6 cells).
 
 ## Rules learned from the runs
 - Text inside a tinted shape must be `onT` (audit `textOnTint`); in Dark `muted`/`text` vanish.
