@@ -1,4 +1,4 @@
-// prelude v3.1.0 — «Пластилин 2.0». Paste at the top of EVERY use_figma call.
+// prelude v3.2.0 — «Пластилин 2.0». Paste at the top of EVERY use_figma call.
 // File: «Репетитор рядом» udpcHLKVTTYt66l2tiW2AU. Fonts: Rubik (headings) + Nunito (text). No Inter.
 
 // ---- Colour variables (collection 229:8056, modes Light 229:8 / Dark 229:9) ----
@@ -45,7 +45,7 @@ const COMP = {
   'Profile row':'274:237','Balance card':'274:262','Progress card':'274:287','Menu row':'274:319','Tutor hero':'274:364','Secure note':'274:397',
   'Skeleton':'277:240','Empty state':'277:281','Error banner':'277:322','Filter sheet':'277:382','Scrim':'277:436','Page dots':'277:455','Onboarding art':'277:489',
   'Text field':'338:80','Password field':'338:160','Link':'340:116','Checkbox':'340:142','Or divider':'340:170','Resend code':'340:198',
-  'Password strength':'340:241','Rating':'340:309','Toast':'342:122','Dialog':'342:185','Notification row':'342:238',
+  'Password strength':'340:241','Rating':'340:309','Toast':'342:122','Dialog':'342:185','Notification row':'342:238', 'Heading':'435:12', 'Note':'435:13', 'Arrow':'436:3',
 };
 const ICON = {
   Home:'1:153',User:'1:156',Bell:'1:159',Message:'1:150',Book:'50:40',Star:'129:2',Heart:'24:638',Flame:'50:34',Calendar:'1:141',
@@ -53,7 +53,7 @@ const ICON = {
   ArrowLeft:'1:129',ArrowRight:'1:126',ArrowUpRight:'24:635',ChevronRight:'1:132',ChevronDown:'1:135',Card:'24:647',Wallet:'24:653',Info:'24:659',
   Mail:'335:39',Alert:'335:41',CheckCircle:'38:10',Key:'164:3764',Shield:'158:27',Eye:'1:123',EyeOff:'158:81',Check:'1:117',Close:'1:120',Rotate:'158:62',Timer:'164:3750',
 };
-const DS_PAGES = ['1:98','264:2','265:2','266:2','270:2','272:230','273:2','274:230','277:230'];
+const DS_PAGES = ['435:2','1:98','264:2','265:2','266:2','270:2','272:230','273:2','274:230','277:230'];
 
 // ---- Fonts: load BEFORE any text work, cloning or mode switch ----
 await Promise.all([['Rubik','Bold'],['Nunito','Regular'],['Nunito','SemiBold'],['Nunito','ExtraBold']]

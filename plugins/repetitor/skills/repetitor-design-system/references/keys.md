@@ -1,4 +1,11 @@
-# Components v3.1.0 — «Пластилин 2.0» (62)
+# Components v3.2.0 — «Пластилин 2.0» (62 + 3 служебных)
+
+## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
+| Name | id | Props | Size | Notes |
+|---|---|---|---|---|
+| Heading | 435:12 | Size=XL/L/M, Заголовок, Текст, Показать текст (bool) | XL: section title; L: row title, resize 390; M: screen label «код · имя» + «Когда: …», resize 480 | |
+| Note | 435:13 | Текст | resize 320 | under the screen, 32 below, 12 apart |
+| Arrow | 436:3 | text.characters = label | connector | clone only, never create; see arrows.md |
 
 Create with `mk('Name', {prop: value}, parent, 'FILL')` from prelude.js. Variant props use plain names
 (`Вид`, `Состояние`...), text props are matched by name prefix (`Текст` → `Текст#265:0`).

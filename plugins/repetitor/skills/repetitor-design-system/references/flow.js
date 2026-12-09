@@ -1,4 +1,4 @@
-// flow v3.1.0 — Flow boards in the teacher format. Paste AFTER prelude.js.
+// flow v3.1.0 — LEGACY (use section.js since v3.2.0). Flow boards in the old board format. Paste AFTER prelude.js.
 // Board (VERTICAL, gap 160, pad 120, fill bg)
 //   «Заголовок»: Overline accent «FLOW · ПЛАСТИЛИН 2.0 · LIGHT» + H1 + Body/L muted (w 1400)
 //   «Ряд · X»: «Подпись» (Overline muted + H3) + «Экраны» (HORIZONTAL, gap 0)
