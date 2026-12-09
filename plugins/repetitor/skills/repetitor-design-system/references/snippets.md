@@ -117,7 +117,7 @@ push(body); await mk('Button', { 'Вид': 'Primary', 'Текст': 'Войти'
 await mk('Or divider', { 'Текст': 'или' }, body, 'FILL');
 // неверный email: Состояние Ошибка + текст ошибки в подсказке
 const bad = await mk('Text field', { 'Метка': 'Email', 'Иконка': 'Alert', 'Состояние': 'Ошибка', 'Показать подсказку': true }, body, 'FILL');
-await retext(bad, 'aigerim@mail.kz', 'aigerim@mail'); await retext(bad, 'Отправим', 'Проверьте адрес: нет домена');
+// Ошибка уже содержит 'aigerim@mail' и 'Проверьте адрес: нет домена после точки'; меняй через retext(bad, 'aigerim@mail', …)
 // неверный пароль: Password field Состояние Ошибка + Error banner сверху формы
 await mk('Error banner', { 'Заголовок': 'Неверный пароль', 'Текст': 'Осталось 2 попытки' }, body, 'FILL');
 // код из письма: 4 OTP cell (gap 10) + Resend code (Таймер → Доступно)
@@ -166,7 +166,9 @@ b1.setProperties({ 'Текст#265:0': 'Отменить урок' }); b2.setPro
 ```js
 await txt(body, 'Как прошёл урок?', 'H2', 'text');
 await mk('Rating', { 'Оценка': '4' }, body);
-await mk('Input', { 'Текст': 'Расскажите, что понравилось' }, body, 'FILL');
+// Оценка есть только 0/4/5: для 1–3 звёзд покажи число текстом рядом
+const c = await mk('Text field', { 'Метка': 'Комментарий', 'Иконка': 'Message', 'Показать подсказку': false }, body, 'FILL');
+await retext(c, 'aigerim@mail.kz', 'Расскажите, что понравилось');
 push(body); await mk('Button', { 'Вид': 'Primary', 'Текст': 'Отправить отзыв' }, body, 'FILL');
 ```
 

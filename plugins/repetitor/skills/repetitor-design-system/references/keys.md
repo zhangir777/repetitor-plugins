@@ -93,14 +93,14 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 ## Forms: login and account (page 266:2, added in 3.1.0)
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
-| Text field | 338:80 | Метка, Показать подсказку (bool), Иконка (ICON name), Состояние=Обычное/Фокус/Ошибка/Успех/Disabled | 320×111 → FILL | value: retext 'aigerim@mail.kz'; hint: retext 'Отправим код…' (Ошибка: put the error text there) |
+| Text field | 338:80 | Метка, Показать подсказку (bool), Иконка (ICON name), Состояние=Обычное/Фокус/Ошибка/Успех/Disabled | 320×111 → FILL | default texts by Состояние: Обычное/Фокус 'aigerim@mail.kz' + 'Отправим код…'; Ошибка 'aigerim@mail' + 'Проверьте адрес: нет домена после точки'; Успех hint 'Почта подтверждена'; Disabled hint 'Почту нельзя изменить'. retext from THESE strings |
 | Password field | 338:160 | Метка, Показать подсказку (bool), Состояние=Скрыт/Показан/Ошибка | 320×111 → FILL | hint retext 'Минимум 8 символов' |
 | Link | 340:116 | Текст, Вид=Акцент/Приглушённая | hug | 'Забыли пароль?', 'Зарегистрироваться' |
 | Checkbox | 340:142 | Текст, Выбран=Да/Нет | hug | 'Запомнить меня', consent |
 | Or divider | 340:170 | Текст, Вид=С текстом/Линия | 350×18 | between email form and phone/social login |
 | Resend code | 340:198 | Состояние=Таймер/Доступно | hug | under OTP cells; retext 'Отправить код снова че…' to change the timer |
 | Password strength | 340:241 | Уровень=Слабый/Средний/Надёжный | 320×33 → FILL | right under the new-password field |
-| Rating | 340:309 | Оценка=0/4/5 | 192×32 | review screen |
+| Rating | 340:309 | Оценка=0/4/5 only (no 1–3) | 192×32 | review screen; for 1–3 stars show the number as text |
 
 ## Feedback (page 277:230, added in 3.1.0)
 | Name | id | Props | Size | Notes |

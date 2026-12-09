@@ -20,7 +20,7 @@
 Плагин не обязателен: скилл это обычные файлы.
 
 1. `git clone https://github.com/zhangir777/repetitor-plugins` (или открой файлы по ссылке).
-2. Прочитай `plugins/repetitor/skills/repetitor-design-system/SKILL.md`, затем `references/keys.md`, `tokens.md`, `icons.md`, `snippets.md`. Код `references/prelude.js` и `references/audit.js` вставляй целиком в каждый вызов `use_figma`.
+2. Прочитай `plugins/repetitor/skills/repetitor-design-system/SKILL.md`, затем `references/keys.md`, `tokens.md`, `icons.md`, `snippets.md`. Код `references/prelude.js` (и `section.js` для флоу) вставляй целиком в каждый вызов `use_figma`; `audit.js` вставляй после prelude.js только для проверки после сборки (он ничего не меняет).
 3. Открой рабочую копию https://www.figma.com/design/ymCGzNIv2iPPZLbW5AxVhi и сделай свою (Duplicate). Каждый новый агент работает только в своей копии; общую копию и оригинал `udpcHLKVTTYt66l2tiW2AU` не меняй. ID компонентов и переменных из справочников действуют в любой копии.
 4. Собирай экраны только из компонентов и переменных системы, в конце запускай аудит.
 
@@ -58,7 +58,11 @@ plugins/repetitor/skills/repetitor-design-system/
   SKILL.md
   references/prelude.js    общий код для use_figma (вставлять первым)
   references/section.js    секция флоу, стрелки
-  references/audit.js      проверка макета
+  references/audit.js      проверка макета (только чтение)
+  references/snippets.md   готовые куски экранов
+  references/arrows.md     правила стрелок
+  references/flow.js       раскладка флоу
+  references/backlog.md    чего не хватает в системе
   references/keys.md       ID и ключи компонентов (в том числе расширенные)
   references/tokens.md     переменные и текстовые стили
   references/icons.md      37 иконок

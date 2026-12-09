@@ -29,3 +29,8 @@ Amount display (NumXL with sign/currency), Donut chart (shares + legend), Catego
 - Lists alternate tints: `tint(card, i)`, also avatars inside rows (audit `sameTint`).
 - Deco blobs must not sit under text: move them to a free corner (p1 E2 had muted text on the pink blob).
 - A comment/notes field is `Text field`, never `Input` «Поиск» (p1 «Оценка»).
+
+## Runs p5–p6 (agy, reviews / chat)
+- Rating: add Оценка=1/2/3 (now only 0/4/5).
+- Attachment / upload component (file chip with name, size, remove) is missing.
+- Segmented: no property for the active item (see above).
