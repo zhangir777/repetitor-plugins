@@ -1,10 +1,10 @@
-// audit v3.3.19 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.20 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
 const PRODUCT = (() => { let p = ROOT; while (p && p.type !== 'PAGE') p = p.parent; return !!p && /^Продукт/.test(p.name); })();
 const DOMAIN = /репетит|IELTS|урок|ученик|Zoom|(^|[^А-Яа-яЁё])ЕНТ([^А-Яа-яЁё]|$)/i;   // words of the original product; flagged only on «Продукт · …» pages
-const issues = { textOnTint: [], sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [], staleColor: [], overflow: [], decoUnderText: [] };
+const issues = { textOnTint: [], sameTint: [], foreignText: [], opaqueTint: [], unboundColor: [], noTextStyle: [], foreignFont: [], foreignComponent: [], detachedLook: [], staleColor: [], overflow: [], decoUnderText: [], twoPrimary: [] };
 const add = (k, n, why = '') => { if (issues[k].length < 15) issues[k].push(n.id + ' ' + n.name + (why ? ' · ' + why : '')); issues[k].n = (issues[k].n || 0) + 1; };
 const VC = {}, dist = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b);
 const stale = async n => {                     // stored colour != resolved value: renders wrong (black card in Dark). Fix: fill(n, colour) again
@@ -66,5 +66,13 @@ for (const s of ROOT.findAll(n => n.type === 'FRAME' && n.width === 390 && n.hei
       const dx = Math.max(a.x - cx, 0, cx - a.x - a.width), dy = Math.max(a.y - cy, 0, cy - a.y - a.height);
       if (dx * dx + dy * dy < r * r) { add('decoUnderText', t, s.name + ': move deco blob'); break; } }
   }
+}
+for (const s of ROOT.findAll(n => n.type === 'FRAME' && n.width === 390 && n.height === 844)) {   // more than one active Primary Button. Under a Scrim only buttons above it count (dialog / sheet)
+  const sc = s.children.findIndex(c => c.type === 'INSTANCE' && c.visible && /^Scrim/.test(c.name)); let k = 0;
+  for (const b of s.findAll(n => n.type === 'INSTANCE' && n.visible)) {
+    const mc = await b.getMainComponentAsync(); if (!mc || !mc.parent || mc.parent.id !== COMP['Button'] || !/Вид=Primary/.test(mc.name)) continue;
+    let top = b; while (top.parent !== s) top = top.parent; if (sc < 0 || s.children.indexOf(top) > sc) k++;
+  }
+  if (k > 1) add('twoPrimary', s, k + ' Primary: keep one, others Secondary / Ghost');
 }
 return Object.fromEntries(Object.entries(issues).map(([k, v]) => [k, { count: v.n || 0, examples: v }]));
