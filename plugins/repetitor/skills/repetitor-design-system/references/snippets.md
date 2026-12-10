@@ -1,4 +1,4 @@
-# Рецепты для use_figma (v3.3.28)
+# Рецепты для use_figma (v3.3.29)
 
 Все рецепты идут ПОСЛЕ вставленных `prelude.js` + `section.js`. Переменные `screen`, `body` берутся из `const { screen, body } = await mkFlowScreen(sec, {area, code, name, when, notes, row, col, tab, under})` Рецепты дают только содержимое `body`; `row`/`col`/`code` подставь свои.
 Проверено на досках «Flow examples (v3.0.0)»: 325:313, 328:325, 329:604, вход 346:1422, профиль и уведомления 353:1966.
@@ -116,7 +116,8 @@ await mk('Checkbox', { 'Текст': 'Запомнить меня', 'Выбра�
 push(body); await mk('Button', { 'Вид': 'Primary', 'Текст': 'Войти' }, body, 'FILL');
 await mk('Or divider', { 'Текст': 'или' }, body, 'FILL');
 // неверный email: Состояние Ошибка + текст ошибки в подсказке
-const bad = await mk('Text field', { 'Метка': 'Email', 'Иконка': 'Alert', 'Состояние': 'Ошибка', 'Показать подсказку': true }, body, 'FILL');
+const bad = await mk('Text field', { 'Метка': 'Email', 'Иконка': 'Mail', 'Состояние': 'Ошибка', 'Показать подсказку': true }, body, 'FILL');
+// Иконка = левая иконка поля (Mail/Phone/Calendar…); Alert справа Ошибка рисует сама, 'Alert' слева даст двойную иконку
 // Ошибка уже содержит 'aigerim@mail' и 'Проверьте адрес: нет домена после точки'; меняй через retext(bad, 'aigerim@mail', …)
 // неверный пароль: Password field Состояние Ошибка + Error banner сверху формы
 await mk('Error banner', { 'Заголовок': 'Неверный пароль', 'Текст': 'Осталось 2 попытки' }, body, 'FILL');

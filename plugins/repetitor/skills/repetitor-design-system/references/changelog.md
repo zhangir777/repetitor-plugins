@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.29
+- snippets: Text field Ошибка пример с 'Иконка': 'Mail' (Alert слева давал двойную иконку) + пояснение.
+- keys: Progress card: читать bar.width только после того, как карточка получила итоговую ширину (FILL).
+- backlog: Run p31.
+
 ## 3.3.28
 Run p30 (вывод заработка): Stat card — значение ≤8 символов; Booking tutor — инициалы «АК» нужно заменять; backlog p30.
 

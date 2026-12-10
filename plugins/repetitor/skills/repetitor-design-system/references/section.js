@@ -1,4 +1,4 @@
-// section.js v3.3.28 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
+// section.js v3.3.29 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
 // Grid: column 1100, row = tallest screen + 600. Dark screen left at pos(), Light clone at x+415.
 // Codes: lane letter + step (A1, B2), same as in the brief and FigJam. Names: «<Раздел> / <код> · <имя> · <тема>».
 // Typical run (each step can be its own use_figma call; everything is found again by name):
