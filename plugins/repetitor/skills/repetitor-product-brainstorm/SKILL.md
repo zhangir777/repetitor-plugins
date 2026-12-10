@@ -1,6 +1,6 @@
 ---
 name: repetitor-product-brainstorm
-description: "v3.3.30 — Брейншторм продукта и фич для «Репетитор рядом»: от идеи до брифа фичи (features/<фича>/brief.md) и схемы экранов в FigJam, по которым скилл repetitor-design-system собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Also use when the user says «брейншторм», «придумаем фичу», «бриф», «схема экранов», «флоучарт», «FigJam»."
+description: "v3.3.31 — Брейншторм продукта и фич для «Репетитор рядом»: от идеи до брифа фичи (features/<фича>/brief.md) и схемы экранов в FigJam, по которым скилл repetitor-design-system собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Also use when the user says «брейншторм», «придумаем фичу», «бриф», «схема экранов», «флоучарт», «FigJam»."
 ---
 
 # Брейншторм продукта «Репетитор рядом»
@@ -46,7 +46,7 @@ description: "v3.3.30 — Брейншторм продукта и фич для
 1. Не придумывай за человека факты: цифры, лимиты, тексты. Нет ответа = открытый вопрос в брифе.
 2. Код экрана: буква ряда + номер шага (A1, A2, B1). Один код = один экран во всех файлах.
 3. Пустое состояние, ошибка, загрузка: отдельный экран со своим кодом, если они меняют экран.
-4. Подпись перехода = действие пользователя его словами, 1-2 слова до 11 знаков: «Оплатить», а не «state = paid» (flow-rules.md п.11).
+4. Подпись перехода = действие пользователя его словами, 1-2 слова: «Оплатить», а не «state = paid». В FigJam до 11 знаков (flow-rules.md п.11), в секции Figma до ~16.
 5. Ромб (решение системы: банк, сервер) кода не получает: это не экран.
 6. Макеты не собираешь. Для дизайна: «Собери экраны фичи по features/<фича>/brief.md и схеме FigJam» →
    скилл `repetitor-design-system`.

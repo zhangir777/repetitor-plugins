@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.31 — проверки FigJam и секции (прогон p33)
+- audit.js: текст на плашке pill тоже проверяется (подсказка pillTx).
+- flow-rules п.11: проверка пересечений берёт только стрелки между рядами (внутри ряда ELBOWED давали ложные находки); после сдвига узла растяни секцию ряда.
+- flow-rules п.12: planKey обязателен (из whoami); скриншот всей доски nodeId '0:1'.
+- Подписи стрелок: в FigJam до 11 знаков, в секции Figma до ~16 (arrows.md, SKILL.md брейншторма).
+- SKILL.md: правила копии файла списком; перед mkSection проверь, нет ли уже секции с этим именем.
+
 ## 3.3.30 — run p32 (жалоба и возврат)
 - keys.md: Empty state also needs layoutSizingVertical='HUG' in a vertical body; Menu row retext key without '…'.
 - section.js: clarified connector label font comment.

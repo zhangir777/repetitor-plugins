@@ -69,7 +69,8 @@
       if (x > b.x && x < b.x + b.width && y > b.y && y < b.y + b.height) return true; } return false; };
     const c0 = b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
     const bad = [], segs = [];
-    for (const c of figma.currentPage.findAll(n => n.type === 'CONNECTOR')) {
+    // только стрелки между рядами (как в п.10): внутри ряда они ELBOWED и идут по краю, не по прямой
+    for (const c of figma.currentPage.findAll(n => n.type === 'CONNECTOR' && n.parent.type !== 'SECTION')) {
       const a = c.connectorStart.endpointNodeId, z = c.connectorEnd.endpointNodeId;
       if (!a || !z) continue;
       const p = c0(box(await figma.getNodeByIdAsync(a))), q = c0(box(await figma.getNodeByIdAsync(z)));
@@ -85,10 +86,12 @@
       bad.push(s.name + ' пересекает ' + t.name);
     return bad;                                // должно быть []
     ```
-    Не пусто: сначала сдвинь узел-цель или его ряд (`node.x/y`) прямо под родителя, чтобы прямая шла мимо (дёшево, коннектор сам перестроится);
+    Не пусто: сначала сдвинь узел-цель или его ряд (`node.x/y`) прямо под родителя, чтобы прямая шла мимо (дёшево, коннектор сам перестроится;
+    сдвинул узел внутри ряда: `sec.resizeWithoutConstraints(...)`, чтобы узлы остались внутри секции ряда);
     «пересекает»: сдвинь по X короткий ряд или поставь в ряду строку со входящей стрелкой верхней;
     не выходит — замени стрелку овалом-входом (перегенерируй схему с тем же `fileKey`, старую удали).
-12. `generate_diagram` без `fileKey` создаёт новую доску; если инструмент просит `planKey`, возьми его из `whoami`.
+12. `generate_diagram` без `fileKey` создаёт новую доску; `planKey` обязателен: возьми его из `whoami`.
+    Скриншот всей доски: `get_screenshot` с `nodeId: '0:1'` (пустой nodeId даёт ошибку).
 
 ## Пример
 
