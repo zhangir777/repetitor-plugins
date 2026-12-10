@@ -1,4 +1,4 @@
-# Components v3.3.20 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.21 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -46,7 +46,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Order summary | 270:311 | — | 350×180 | 9 default texts: 'АК', 'Пробный урок · математика', 'Ср, 9 декабря, 16:30 · Zoom', 'Урок, 30 минут', '2 500 ₸', 'Сервисный сбор', '0 ₸', 'Итого', '2 500 ₸'. '2 500 ₸' is there twice: retext by index (`findAll(n=>n.type==='TEXT')[8]` = total), replace all 9 |
 | Payment option | 270:358 | Выбран=Да/Нет | 350×72 | Да: 'Kaspi Gold', '•••• 4417'; Нет: 'Apple Pay', 'Быстро, без ввода карты' (retext по этим строкам) |
 | Booking details | 270:403 | — | 350×138 | 4 ряда: retext 'Ср, 9 декабря', '16:30–17:00', 'Онлайн · Zoom', 'Оплачено', '2 500 ₸' (подписи 'Дата', 'Время', 'Формат' тоже retext) |
-| Bottom bar | 270:433 | — | 390×105 | price + CTA; put OUTSIDE body, before Tab bar or instead of it; retext '5 000 ₸', 'Записаться' |
+| Bottom bar | 270:433 | — | 390×105 | price + CTA; put OUTSIDE body, before Tab bar or instead of it; retext '5 000 ₸', 'Записаться' и третий текст 'за 60 минут' (иначе он останется) |
 
 ## Schedule (page 272:230)
 | Name | id | Props | Size | Notes |
@@ -73,7 +73,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
 | Profile row | 274:237 | Имя, Подпись | 350×72 | аватар: FRAME `avatar` → `tint(row.findOne(n => n.name === 'avatar'), i)`; инициалы (default 'АН') меняются только retext |
-| Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 |
+| Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 | Значение короткое (≤8 знаков, напр. «5 из 8»), иначе упирается в кнопку |
 | Progress card | 274:287 | Цель, Процент | 350×72. Fill width does NOT follow «Процент» (default 72% = 216 of 318 px; resize is ignored in an instance). Set it: `const bar = inst.findOne(n => n.name === 'progress'); bar.children[0].layoutSizingHorizontal = 'FILL'; bar.paddingRight = Math.round(bar.width * (1 - pct / 100));` |
 | Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4' (Значение=Нет: только 'Помощь'); pick an icon that matches the text |
 | Tutor hero | 274:364 | Статус | 390×250 — put directly in screen (full width), not in body. Has NO name: add H2 name + Body/M muted subtitle + 3 Stat cards at top of body. Has a built-in Content/Heart button top right: use it for «в избранное», do not add a second heart |
