@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.25
+- audit.js: textOnTint also checks icon instances on accent2..5 tiles (vectors in text/muted vanish in Dark; p27 had 20).
+- flow-rules.md: example arrow labels shortened to ≤10 chars to match the rule.
+- SKILL.md: pass create_session's sessionId to every call; note tab default null in mkFlowScreen vs 'Главная' in mkScreen.
+- backlog: run p27 (настройки) DS gaps.
+
 ## 3.3.24
 - keys.md: Filter sheet только для репетиторов, иначе шит из Chip/Switch/Link/Button.
 - arrows.md: развилка на 3+ ветки (дальние ряды с колонки 0 + «Когда:» + Note); длинный H2 = HEIGHT + FILL.

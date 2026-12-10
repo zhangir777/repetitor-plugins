@@ -1,4 +1,4 @@
-// audit v3.3.24 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.25 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));
@@ -23,12 +23,19 @@ const over = t => {                            // text runs past the screen's ri
   let inBody = false; for (let p = t.parent; p && p !== s; p = p.parent) if (p.name === 'body') inBody = true;
   if (t.visible && ab && inBody && ab.y + ab.height > (tab ? tab.y : sb.y + 844) + 1) add('overflow', t, 'under Tab bar/bottom: ' + t.characters.slice(0, 20));
 };
+const vid = x => { const p = Array.isArray(x.fills) && x.fills[0]; return p && p.boundVariables && p.boundVariables.color ? p.boundVariables.color.id.replace('VariableID:', '') : ''; };
+const TINT = [C.accent2, C.accent3, C.accent4, C.accent5];   // text/icon on a tint must be onT (muted/text vanish in Dark)
 const walk = async n => {
   await stale(n);
   if (n.type === 'INSTANCE') {                 // check the instance itself, do not dive into DS internals
     const mc = await n.getMainComponentAsync();
     const owner = mc && (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent : mc);
     if (!owner || !(dsIds.has(owner.id) || iconIds.has(owner.id))) add('foreignComponent', n, owner ? owner.name : 'missing main');
+    if (owner && iconIds.has(owner.id)) {      // icon on a tint: its vectors must be onT too
+      let a = n.parent; while (a && a.type !== 'PAGE' && !vid(a)) a = a.parent;
+      const bad = v => [...(Array.isArray(v.strokes) ? v.strokes : []), ...(Array.isArray(v.fills) ? v.fills : [])].some(p => p.boundVariables && p.boundVariables.color && [C.muted, C.text].includes(p.boundVariables.color.id.replace('VariableID:', '')));
+      if (a && TINT.includes(vid(a)) && n.findAll(bad).length) add('textOnTint', n, 'icon: recolour vectors to onT');
+    }
     const mf = (mc && mc.fills) || [], f = n.fills;   // tinted fill turned solid in the instance
     for (const t of n.findAllWithCriteria({ types: ['TEXT'] })) { over(t); if (PRODUCT && DOMAIN.test(t.characters)) add('foreignText', t, t.characters.slice(0, 20) + ' (retext)'); }
     if (Array.isArray(f) && f.some((p, k) => p.opacity > ((mf[k] && mf[k].opacity) ?? (/banner|toast/i.test(n.name) ? 0.5 : 1)) + 0.01)) add('opaqueTint', n, 'remove fill override');
@@ -40,8 +47,6 @@ const walk = async n => {
   }
   if (n.type === 'TEXT') {
     if (PRODUCT && DOMAIN.test(n.characters)) add('foreignText', n, n.characters.slice(0, 20));
-    const vid = x => { const p = Array.isArray(x.fills) && x.fills[0]; return p && p.boundVariables && p.boundVariables.color ? p.boundVariables.color.id.replace('VariableID:', '') : ''; };
-    const TINT = [C.accent2, C.accent3, C.accent4, C.accent5];   // text on a tint must be onT (muted/text vanish in Dark)
     let a = n.parent; while (a && a.type !== 'PAGE' && !vid(a)) a = a.parent;
     if (a && TINT.includes(vid(a)) && [C.muted, C.text].includes(vid(n))) add('textOnTint', n, 'use onT');
     if (!n.textStyleId || n.textStyleId === figma.mixed) add('noTextStyle', n, n.characters.slice(0, 20));

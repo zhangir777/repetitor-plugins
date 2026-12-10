@@ -95,3 +95,7 @@ Rating для 0–3 звёзд (0 сейчас рисует 5 жёлтых); и�
 ## Run p26 (мои материалы)
 Иконки Download, Play/Video, Folder, FileText, WifiOff, Trash, ExternalLink; Video player; PDF preview;
 Flashcard; Material row со статусом (скачано / офлайн / удалено); общий Filter sheet (сейчас только для репетиторов).
+
+## Run p27 (настройки)
+Settings row (Switch), Radio row, Provider row (связанные аккаунты); Time picker (тихие часы); Success/Status hero;
+иконки Sun/Moon, LogOut, Trash, WifiOff.
