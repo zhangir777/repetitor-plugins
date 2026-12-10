@@ -99,3 +99,7 @@ Flashcard; Material row со статусом (скачано / офлайн / �
 ## Run p27 (настройки)
 Settings row (Switch), Radio row, Provider row (связанные аккаунты); Time picker (тихие часы); Success/Status hero;
 иконки Sun/Moon, LogOut, Trash, WifiOff.
+
+## Run p28 (расписание репетитора)
+Settings/Schedule row со Switch; Radio row; иконки Video/Camera и WifiOff; Day cell «Выбран + Есть уроки»;
+Segmented с выбором активного пункта; Secure note и Empty state с заменяемой иконкой.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.26
+- prelude: деко-круги mkScreen по умолчанию в углу статус-бара и в левом отступе (не под заголовком и не в нижней зоне текста).
+- keys.md: Secure note и Empty state — иконка фиксирована.
+- backlog: раздел «Run p28 (расписание репетитора)».
+
 ## 3.3.25
 - audit.js: textOnTint also checks icon instances on accent2..5 tiles (vectors in text/muted vanish in Dark; p27 had 20).
 - flow-rules.md: example arrow labels shortened to ≤10 chars to match the rule.
