@@ -106,3 +106,7 @@ Segmented с выбором активного пункта; Secure note и Empt
 
 ## Run p29 (анкета и проверка репетитора)
 Компонент загрузки файла (File upload: пусто / загружено / ошибка); иконки Camera, Video, Upload/Paperclip, MapPin.
+
+## Run p30 (вывод заработка репетитора)
+List row для финансовых операций (вместо Chat row); Settings row со Switch; Success hero; Receipt (чек) и иконки Download/Share;
+Empty state с заменяемой иконкой (повтор p28).

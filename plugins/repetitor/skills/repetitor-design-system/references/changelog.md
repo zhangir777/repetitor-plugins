@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.3.28
+Run p30 (вывод заработка): Stat card — значение ≤8 символов; Booking tutor — инициалы «АК» нужно заменять; backlog p30.
+
 ## 3.3.27
 Ран p29 (анкета и проверка репетитора): аудит чистый. keys.md: у Tutor hero инициалы «АК» зашиты, менять через retext. SKILL.md: figma-generate-design в skillNames только метка. backlog: File upload, иконки Camera/Video/Upload/MapPin.
 

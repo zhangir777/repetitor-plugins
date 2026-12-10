@@ -1,4 +1,4 @@
-# Components v3.3.27 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.28 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -41,9 +41,9 @@ setProperties on an instance that already has overridden texts keeps those texts
 | Section header | 270:124 | Заголовок, Ссылка | 350×21 | |
 | Results bar | 270:146 | Количество | 350×20 | |
 | Avatar | 270:187 | Размер=32/36/40/44/52/72/96 | | retext 'ДС'; default fill is accent4 (mint): on a mint/accent4 or tutor-card background set fill pill + text pillTx |
-| Stat card | 270:217 | Значение, Подпись | 110×69 | three in a row, gap 10 |
+| Stat card | 270:217 | Значение, Подпись | 110×69 | three in a row, gap 10. Value ≤8 characters (e.g. «185K ₸», «4,9»): longer values overflow the card |
 | Review card | 270:243 | Автор, Отзыв | 350×110 | retext 'ДС' (инициалы), '5.0' (оценка) |
-| Booking tutor | 270:274 | Цена | 350×68 | retext 'Айгерим Касымова', 'Пробный урок · 30…' |
+| Booking tutor | 270:274 | Цена | 350×68 | retext 'Айгерим Касымова', 'Пробный урок · 30…'. Avatar initials are hardcoded «АК»: `retext(card,'АК',<initials>)` |
 | Order summary | 270:311 | — | 350×180 | 9 default texts: 'АК', 'Пробный урок · математика', 'Ср, 9 декабря, 16:30 · Zoom', 'Урок, 30 минут', '2 500 ₸', 'Сервисный сбор', '0 ₸', 'Итого', '2 500 ₸'. '2 500 ₸' is there twice: retext by index (`findAll(n=>n.type==='TEXT')[8]` = total), replace all 9 |
 | Payment option | 270:358 | Выбран=Да/Нет | 350×72 | Да: 'Kaspi Gold', '•••• 4417'; Нет: 'Apple Pay', 'Быстро, без ввода карты' (retext по этим строкам) |
 | Booking details | 270:403 | — | 350×138 | 4 ряда: retext 'Ср, 9 декабря', '16:30–17:00', 'Онлайн · Zoom', 'Оплачено', '2 500 ₸' (подписи 'Дата', 'Время', 'Формат' тоже retext) |
