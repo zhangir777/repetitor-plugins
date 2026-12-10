@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.3.27
+Ран p29 (анкета и проверка репетитора): аудит чистый. keys.md: у Tutor hero инициалы «АК» зашиты, менять через retext. SKILL.md: figma-generate-design в skillNames только метка. backlog: File upload, иконки Camera/Video/Upload/MapPin.
+
 ## 3.3.26
 - prelude: деко-круги mkScreen по умолчанию в углу статус-бара и в левом отступе (не под заголовком и не в нижней зоне текста).
 - keys.md: Secure note и Empty state — иконка фиксирована.

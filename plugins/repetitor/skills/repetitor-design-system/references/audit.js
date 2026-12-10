@@ -1,4 +1,4 @@
-// audit v3.3.26 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
+// audit v3.3.27 — paste AFTER prelude.js; set ROOT to the frame/board to check. Read-only.
 const ROOT = await figma.getNodeByIdAsync('PUT_NODE_ID');
 await loadDS();
 const dsIds = new Set(Object.values(COMP)); const iconIds = new Set(Object.values(ICON));

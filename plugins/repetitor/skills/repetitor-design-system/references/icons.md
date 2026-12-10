@@ -1,4 +1,4 @@
-# Icons v3.3.26 (37, page «Icons» 1:98)
+# Icons v3.3.27 (37, page «Icons» 1:98)
 
 Use `icon('Search', parent, 24)` or as Icon button prop: `mk('Icon button', {Иконка:'Filter'})`.
 Only these 37 exist. Do not draw icons by hand, do not import other icon sets.

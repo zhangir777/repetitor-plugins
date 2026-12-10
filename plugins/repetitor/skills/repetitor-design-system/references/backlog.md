@@ -103,3 +103,6 @@ Settings row (Switch), Radio row, Provider row (связанные аккаун�
 ## Run p28 (расписание репетитора)
 Settings/Schedule row со Switch; Radio row; иконки Video/Camera и WifiOff; Day cell «Выбран + Есть уроки»;
 Segmented с выбором активного пункта; Secure note и Empty state с заменяемой иконкой.
+
+## Run p29 (анкета и проверка репетитора)
+Компонент загрузки файла (File upload: пусто / загружено / ошибка); иконки Camera, Video, Upload/Paperclip, MapPin.
