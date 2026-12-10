@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.3.23
+- p25 «Поддержка»: Feature tile Серия — только число 1–3 знака; Composer всегда в body; setProperties сохраняет перезаписанные тексты; flow-rules п.11: «пересекает» → сдвиг X ряда или порядок строк; backlog p24/p25.
+
 ## 3.3.22 — 2026-12-10
 
 - section.js: mkFlowScreen принимает deco и передаёт в mkScreen (Light копирует его из Dark); SKILL.md упоминает оба.

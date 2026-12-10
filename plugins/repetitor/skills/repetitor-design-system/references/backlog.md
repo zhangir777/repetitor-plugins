@@ -84,3 +84,10 @@ Bar chart прогресса по неделям; Settings row со Switch; пи
 ## Run p19 (групповые уроки)
 Иконки Video/Camera, Users, Paperclip/Upload; в Filter sheet нет слота под свои фильтры (размер группы, формат);
 плитка участника видеоурока (аватар + имя на цветной плитке) и панель управления звонком (микрофон, видео, чат).
+
+## Run p24 (достижения)
+Иконки Trophy, Share, Download, Snowflake; Badge card; Certificate card; Celebration hero.
+
+## Run p25 (поддержка)
+Ticket row с бейджем статуса; Status stepper; Radio row; Success hero; превью вложения с удалением;
+Rating для 0–3 звёзд (0 сейчас рисует 5 жёлтых); иконки Help/Question, Paperclip/Image, Flag, Bot/Headphones.

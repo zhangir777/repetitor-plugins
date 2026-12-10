@@ -1,4 +1,4 @@
-# Components v3.3.22 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.23 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -10,6 +10,7 @@
 Create with `mk('Name', {prop: value}, parent, 'FILL')` from prelude.js. Variant props use plain names
 (`Вид`, `Состояние`...), text props are matched by name prefix (`Текст` → `Текст#265:0`).
 Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are default W×H.
+setProperties on an instance that already has overridden texts keeps those texts: retext AFTER switching the variant, from the new variant's defaults.
 
 ## Navigation and buttons (page «Навигация» 264:2, «Кнопки» 265:2)
 | Name | id | Props | Size | Notes |
@@ -36,7 +37,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 |---|---|---|---|---|
 | Tutor card | 270:18 | Имя, Предметы, Цена | 350×212 | retext 'АК' (initials), '4.9 · 128'; colour in a list: tint(card, i) |
 | Next lesson | 270:59 | Когда, Урок | 350×139 | Когда (левая метка, default 'ЗАВТРА · 18:00') и Урок (строка предмет · имя, default 'Английский с Daniel') — только свойствами: `mk('Next lesson',{'Когда':…,'Урок':…})` (суффикс `#270:3` mk подставит сам), retext их не меняет. Отдельно retext правую плашку 'через 21 ч' (согласуй с Когда), инициалы 'DB', 'Zoom · 60 минут', 'Войти' |
-| Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12. Defaults: ИИ-репетитор = 'ИИ-репетитор', 'Ответит даже в 2 ночи'; Серия = '12', 'дней подряд без пропусков' — retext both texts |
+| Feature tile | 270:96 | Вид=ИИ-репетитор/Серия | 169×160 | two in a row, gap 12. Defaults: ИИ-репетитор = 'ИИ-репетитор', 'Ответит даже в 2 ночи'; Серия = '12', 'дней подряд без пропусков' — retext both texts. Серия: first text is Number/XL 48 px, only a 1–3 char number fits; for a word use ИИ-репетитор |
 | Section header | 270:124 | Заголовок, Ссылка | 350×21 | |
 | Results bar | 270:146 | Количество | 350×20 | |
 | Avatar | 270:187 | Размер=32/36/40/44/52/72/96 | | retext 'ДС'; default fill is accent4 (mint): on a mint/accent4 or tutor-card background set fill pill + text pillTx |
@@ -67,7 +68,7 @@ Texts WITHOUT a property: `retext(inst, 'old start', 'new text')`. Sizes are def
 | File message | 273:139 | Файл, Размер | 350×68 |
 | Date divider | 273:163 | Дата | 350×16 |
 | Typing | 273:183 | — | 350×40 |
-| Composer | 273:212 | Подсказка | 350×56 (last in body, or above Tab bar) |
+| Composer | 273:212 | Подсказка | 350×56 (always inside body, appended after the messages, as in snippets.md) |
 
 ## Profile (page 274:230)
 | Name | id | Props | Size | Notes |
