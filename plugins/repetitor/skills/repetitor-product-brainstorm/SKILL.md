@@ -1,6 +1,6 @@
 ---
 name: repetitor-product-brainstorm
-description: "v3.3.32 — Брейншторм продукта и фич для «Репетитор рядом»: от идеи до брифа фичи (features/<фича>/brief.md) и схемы экранов в FigJam, по которым скилл repetitor-design-system собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Also use when the user says «брейншторм», «придумаем фичу», «бриф», «схема экранов», «флоучарт», «FigJam»."
+description: "v3.3.33 — Брейншторм продукта и фич для «Репетитор рядом»: от идеи до брифа фичи (features/<фича>/brief.md) и схемы экранов в FigJam, по которым скилл repetitor-design-system собирает макеты. Use when exploring a product idea or a new feature, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Also use when the user says «брейншторм», «придумаем фичу», «бриф», «схема экранов», «флоучарт», «FigJam»."
 ---
 
 # Брейншторм продукта «Репетитор рядом»
@@ -50,7 +50,7 @@ description: "v3.3.32 — Брейншторм продукта и фич для
 5. Ромб (решение системы: банк, сервер) кода не получает: это не экран.
 6. Макеты не собираешь. Для дизайна: «Собери экраны фичи по features/<фича>/brief.md и схеме FigJam» →
    скилл `repetitor-design-system`.
-7. Экраны и данные под наш продукт: репетиторы, уроки, расписание, оплата. Одни и те же имя репетитора,
+7. Экраны и данные под наш продукт: репетиторы, уроки, расписание, оплата (другой продукт: его сущности, без репетиторов и уроков). Одни и те же имя репетитора,
    предмет, цена и дата во всём сценарии: запиши их в бриф (раздел «Данные»), дизайн возьмёт их оттуда.
 
 ## Справочники

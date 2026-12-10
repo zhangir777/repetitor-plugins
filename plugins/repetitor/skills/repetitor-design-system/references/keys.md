@@ -1,4 +1,4 @@
-# Components v3.3.32 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.33 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -15,7 +15,7 @@ setProperties on an instance that already has overridden texts keeps those texts
 ## Navigation and buttons (page «Навигация» 264:2, «Кнопки» 265:2)
 | Name | id | Props | Size | Notes |
 |---|---|---|---|---|
-| Tab bar | 264:101 | Вкладка=Главная/Поиск/Чаты/Мои уроки/Профиль | 390×98 | always last child of screen |
+| Tab bar | 264:101 | Вкладка=Главная/Поиск/Чаты/Мои уроки/Профиль | 390×98 | always last child of screen; подпись (TEXT) есть только у активной вкладки, у «Мои уроки» это «Уроки» → на странице «Продукт · …» ловит foreignText: другой продукт = swapComponent иконок + retext активной подписи |
 | Status bar | 264:107 | — | 390×40 | always first child of screen |
 | Header | 268:226 | Вид=Назад/Раздел/Приветствие/Чат | 350×44 | Назад = only arrow (title is a separate H2 below); Раздел: retext 'СООБЩЕНИЯ'; Приветствие: 'Привет, Алия', 'Алматы…', 'АН'; Чат: 'Айгерим Касымова', 'онлайн', 'АК'. Раздел has a built-in «+» icon-btn that cannot be hidden in an instance: where «+» makes no sense use Вид=Назад + H2 title |
 | Button | 265:14 | Текст, Вид=Primary/Secondary/Ghost | 350×60 | one Primary per screen |
@@ -89,7 +89,7 @@ setProperties on an instance that already has overridden texts keeps those texts
 | Filter sheet | 277:382 | — | 390×608, absolute at bottom (y=236) over Scrim. Только фильтры репетиторов (цена, предмет, рейтинг); для других фильтров собери шит из Chip / Switch / Link / Button поверх Scrim |
 | Scrim | 277:436 | — | 390×844, absolute (x=0,y=0) |
 | Page dots | 277:455 | — | 52×8 |
-| Onboarding art | 277:489 | — (демо-тексты: инициалы, имя, рейтинг, отзывы, 2 строки, 2 наклейки; другой продукт: retext ВСЕ) | 350×360 |
+| Onboarding art | 277:489 | — (демо-тексты: инициалы, имя, рейтинг, отзывы, 2 строки, 2 наклейки; другой продукт: retext ВСЕ 8: 'АК', 'Айгерим К.', '4.9', '· 128 отзывов', 'ИИ-репетитор', 'Объяснит задачу в 2 ночи', 'IELTS 7.5', 'ЕНТ 130+') | 350×360 |
 
 ## Forms: login and account (page 266:2, added in 3.1.0)
 | Name | id | Props | Size | Notes |
