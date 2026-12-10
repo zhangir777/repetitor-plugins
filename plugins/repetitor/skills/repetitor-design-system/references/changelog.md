@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.30 — run p32 (жалоба и возврат)
+- keys.md: Empty state also needs layoutSizingVertical='HUG' in a vertical body; Menu row retext key without '…'.
+- section.js: clarified connector label font comment.
+- backlog: run p32 gaps.
+
 ## 3.3.29
 - snippets: Text field Ошибка пример с 'Иконка': 'Mail' (Alert слева давал двойную иконку) + пояснение.
 - keys: Progress card: читать bar.width только после того, как карточка получила итоговую ширину (FILL).

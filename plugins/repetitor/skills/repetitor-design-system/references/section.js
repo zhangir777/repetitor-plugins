@@ -1,4 +1,4 @@
-// section.js v3.3.29 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
+// section.js v3.3.30 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
 // Grid: column 1100, row = tallest screen + 600. Dark screen left at pos(), Light clone at x+415.
 // Codes: lane letter + step (A1, B2), same as in the brief and FigJam. Names: «<Раздел> / <код> · <имя> · <тема>».
 // Typical run (each step can be its own use_figma call; everything is found again by name):
@@ -86,7 +86,7 @@ async function link(sec, from, to, label = '', dir = 'RIGHT') {
   const [m1, m2] = dir === 'DOWN' ? ['BOTTOM', 'TOP'] : ['RIGHT', 'LEFT'];
   a.connectorStart = { endpointNodeId: f.id, magnet: m1 };
   a.connectorEnd = { endpointNodeId: t.id, magnet: m2 };
-  // Inter Medium: the default font of a connector's own label, must be loaded before a.text.characters
+  // Load both fonts before a.text.characters: a fresh connector label is Inter Medium, the cloned 436:3 label is Nunito ExtraBold 16 (kept)
   for (const fn of [{ family: 'Inter', style: 'Medium' }, { family: 'Nunito', style: 'ExtraBold' }]) await figma.loadFontAsync(fn);
   a.text.characters = label;
   a.name = 'Arrow · ' + (label || from + '→' + to); ids.push(a.id);

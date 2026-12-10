@@ -1,4 +1,4 @@
-# Components v3.3.29 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.30 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -76,7 +76,7 @@ setProperties on an instance that already has overridden texts keeps those texts
 | Profile row | 274:237 | Имя, Подпись | 350×72 | аватар: FRAME `avatar` → `tint(row.findOne(n => n.name === 'avatar'), i)`; инициалы (default 'АН') меняются только retext |
 | Balance card | 274:262 | Заголовок, Значение, Кнопка | 350×100 | Значение короткое (≤8 знаков, напр. «5 из 8»), иначе упирается в кнопку |
 | Progress card | 274:287 | Цель, Процент | 350×72. Fill width does NOT follow «Процент» (default 72% = 216 of 318 px; resize is ignored in an instance). Set it: `const bar = inst.findOne(n => n.name === 'progress'); bar.children[0].layoutSizingHorizontal = 'FILL'; bar.paddingRight = Math.round(bar.width * (1 - pct / 100));` (read `bar.width` only AFTER the instance got its final width, e.g. after `layoutSizingHorizontal = 'FILL'` on the card in its parent; else it is the 318 px default) |
-| Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные репетито…', '4' (Значение=Нет: только 'Помощь'); pick an icon that matches the text |
+| Menu row | 274:319 | Иконка (ICON name), Значение=Есть/Нет | 350×40, retext 'Избранные' (match by startsWith, no '…'), '4' (Значение=Нет: только 'Помощь'); pick an icon that matches the text |
 | Tutor hero | 274:364 | Статус | 390×250 — put directly in screen (full width), not in body. Has NO name: add H2 name + Body/M muted subtitle + 3 Stat cards at top of body. Has a built-in Content/Heart button top right: use it for «в избранное», do not add a second heart. Avatar initials are hardcoded «АК»: `retext(hero,'АК',<initials>)` |
 | Secure note | 274:397 | Текст | 350×16 | текст HUG в одну строку: длиннее ~40 знаков вылезает за край. Длинный: `t.layoutSizingHorizontal='FILL'; t.textAutoResize='HEIGHT'`. Иконка Lock фиксирована |
 
@@ -84,7 +84,7 @@ setProperties on an instance that already has overridden texts keeps those texts
 | Name | id | Props | Size |
 |---|---|---|---|
 | Skeleton | 277:240 | Вид=Карточка/Строка | 350×88 |
-| Empty state | 277:281 | Вид=Пусто/Нет сети | 350×249, retext 'Никого не нашли', 'Очно по китайскому…' (Вид=Нет сети: 'Нет соединения', 'Проверьте интернет…'). Fixed height 249: after a long retext set `inst.primaryAxisSizingMode = 'AUTO'` or the text is clipped. Иконка фиксирована (Search / нет сети): другая иконка — собери свой блок |
+| Empty state | 277:281 | Вид=Пусто/Нет сети | 350×249, retext 'Никого не нашли', 'Очно по китайскому…' (Вид=Нет сети: 'Нет соединения', 'Проверьте интернет…'). Fixed height 249: after a long retext set `inst.primaryAxisSizingMode = 'AUTO'` (inside a vertical auto-layout body also `inst.layoutSizingVertical = 'HUG'`) or the text is clipped. Иконка фиксирована (Search / нет сети): другая иконка — собери свой блок |
 | Error banner | 277:322 | Заголовок, Текст | 350×89 |
 | Filter sheet | 277:382 | — | 390×608, absolute at bottom (y=236) over Scrim. Только фильтры репетиторов (цена, предмет, рейтинг); для других фильтров собери шит из Chip / Switch / Link / Button поверх Scrim |
 | Scrim | 277:436 | — | 390×844, absolute (x=0,y=0) |

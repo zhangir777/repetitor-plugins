@@ -107,6 +107,10 @@ Segmented с выбором активного пункта; Secure note и Empt
 ## Run p29 (анкета и проверка репетитора)
 Компонент загрузки файла (File upload: пусто / загружено / ошибка); иконки Camera, Video, Upload/Paperclip, MapPin.
 
+## Run p32 (жалоба на урок и возврат)
+Radio row (выбор причины); Status stepper (статус обращения); File upload / вложение (повтор p29);
+Success/Status hero (повтор); иконки Upload, Paperclip, Image, Flag, Headphones, WifiOff.
+
 ## Run p31 (учебный план и цели ученика)
 Topic/Checklist row (тема плана с отметкой; брали Lesson card); Settings row со Switch (повтор p30);
 Empty state с заменяемой иконкой (повтор p28/p30); Success/Milestone hero (повтор p30).
