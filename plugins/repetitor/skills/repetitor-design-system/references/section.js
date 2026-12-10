@@ -1,4 +1,4 @@
-// section.js v3.3.31 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
+// section.js v3.3.32 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
 // Grid: column 1100, row = tallest screen + 600. Dark screen left at pos(), Light clone at x+415.
 // Codes: lane letter + step (A1, B2), same as in the brief and FigJam. Names: «<Раздел> / <код> · <имя> · <тема>».
 // Typical run (each step can be its own use_figma call; everything is found again by name):
@@ -17,7 +17,7 @@ async function mkSection(title, sub) {
   const page = figma.currentPage;
   const right = page.children.reduce((m, n) => Math.max(m, n.x + n.width), 0);
   const sec = figma.createSection(); sec.name = title; page.appendChild(sec);
-  sec.x = right + 400; sec.y = 0; sec.resizeWithoutConstraints(3000, 2000);
+  sec.x = right ? right + 400 : 0; sec.y = 0; sec.resizeWithoutConstraints(3000, 2000);
   const h = await mk('Heading', { Size: 'XL', Заголовок: title, Текст: sub || '', 'Показать текст': !!sub }, sec);
   h.name = 'Заголовок секции'; h.x = 100; h.y = 40; ids.push(sec.id, h.id);
   return sec;
