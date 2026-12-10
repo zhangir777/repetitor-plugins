@@ -47,7 +47,8 @@
 
 ## Файл Figma
 
-https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU (Foundations, Components, Key screens в Light и Dark).
+Оригинал (только чтение): https://www.figma.com/design/udpcHLKVTTYt66l2tiW2AU (Foundations, Components, Key screens в Light и Dark).
+Рабочая копия для флоу: https://www.figma.com/design/ymCGzNIv2iPPZLbW5AxVhi (см. выше).
 
 ## Состав
 

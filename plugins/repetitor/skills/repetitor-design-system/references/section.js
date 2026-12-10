@@ -1,4 +1,4 @@
-// section.js v3.3.21 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
+// section.js v3.3.22 — paste AFTER prelude.js. Lesson 8 layout: one feature = one Figma Section.
 // Grid: column 1100, row = tallest screen + 600. Dark screen left at pos(), Light clone at x+415.
 // Codes: lane letter + step (A1, B2), same as in the brief and FigJam. Names: «<Раздел> / <код> · <имя> · <тема>».
 // Typical run (each step can be its own use_figma call; everything is found again by name):
@@ -35,10 +35,10 @@ async function lane(sec, letter, name, row, col = 0) {
 // Dark screen + label (Heading M «код · имя» / «Когда: …», bottom 18 px above, width 480) + notes (32 below, 12 apart).
 // under:'A3' = next row of the same path: Dark goes exactly under Light(A3) (x+415), so the DOWN arrow is vertical.
 // Use under only for a path's LAST step in that row (nothing at col+1 of the row above), else screens collide.
-async function mkFlowScreen(sec, { area, code, name, when = '', notes = [], row, col = 0, tab = null, under }) {
+async function mkFlowScreen(sec, { area, code, name, when = '', notes = [], row, col = 0, tab = null, under, deco }) {
   const p = pos(row, col);
   if (under) p.x = findScreen(sec, under, 'Dark').x + LIGHT_DX;
-  const { screen, body } = await mkScreen(sec, { name: `${area} / ${code} · ${name} · Dark`, tab });
+  const { screen, body } = await mkScreen(sec, { name: `${area} / ${code} · ${name} · Dark`, tab, ...(deco ? { deco } : {}) });
   const coll = await figma.variables.getVariableCollectionByIdAsync(COLORS_COLLECTION);
   screen.setExplicitVariableModeForCollection(coll, MODE_DARK);
   screen.x = p.x; screen.y = p.y;
