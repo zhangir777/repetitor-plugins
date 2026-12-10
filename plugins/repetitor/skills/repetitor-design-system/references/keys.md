@@ -1,4 +1,4 @@
-# Components v3.3.23 — «Пластилин 2.0» (62 + 3 служебных)
+# Components v3.3.24 — «Пластилин 2.0» (62 + 3 служебных)
 
 ## Flow service (page «_service» 435:2, added in 3.2.0; only for flow sections, not inside screens)
 | Name | id | Props | Size | Notes |
@@ -86,7 +86,7 @@ setProperties on an instance that already has overridden texts keeps those texts
 | Skeleton | 277:240 | Вид=Карточка/Строка | 350×88 |
 | Empty state | 277:281 | Вид=Пусто/Нет сети | 350×249, retext 'Никого не нашли', 'Очно по китайскому…' (Вид=Нет сети: 'Нет соединения', 'Проверьте интернет…'). Fixed height 249: after a long retext set `inst.primaryAxisSizingMode = 'AUTO'` or the text is clipped |
 | Error banner | 277:322 | Заголовок, Текст | 350×89 |
-| Filter sheet | 277:382 | — | 390×608, absolute at bottom (y=236) over Scrim |
+| Filter sheet | 277:382 | — | 390×608, absolute at bottom (y=236) over Scrim. Только фильтры репетиторов (цена, предмет, рейтинг); для других фильтров собери шит из Chip / Switch / Link / Button поверх Scrim |
 | Scrim | 277:436 | — | 390×844, absolute (x=0,y=0) |
 | Page dots | 277:455 | — | 52×8 |
 | Onboarding art | 277:489 | — (демо-тексты: инициалы, имя, рейтинг, отзывы, 2 строки, 2 наклейки; другой продукт: retext ВСЕ) | 350×360 |

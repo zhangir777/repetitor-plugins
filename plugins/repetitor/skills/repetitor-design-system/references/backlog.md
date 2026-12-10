@@ -91,3 +91,7 @@ Bar chart прогресса по неделям; Settings row со Switch; пи
 ## Run p25 (поддержка)
 Ticket row с бейджем статуса; Status stepper; Radio row; Success hero; превью вложения с удалением;
 Rating для 0–3 звёзд (0 сейчас рисует 5 жёлтых); иконки Help/Question, Paperclip/Image, Flag, Bot/Headphones.
+
+## Run p26 (мои материалы)
+Иконки Download, Play/Video, Folder, FileText, WifiOff, Trash, ExternalLink; Video player; PDF preview;
+Flashcard; Material row со статусом (скачано / офлайн / удалено); общий Filter sheet (сейчас только для репетиторов).

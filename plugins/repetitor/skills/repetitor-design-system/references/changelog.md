@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.24
+- keys.md: Filter sheet только для репетиторов, иначе шит из Chip/Switch/Link/Button.
+- arrows.md: развилка на 3+ ветки (дальние ряды с колонки 0 + «Когда:» + Note); длинный H2 = HEIGHT + FILL.
+- SKILL.md: пропуск get_libraries/search_design_system важнее figma-generate-design.
+- brief-template: конкурентов можно больше 3. backlog: гэпы прогона p26.
+
 ## 3.3.23
 - p25 «Поддержка»: Feature tile Серия — только число 1–3 знака; Composer всегда в body; setProperties сохраняет перезаписанные тексты; flow-rules п.11: «пересекает» → сдвиг X ряда или порядок строк; backlog p24/p25.
 
